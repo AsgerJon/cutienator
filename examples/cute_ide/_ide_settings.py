@@ -1,5 +1,6 @@
 """IdeSettings are the settings of Cute IDE the user chooses: the style
-of code, the actions on save, and auto-save."""
+of code, the actions on save, auto-save, AI completion and the keys of
+the commands."""
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
@@ -40,7 +41,23 @@ class IdeSettings:
   'autoSaveSeconds'; 'autoSaveFocus', the files saved when Cute IDE
   loses the focus to another program.
 
-  A settings object does not change; 'replace' gives a new one.
+  AI completion: 'aiComplete', a language model on this machine offers
+  how to go on with the code once typing stops for 'aiDelay'
+  milliseconds, writing at most 'aiMaxTokens' of its tokens; the server
+  at 'aiServer', an API as OpenAI's, as LM Studio's; 'aiModel', the
+  model asked, '' for the first the server has; see 'AiCompletion'.
+  'aiLearn', each suggestion taken with Tab remembered as kept when it
+  still stands 'aiKeepSeconds' later, else as erased, and the model
+  shown at most 'aiExamples' of those kept most like the code at the
+  cursor; see 'AiMemory'.
+
+  The keymap: 'keymap', the keys of the commands of the menus the user
+  changed, by the text of the command without '&', as 'Save All', each
+  in Qt's portable text, as 'Ctrl+Alt+Shift+S', or '' for no keys; a
+  command it does not name has the keys Cute IDE gives it.
+
+  A settings object does not change; 'replace' gives a new one, and a
+  value that is a dict is given as a copy.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -63,6 +80,12 @@ class IdeSettings:
     if type(value) is not type(default):
       raise ValueError("The setting '%s' takes a %s, not %r." % (
           name, type(default).__name__, value))
+    if isinstance(default, dict):
+      for key, text in value.items():
+        if not isinstance(key, str) or not isinstance(text, str):
+          raise ValueError("The setting '%s' takes texts by texts, not "
+                           "%r: %r." % (name, key, text))
+      return dict(value)
     if isinstance(default, int) and not isinstance(default, bool):
       least, most = field[1], field[2]
       if not least <= value <= most:
@@ -114,6 +137,15 @@ class IdeSettings:
       'autoSaveIdle': (True,),
       'autoSaveSeconds': (15, 1, 600),
       'autoSaveFocus': (True,),
+      'aiComplete': (True,),
+      'aiServer': ('http://127.0.0.1:1234/v1',),
+      'aiModel': ('',),
+      'aiDelay': (400, 100, 5000),
+      'aiMaxTokens': (96, 8, 1024),
+      'aiLearn': (True,),
+      'aiKeepSeconds': (30, 1, 600),
+      'aiExamples': (3, 0, 8),
+      'keymap': ({},),
   }
 
   #  Fallback Variables
@@ -141,7 +173,8 @@ class IdeSettings:
     """
     if name not in self.FIELDS:
       raise KeyError("There is no setting '%s'." % name)
-    return self.__settings_values__[name]
+    value = self.__settings_values__[name]
+    return dict(value) if isinstance(value, dict) else value
 
   def getIndentUnit(self) -> str:
     """Gives a step of indentation of the style: a tab, or spaces."""
@@ -151,7 +184,7 @@ class IdeSettings:
 
   def toRecord(self) -> Dict[str, Any]:
     """Gives the settings as the session keeps them."""
-    return dict(self.__settings_values__)
+    return {name: self.get(name) for name in self.__settings_values__}
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -172,8 +205,10 @@ class IdeSettings:
     return self.toRecord() == other.toRecord()
 
   def __hash__(self) -> int:
-    """Settings hash by their values."""
-    return hash(tuple(sorted(self.toRecord().items())))
+    """Settings hash by their values, a dict by its items."""
+    return hash(tuple(sorted(
+        (name, tuple(sorted(value.items())) if isinstance(value, dict)
+         else value) for name, value in self.toRecord().items())))
 
   def __repr__(self) -> str:
     """Names the settings that differ from the defaults."""

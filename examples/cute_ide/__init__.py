@@ -41,15 +41,31 @@ What it does
   with the IDE over a socket of QtNetwork; Python runs it, the IDE
   never imports it.
 - The changes since git's last commit marked in the gutter, each shown
-  by a click and put back by Ctrl+Alt+Z; the branch in the status bar.
+  by a click and put back by Ctrl+Alt+Z; the whole of them against the
+  last commit by Ctrl+Alt+D; the branch in the status bar.
 - Settings, Ctrl+Alt+S: the style of code, indentation, tab width,
   line length, blank lines and spaces, which Reformat Code, Ctrl+Alt+L,
   brings a file to, with a sample that shows it as it is set; actions
   on save, as PyCharm has them: the imports never used taken out, the
   notice of copyright and license put in or its year brought up to
   date, the code reformatted, the spaces at the ends of lines taken
-  away, one line break at the end; and auto-save, once typing stops for
-  a while and when Cute IDE loses the focus.
+  away, one line break at the end; auto-save, once typing stops for
+  a while and when Cute IDE loses the focus; and the keymap, each
+  command of the menus found by its name or its keys and given the
+  keys pressed, taken from any other command that had them.
+- Code offered by a language model on this machine, as LM Studio
+  serves Qwen2.5-Coder: gray after the cursor once typing stops, Tab
+  takes it, Ctrl+Right its next word, Ctrl+Alt+Right the rest of its
+  line, Esc drops it; the model shown in the status bar. What is
+  taken and still stands half a minute later is remembered, and the model
+  is shown those most like the code it is asked about.
+- Run configurations, Alt+Shift+F10: a script with arguments, a working
+  folder, more of the environment and a Python of its own, kept by name
+  and edited in a dialog; Run Again runs the one run last.
+- A local history, Alt+Shift+H: a version of a file kept at each save,
+  and the file as it was before Cute IDE first wrote it; each shown
+  with what differs from the editor now, and put back as one step to
+  undo.
 - The files open, the folder, the breakpoints, the bookmarks and the
   settings remembered from one run to the next.
 
@@ -127,6 +143,14 @@ from ._breadcrumbs import Breadcrumbs
 from ._doc_finder import DocFinder
 from ._save_actions import SaveActions
 from ._settings_dialog import SettingsDialog
+from ._local_history import LocalHistory
+from ._ai_completion import AiCompletion
+from ._ai_memory import AiMemory
+from ._diff_highlighter import DiffHighlighter
+from ._diff_dialog import DiffDialog
+from ._local_history_dialog import LocalHistoryDialog
+from ._run_config import RunConfig
+from ._run_config_dialog import RunConfigDialog
 from ._ide_window import IdeWindow
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -143,7 +167,11 @@ __all__ = [
     'ProjectTree', 'StructurePanel', 'ProblemsPanel', 'NameSearch',
     'FindPanel', 'ScriptRunner', 'OutputView', 'RunPanel', 'QuickPicker',
     'DebugSession', 'DebugPanel', 'Breadcrumbs', 'DocFinder', 'SaveActions',
-    'SettingsDialog', 'IdeWindow', 'main',
+    'SettingsDialog', 'LocalHistory', 'AiCompletion', 'AiMemory',
+    'DiffHighlighter',
+    'DiffDialog',
+    'LocalHistoryDialog', 'RunConfig', 'RunConfigDialog', 'IdeWindow',
+    'main',
 ]
 
 

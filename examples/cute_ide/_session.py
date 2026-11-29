@@ -9,6 +9,7 @@ import tempfile
 from typing import TYPE_CHECKING
 
 from ._ide_settings import IdeSettings
+from ._run_config import RunConfig
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Dict, List, Optional, Tuple
@@ -76,6 +77,8 @@ class Session:
     try:
       session.__session_settings__ = IdeSettings.fromRecord(
           record.get('settings', {}))
+      session.setRunConfigs([
+          RunConfig.fromRecord(one) for one in record.get('runConfigs', ())])
     except ValueError as refusal:
       raise ValueError(cls._describeRefusal(path, str(refusal)))
     return session
@@ -115,6 +118,7 @@ class Session:
   __font_size__ = None
   __session_breakpoints__ = None
   __session_bookmarks__ = None
+  __run_configs__ = None
   __session_settings__ = None
 
   #  Public Variables
@@ -164,6 +168,10 @@ class Session:
       self.__session_settings__ = IdeSettings()
     return self.__session_settings__
 
+  def getRunConfigs(self) -> List[RunConfig]:
+    """Gives the run configurations kept, in their order."""
+    return list(self.__run_configs__ or ())
+
   def getBookmarks(self) -> Dict[str, List[int]]:
     """Gives the lines of the bookmarks of each file, from 1."""
     return {path: list(lines) for path, lines in (
@@ -206,6 +214,23 @@ class Session:
   def setBookmarks(self, marks: Dict[str, List[int]]) -> None:
     """Sets the lines of the bookmarks of each file, from 1."""
     self.__session_bookmarks__ = self._readLines(marks)
+
+  def setRunConfigs(self, configs: List[RunConfig]) -> None:
+    """
+    Sets the run configurations kept.
+
+    Raises
+    ------
+
+    ValueError
+      Two have one name: a configuration is picked by its name.
+    """
+    names = [config.getName() for config in configs]
+    twice = sorted({name for name in names if names.count(name) > 1})
+    if twice:
+      raise ValueError('run configurations named alike: %s' % (
+          ', '.join(twice)))
+    self.__run_configs__ = list(configs)
 
   def _putFirst(self, kept: List[str], new: str) -> List[str]:
     """Gives a list with an entry first, once, no longer than 'KEPT'."""
@@ -261,6 +286,7 @@ class Session:
         'breakpoints': self.getBreakpoints(),
         'bookmarks': self.getBookmarks(),
         'settings': self.getSettings().toRecord(),
+        'runConfigs': [config.toRecord() for config in self.getRunConfigs()],
     }
     folder = os.path.dirname(self.__session_path__)
     os.makedirs(folder, exist_ok=True)

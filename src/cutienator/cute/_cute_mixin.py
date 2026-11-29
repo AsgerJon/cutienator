@@ -16,6 +16,7 @@ from worktoy.dispatch import Dispatcher
 from worktoy.mcls import BaseObject, BaseSpace
 
 from ..occult import Rituals, Ugly
+from ._event_classes import EventClasses
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional, Any, Callable, Dict, Tuple
@@ -844,7 +845,10 @@ class CuteMixin(BaseObject):
     address of a C++ object that C++ made itself, whatever cute object
     stood at that address before. No C++ object is created for it, and
     its '__init__' does not run. In a class that is a QObject, Qt
-    watches the C++ object from here on; see 'Ugly.watch'.
+    watches the C++ object from here on; see 'Ugly.watch'. A QObject is
+    made of the cute class of what it really is, by its meta object, see
+    '_findRealClass', and so is an event, by its type, see
+    'EventClasses'.
 
     '_cuteAt' ends with this when no cute object stands for the C++
     object yet.
@@ -857,6 +861,9 @@ class CuteMixin(BaseObject):
     """
     if cls.__watched_by_qt__:
       cls = cls._findRealClass(address)
+    elif any(part.__dict__.get('__qt_class__', None) == 'QEvent'
+             for part in cls.__mro__):
+      cls = EventClasses.findRealClass(cls, address)
     cuteSide = cls.__new__(cls)
     ugly = cls._createUgly()
     ugly.setAddress(address)

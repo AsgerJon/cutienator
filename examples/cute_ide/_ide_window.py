@@ -3,6 +3,7 @@
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import difflib
 import keyword
 import os
 import sys
@@ -14,13 +15,15 @@ from typing import TYPE_CHECKING
 from worktoy.waitaminute import MissingVariable
 
 from cutienator.QtCore import Qt
-from cutienator.QtGui import QKeySequence
+from cutienator.QtGui import QFontDatabase, QKeySequence, QTextCursor
 from cutienator.QtWidgets import QApplication, QDockWidget, QFileDialog
 from cutienator.QtWidgets import QInputDialog, QLabel
 from cutienator.QtWidgets import QMainWindow, QMessageBox, QToolTip
 from cutienator.QtWidgets import QWidget
 
 from ..cute_kit import Command, Menu, Row, SaveQuestion
+from ._ai_completion import AiCompletion
+from ._ai_memory import AiMemory
 from ._breadcrumbs import Breadcrumbs
 from ._code_analysis import CodeAnalysis
 from ._code_formatter import CodeFormatter
@@ -28,6 +31,7 @@ from ._code_editor import CodeEditor
 from ._code_style import CodeStyle
 from ._copyright_notice import CopyrightNotice
 from ._debug_panel import DebugPanel
+from ._diff_dialog import DiffDialog
 from ._doc_finder import DocFinder
 from ._edit_actions import EditActions
 from ._editor_tabs import EditorTabs
@@ -38,11 +42,15 @@ from ._git_changes import GitChanges
 from ._ide_settings import IdeSettings
 from ._ide_icons import IdeIcons
 from ._import_cleaner import ImportCleaner
+from ._local_history import LocalHistory
+from ._local_history_dialog import LocalHistoryDialog
 from ._navigation_history import NavigationHistory
 from ._problems_panel import ProblemsPanel
 from ._project_index import ProjectIndex
 from ._project_tree import ProjectTree
 from ._quick_picker import QuickPicker
+from ._run_config import RunConfig
+from ._run_config_dialog import RunConfigDialog
 from ._run_panel import RunPanel
 from ._save_actions import SaveActions
 from ._session import Session
@@ -101,6 +109,10 @@ class IdeWindow(QMainWindow):
   #  Class Variables
   TICK = 100
   PAUSE = 0.35
+  #  The commands whose keys the editor takes itself, and only while the
+  #  model offers code, before a command of the same keys; see
+  #  'CodeEditor.event'.
+  SUGGESTION_COMMANDS = ('Accept Suggested Word', 'Accept Suggested Line')
   PANELS = ('Project', 'Structure', 'Run', 'Debug', 'Console', 'Find',
             'Problems')
 
@@ -108,6 +120,16 @@ class IdeWindow(QMainWindow):
 
   #  Private Variables
   __window_session__ = None
+  __local_history__ = None
+  __window_ai__ = None
+  __ai_memory__ = None
+  #  The suggestions taken, waiting to be judged kept or erased.
+  __ai_pending__ = None
+  #  The shrug shown when no model is found; see 'getShrug'.
+  __ai_shrug__ = None
+  __ai_asked__ = None
+  __ai_typed_at__ = None
+  __ai_told__ = None
   __window_index__ = None
   __window_history__ = None
   __window_tabs__ = None
@@ -121,12 +143,15 @@ class IdeWindow(QMainWindow):
   __window_picker__ = None
   __window_docks__ = None
   __window_commands__ = None
+  #  The keys Cute IDE gives each command, by its text; see 'keymap'.
+  __default_keys__ = None
   __status_labels__ = None
   __timer_id__ = None
   __analysis_due__ = None
   __analyzed_key__ = None
   __disk_checked__ = 0.0
   __last_run__ = None
+  __last_config__ = None
   __asked_paths__ = None
   __recent_menu__ = None
   __recent_commands__ = None
@@ -155,6 +180,48 @@ class IdeWindow(QMainWindow):
     if self.__window_session__ is None:
       raise MissingVariable(self, '__window_session__', Session)
     return self.__window_session__
+
+  def getLocalHistory(self) -> LocalHistory:
+    """Gives the versions kept of the files saved, in the folder
+    'history' beside the session file; see 'LocalHistory'."""
+    if self.__local_history__ is None:
+      history = LocalHistory()
+      history.setFolder(os.path.join(
+          os.path.dirname(self.getSession().getPath()), 'history'))
+      self.__local_history__ = history
+    return self.__local_history__
+
+  @classmethod
+  def getShrug(cls) -> str:
+    """Gives the shrug the status bar shows when no model is found to
+    offer code: with 'ツ' where a font of the system has the letters of
+    Japanese, else with a face of letters every font has, so that no
+    box stands in its place. Qt is asked once."""
+    if cls.__ai_shrug__ is None:
+      japanese = QFontDatabase.families(QFontDatabase.WritingSystem.Japanese)
+      if len(japanese):
+        cls.__ai_shrug__ = '\u00af\\_(\u30c4)_/\u00af'
+      else:
+        cls.__ai_shrug__ = '\u00af\\_(\u00b0_\u00b0)_/\u00af'
+    return cls.__ai_shrug__
+
+  def getAiMemory(self) -> AiMemory:
+    """Gives the memory of the suggestions taken, in 'ai_memory.jsonl'
+    beside the session file; see 'AiMemory'."""
+    if self.__ai_memory__ is None:
+      memory = AiMemory()
+      memory.setPath(os.path.join(
+          os.path.dirname(self.getSession().getPath()), 'ai_memory.jsonl'))
+      self.__ai_memory__ = memory
+    return self.__ai_memory__
+
+  def getAi(self) -> AiCompletion:
+    """Gives what asks a language model how to go on with the code,
+    made at first use from the settings."""
+    if self.__window_ai__ is None:
+      self.__window_ai__ = AiCompletion()
+      self._applyAiSettings(self.getSettings())
+    return self.__window_ai__
 
   def getIndex(self) -> ProjectIndex:
     """Gives the index of the folder open."""
@@ -253,6 +320,12 @@ class IdeWindow(QMainWindow):
     """Gives every command of the menus by its text."""
     return dict(self.__window_commands__)
 
+  def getDefaultKeys(self) -> Dict[str, str]:
+    """Gives the keys Cute IDE gives each command of the menus, by its
+    text, in Qt's portable text, '' for none, in the order of the
+    menus; the keymap of the settings changes them."""
+    return dict(self.__default_keys__)
+
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -262,8 +335,12 @@ class IdeWindow(QMainWindow):
     """Sets the settings the user chose: every editor follows them, and
     the session keeps them."""
     self.getSession().setSettings(settings)
+    self._applyAiSettings(settings)
+    self._applyKeymap(settings)
     for editor in self.__window_tabs__.getEditors():
       editor.applySettings(settings)
+      if not settings.get('aiComplete'):
+        editor.clearSuggestion()
       if editor.isPython():
         self.__analysis_due__ = 0.0
     self.__analyzed_key__ = None
@@ -358,6 +435,7 @@ class IdeWindow(QMainWindow):
     super().__init__(parent)
     self.__window_history__ = NavigationHistory()
     self.__window_commands__ = {}
+    self.__default_keys__ = {}
     self.__window_docks__ = {}
     self.__status_labels__ = {}
     self.__asked_paths__ = set()
@@ -389,6 +467,7 @@ class IdeWindow(QMainWindow):
     self._buildPanels()
     self._buildMenus()
     self._buildStatus()
+    self._applyKeymap(self.getSettings())
     self.__window_picker__ = QuickPicker(self)
     self.setAcceptDrops(True)
     self.__timer_id__ = self.startTimer(self.TICK)
@@ -470,8 +549,33 @@ class IdeWindow(QMainWindow):
       command.setShortcut(QKeySequence(keys))
     command.setAction(action)
     menu.addAction(command)
-    self.__window_commands__[text.replace('&', '')] = command
+    name = text.replace('&', '')
+    self.__window_commands__[name] = command
+    self.__default_keys__[name] = command.shortcut().toString()
     return command
+
+  def _giveSuggestionKeys(self, editor: CodeEditor) -> None:
+    """Gives an editor the keys of the commands that take the next word
+    and the rest of the line of what the model offers."""
+    word, line = (self.__window_commands__[name].shortcut().toString()
+                  for name in self.SUGGESTION_COMMANDS)
+    editor.setSuggestionKeys(word, line)
+
+  def _applyKeymap(self, settings: IdeSettings) -> None:
+    """Gives each command of the menus the keys the keymap of the
+    settings gives it, or its own, and tells in the status bar of the
+    commands the keymap names that the menus have not."""
+    keymap = settings.get('keymap')
+    for name, command in self.__window_commands__.items():
+      keys = keymap.get(name, self.__default_keys__[name])
+      if command.shortcut().toString() != keys:
+        command.setShortcut(QKeySequence.fromString(keys))
+    for editor in self.__window_tabs__.getEditors():
+      self._giveSuggestionKeys(editor)
+    unknown = sorted(set(keymap) - set(self.__window_commands__))
+    if unknown:
+      self.say('The keymap names commands the menus have not: %s.' % (
+          ', '.join(unknown)))
 
   def _withEditor(self, action: Callable[[CodeEditor], Any]
                   ) -> Callable[[], None]:
@@ -497,6 +601,7 @@ class IdeWindow(QMainWindow):
     add(menu, '&Save', Standard.Save, self.save)
     add(menu, 'Save &As...', 'Shift+Ctrl+S', self.saveAs)
     add(menu, 'Save A&ll', 'Ctrl+Alt+Shift+S', self.saveAll)
+    add(menu, 'Local &History...', 'Alt+Shift+H', self.showLocalHistory)
     menu.addSeparator()
     add(menu, '&Close Tab', 'Ctrl+W', self.closeCurrent)
     add(menu, 'Se&ttings...', 'Ctrl+Alt+S', self.openSettings)
@@ -525,6 +630,14 @@ class IdeWindow(QMainWindow):
     add(menu, 'Move Lines Do&wn', 'Alt+Shift+Down', edit(
         lambda e: EditActions.moveLines(e, False)))
     add(menu, 'C&omplete', None, edit(lambda e: e.complete()))
+    for text, keys, take in (
+        ('Accept &Suggested Word', 'Ctrl+Right',
+         lambda e: e.acceptSuggestedWord()),
+        ('Accept Suggested Line', 'Ctrl+Alt+Right',
+         lambda e: e.acceptSuggestedLine())):
+      command = add(menu, text, keys, edit(take))
+      #  Its keys reach the editor; the menu only shows them.
+      command.setShortcutContext(Qt.ShortcutContext.WidgetShortcut)
     menu = self._addMenu('&Code')
     add(menu, '&Rename...', 'Shift+F6', self.renameName)
     add(menu, 'Find &Usages', 'Alt+F7', self.findUsages)
@@ -549,6 +662,7 @@ class IdeWindow(QMainWindow):
     add(menu, 'Previous C&hange', 'Ctrl+Alt+Shift+Up',
         lambda: self.stepChange(-1))
     add(menu, 'Re&vert Change', 'Ctrl+Alt+Z', self.revertChange)
+    add(menu, 'Show &Diff with HEAD', 'Ctrl+Alt+D', self.showDiffWithHead)
     menu = self._addMenu('&Navigate')
     add(menu, 'Go to &File...', 'Ctrl+Shift+N', self.goToFile)
     add(menu, 'Go to &Symbol...', 'Ctrl+Alt+Shift+N', self.goToSymbol)
@@ -569,6 +683,9 @@ class IdeWindow(QMainWindow):
     menu = self._addMenu('&Run')
     add(menu, '&Run File', 'Shift+F10', self.runFile)
     add(menu, 'Run &Again', 'Ctrl+F5', self.runAgain)
+    add(menu, 'Run &Configuration...', 'Alt+Shift+F10',
+        self.pickRunConfig)
+    add(menu, 'Edit Con&figurations...', None, self.editRunConfigs)
     add(menu, '&Stop', 'Ctrl+F2', self.stopRun)
     menu.addSeparator()
     add(menu, '&Debug File', 'Shift+F9', self.debugFile)
@@ -600,8 +717,8 @@ class IdeWindow(QMainWindow):
   def _buildStatus(self) -> None:
     """Makes the labels of the status bar."""
     bar = self.statusBar()
-    for name in ('branch', 'index', 'problems', 'kind', 'indent', 'ending',
-                 'place'):
+    for name in ('ai', 'branch', 'index', 'problems', 'kind', 'indent',
+                 'ending', 'place'):
       label = QLabel()
       label.setContentsMargins(8, 0, 8, 0)
       bar.addPermanentWidget(label)
@@ -670,6 +787,8 @@ class IdeWindow(QMainWindow):
     """Makes a new editor ready: its actions and its style."""
     editor.setDefinitionAction(self._goToDefinitionAt)
     editor.setEscapeAction(self._escape)
+    editor.setAcceptAction(self._noteAccepted)
+    self._giveSuggestionKeys(editor)
     editor.setZoomAction(self.zoom)
     editor.applySettings(self.getSettings())
     editor.applyStyle()
@@ -985,6 +1104,189 @@ class IdeWindow(QMainWindow):
     editor.setChanges(GitChanges(committed,
                                  editor.toPlainText().split('\n')))
 
+  def _applyAiSettings(self, settings: IdeSettings) -> None:
+    """Gives the settings of the completion by a language model to what
+    asks it."""
+    if self.__window_ai__ is None:
+      return
+    self.__window_ai__.setServer(settings.get('aiServer'),
+                                 settings.get('aiModel'))
+    self.__window_ai__.setMaxTokens(settings.get('aiMaxTokens'))
+
+  def _tickAi(self, editor: CodeEditor, now: float) -> None:
+    """One look at the completion by a language model: an answer come
+    is offered in the editor, if the editor is as it was when asked; and
+    once typing stops for a while, at the end of a line, the model is
+    asked. The model found, or why none is, shows in the status bar."""
+    settings = self.getSettings()
+    self._judgeAccepted(now)
+    if not settings.get('aiComplete'):
+      self._showAi(None, '')
+      return
+    ai = self.getAi()
+    answer = ai.poll()
+    here = (id(editor), editor.document().revision(),
+            editor.textCursor().position())
+    if answer is not None:
+      state, tag, text = answer
+      if state == 'done' and tag == here and text.strip():
+        editor.setSuggestion(text)
+      elif state == 'failed' and self.__ai_told__ != text:
+        self.__ai_told__ = text
+        self.say('AI completion: %s' % text)
+    model = ai.getModel()
+    self._showAi(model, ai.getDownReason())
+    typed = self.__ai_typed_at__
+    if model is None or ai.isWaiting() or typed is None or (
+        now - typed < settings.get('aiDelay') / 1000.0):
+      return
+    cursor = editor.textCursor()
+    if here == self.__ai_asked__ or cursor.hasSelection() or (
+        editor.isCompleting() or editor.getSuggestion() is not None):
+      return
+    block = cursor.block()
+    if block.text()[cursor.positionInBlock():].strip():
+      #  Only at the end of a line: a suggestion drawn in the middle of
+      #  one would cover the text after the cursor.
+      return
+    text = editor.toPlainText()
+    place = self._findIndex(text, cursor.position())
+    before = text[max(0, place - 6000):place]
+    after = text[place:place + 2000]
+    examples = []
+    if settings.get('aiLearn'):
+      kept = self.getAiMemory().findKept(before, settings.get('aiExamples'),
+                                         2500)
+      examples = [AiMemory.showExample(entry) for entry in kept]
+    if ai.ask(before, after, here, examples, editor.getPath() or ''):
+      self.__ai_asked__ = here
+
+  def _noteAccepted(self, editor: CodeEditor, start: int, end: int,
+                    text: str, continued: bool) -> None:
+    """A suggestion of the model was taken, or a part of it: where it
+    stands is followed through the edits after, and after 'aiKeepSeconds'
+    it is judged; see '_judgeAccepted'. A part that goes on a suggestion
+    partly taken before joins it, as one suggestion taken, while that is
+    not judged yet."""
+    if not self.getSettings().get('aiLearn'):
+      return
+    whole = editor.toPlainText()
+    if continued:
+      for one in reversed(self.__ai_pending__ or []):
+        if one['editor'] is editor:
+          tracker = one['tracker']
+          tracker.setPosition(tracker.selectionStart())
+          tracker.setPosition(end, QTextCursor.MoveMode.KeepAnchor)
+          one['offered'] += text
+          one['after'] = whole[self._findIndex(whole, end):]
+          one['at'] = time.perf_counter()
+          return
+    tracker = QTextCursor(editor.document())
+    tracker.setPosition(start)
+    tracker.setPosition(end, QTextCursor.MoveMode.KeepAnchor)
+    #  What is typed right after it is no part of it.
+    tracker.setKeepPositionOnInsert(True)
+    pending = self.__ai_pending__ or []
+    pending.append(dict(
+        editor=editor, tracker=tracker, offered=text,
+        before=whole[:self._findIndex(whole, start)],
+        after=whole[self._findIndex(whole, end):],
+        at=time.perf_counter(), path=editor.getPath(),
+        model=self.getAi().getModel()))
+    self.__ai_pending__ = pending
+
+  def _judgeAccepted(self, now: float) -> None:
+    """Judges each suggestion taken 'aiKeepSeconds' ago: kept, when
+    what stands where it was put is it, or it changed a little; erased,
+    when it was undone or deleted, or changed past knowing; and has the
+    memory remember it. One whose editor was closed is let go."""
+    pending = self.__ai_pending__
+    if not pending:
+      return
+    wait = self.getSettings().get('aiKeepSeconds')
+    editors = self.__window_tabs__.getEditors()
+    waiting = []
+    for one in pending:
+      if now - one['at'] < wait:
+        waiting.append(one)
+        continue
+      if one['editor'] not in editors:
+        continue
+      stood = one['tracker'].selectedText().replace('\u2029', '\n')
+      likeness = difflib.SequenceMatcher(None, one['offered'], stood).ratio()
+      outcome = 'kept' if stood.strip() and likeness >= 0.5 else 'erased'
+      try:
+        self.getAiMemory().record(
+            outcome, one['path'], one['model'], one['before'],
+            one['offered'], stood if outcome == 'kept' else '',
+            one['after'])
+      except OSError as refusal:
+        self.say('The suggestion taken cannot be remembered: %s' % refusal)
+    self.__ai_pending__ = waiting
+
+  def _showAi(self, model: Optional[str], why: str) -> None:
+    """Shows in the status bar the model asked for code, or, where none
+    is found to ask, a shrug, and why in its tip; nothing while the
+    completion is off or the server is still being found."""
+    label = self.__status_labels__['ai']
+    if model is not None:
+      self._setStatus('ai', 'AI: %s' % model)
+      tip = 'Code is offered by %s, at %s.' % (model,
+                                               self.getAi().getServer())
+      if self.getSettings().get('aiLearn'):
+        tip += ' It is shown the suggestions you kept most like your code: '
+        tip += '%d kept so far.' % self.getAiMemory().countKept()
+    elif why:
+      self._setStatus('ai', 'AI: %s' % self.getShrug())
+      tip = ('No model to offer code: %s. The server, %s, is asked again '
+             'every minute; see the settings, Ctrl+Alt+S.' % (
+                 why, self.getAi().getServer()))
+    else:
+      self._setStatus('ai', '')
+      tip = ''
+    if label.toolTip() != tip:
+      label.setToolTip(tip)
+
+  @staticmethod
+  def _findIndex(text: str, units: int) -> int:
+    """Gives the index in a text of Python of a place Qt counts in its
+    units of 16 bits."""
+    if text.isascii():
+      return units
+    count = 0
+    for index, letter in enumerate(text):
+      if count >= units:
+        return index
+      count += 2 if ord(letter) > 0xFFFF else 1
+    return len(text)
+
+  def showDiffWithHead(self) -> None:
+    """Shows what differs between the file shown, as the editor has it,
+    and git's last commit."""
+    editor = self.getCurrent()
+    path = None if editor is None else editor.getPath()
+    committed = None if path is None else GitChanges.readCommitted(path)
+    if committed is None:
+      self.say('git has no commit of this file.')
+      return
+    now = editor.toPlainText()
+    lines = difflib.unified_diff(
+        '\n'.join(committed).splitlines(True), now.splitlines(True),
+        'HEAD', 'in the editor')
+    text = ''.join(
+        line if line.endswith('\n') else line + '\n' for line in lines)
+    if not text:
+      self.say("'%s' has no changes since git's last commit." % (
+          editor.getTitle()))
+      return
+    dialog = DiffDialog(self)
+    dialog.setWindowTitle('Diff with HEAD')
+    dialog.setTitle("'%s' against git's last commit, HEAD" % (
+        editor.getTitle()))
+    dialog.setDiff(text)
+    dialog.exec()
+    dialog.deleteLater()
+
   def _showBranch(self) -> None:
     """Shows the branch of git of the folder open, if it is in a
     repository."""
@@ -1075,6 +1377,7 @@ class IdeWindow(QMainWindow):
         self.__analysis_due__ = now + self.PAUSE
         self.__changes_due__ = now + self.PAUSE
         self.__edited_at__ = now
+        self.__ai_typed_at__ = now
       self.__seen_key__ = key
       due = self.__analysis_due__
       if due is not None and now >= due and key != self.__analyzed_key__:
@@ -1089,6 +1392,7 @@ class IdeWindow(QMainWindow):
       self.__window_crumbs__.setCrumbs(Breadcrumbs.findCrumbs(
           editor.getTitle(), editor.getParsedAnalysis() or (
               editor.getAnalysis()), line))
+      self._tickAi(editor, now)
     else:
       self.__window_crumbs__.setCrumbs([])
     tabs.updateTitles()
@@ -1279,6 +1583,7 @@ class IdeWindow(QMainWindow):
         self.say(' '.join(["'%s' has no changes to save." % (
             editor.getTitle())] + said))
       return True
+    self._keepVersion(editor, editor.getPath(), None)
     try:
       editor.saveFile()
     except OSError as refusal:
@@ -1289,6 +1594,8 @@ class IdeWindow(QMainWindow):
       self._warn('Save', 'Cute IDE cannot save %s: %s' % (editor.getPath(),
                                                           refusal))
       return False
+    self._keepVersion(editor, editor.getPath(), 'auto-save' if auto else (
+        'save'))
     if editor.getPath().endswith('.py'):
       self.getIndex().noteFile(editor.getPath())
     self._refreshChanges(editor)
@@ -1306,11 +1613,13 @@ class IdeWindow(QMainWindow):
     if not path:
       return False
     said = self._runSaveActions(editor, path) if actions else []
+    self._keepVersion(editor, path, None)
     try:
       editor.saveFile(path)
     except OSError as refusal:
       self._warn('Save As', 'Cute IDE cannot save %s: %s' % (path, refusal))
       return False
+    self._keepVersion(editor, path, 'save')
     self.__window_tabs__.renameKey(editor)
     self.getIndex().noteCreated(editor.getPath())
     self.getSession().noteFile(editor.getPath())
@@ -1541,9 +1850,16 @@ class IdeWindow(QMainWindow):
       self._warn('Run', str(refusal))
       return
     self.__last_run__ = path
+    self.__last_config__ = None
 
   def runAgain(self) -> None:
-    """Runs the file run last again, saved first."""
+    """Runs again what ran last, the file or the run configuration,
+    saved first."""
+    if self.__last_config__ is not None:
+      for config in self.getSession().getRunConfigs():
+        if config.getName() == self.__last_config__:
+          self.runConfig(config)
+          return
     path = self.__last_run__
     if path is None:
       self.runFile()
@@ -1553,6 +1869,79 @@ class IdeWindow(QMainWindow):
       if not self.saveEditor(editor, False):
         return
     self._runPath(path)
+
+  def runConfig(self, config: RunConfig) -> None:
+    """Runs a run configuration in the panel Run: its script as Run File
+    runs it, saved first where it is open and changed, with its
+    arguments after, in its folder where it has one, with its
+    environment added, by its Python where it names one."""
+    script = os.path.abspath(config.getScript())
+    if not os.path.isfile(script):
+      self._warn('Run', "'%s' runs %s, which is no file." % (
+          config.getName(), script))
+      return
+    editor = self.__window_tabs__.findEditor(script)
+    if editor is not None and editor.isModified():
+      if not self.saveEditor(editor, False):
+        return
+    arguments, folder, roots, title = self._planRun(script)
+    try:
+      arguments = [*arguments, *config.getArguments()]
+      added = config.getEnvironment()
+    except ValueError as refusal:
+      self._warn('Run', "'%s': %s" % (config.getName(), refusal))
+      return
+    environment = self._createEnvironment(roots)
+    environment.update(added)
+    folder = config.getFolder() or folder
+    self._showPanel('Run')
+    try:
+      self.__run_panel__.run(config.getPython() or sys.executable,
+                             arguments, folder, environment,
+                             '%s: %s' % (config.getName(), title))
+    except OSError as refusal:
+      self._warn('Run', str(refusal))
+      return
+    self.__last_run__ = script
+    self.__last_config__ = config.getName()
+
+  def pickRunConfig(self) -> None:
+    """Shows the picker of the run configurations, and runs the one
+    chosen; with none kept, the dialog that makes them."""
+    configs = self.getSession().getRunConfigs()
+    if not configs:
+      self.editRunConfigs()
+      return
+
+    def provide(text: str) -> List[Row]:
+      found = []
+      for config in configs:
+        score = FuzzyMatch.score(text, config.getName())
+        if score is not None:
+          found.append((score[0], Row(config.getName(), config.describe(),
+                                      payload=config, places=score[1])))
+      return [row for _, row in sorted(found, key=lambda pair: -pair[0])]
+
+    self.__window_picker__.showPicker(
+        'Run Configuration', provide,
+        lambda row: self.runConfig(row.getPayload()))
+
+  def editRunConfigs(self) -> None:
+    """Shows the run configurations to edit, and keeps them when OK
+    closes the dialog."""
+    dialog = RunConfigDialog(self)
+    dialog.setConfigs(self.getSession().getRunConfigs())
+    editor = self.getCurrent()
+    if editor is not None and editor.getPath() is not None:
+      dialog.setSuggestedScript(editor.getPath())
+    dialog.exec()
+    configs = dialog.getAcceptedConfigs()
+    dialog.deleteLater()
+    if configs is None:
+      return
+    self.getSession().setRunConfigs(configs)
+    self._saveSession()
+    self.say('%d run configurations kept.' % len(configs))
 
   def stopRun(self) -> None:
     """Stops the program run, and the program debugged."""
@@ -1827,9 +2216,52 @@ class IdeWindow(QMainWindow):
       self.say('Auto-saved %d file%s.' % (saved, '' if saved == 1 else 's'))
     return saved
 
+  def _keepVersion(self, editor: CodeEditor, path: str,
+                   why: Optional[str]) -> None:
+    """Keeps a version of a file in the local history: with no reason,
+    before it is first written, the file as it is on the disk, where the
+    history has none of it yet; else the text of the editor, for the
+    reason given. A version that cannot be kept is told of in the status
+    bar, and the save goes on."""
+    history = self.getLocalHistory()
+    try:
+      if why is not None:
+        history.record(path, editor.toPlainText(), why)
+      elif os.path.isfile(path) and not history.hasVersions(path):
+        with open(path, encoding='utf-8') as file:
+          history.record(path, file.read().replace('\r\n', '\n'), 'disk')
+    except (OSError, UnicodeDecodeError) as refusal:
+      self.say('The local history cannot keep %s: %s' % (path, refusal))
+
+  def showLocalHistory(self) -> None:
+    """Shows the versions kept of the file shown, and puts the one chosen
+    back in the editor, as one step to undo, after keeping the text the
+    editor has as a version of its own."""
+    editor = self.getCurrent()
+    if editor is None or editor.getPath() is None:
+      self.say('The local history keeps files that are saved.')
+      return
+    history = self.getLocalHistory()
+    dialog = LocalHistoryDialog(self)
+    dialog.setHistory(history)
+    dialog.setEditor(editor)
+    dialog.exec()
+    stamp = dialog.getChosenStamp()
+    dialog.deleteLater()
+    if stamp is None:
+      return
+    path = editor.getPath()
+    text = history.readVersion(path, stamp)
+    self._keepVersion(editor, path, 'revert')
+    editor.replaceText(text)
+    self.say('Put back the version of %s kept %s.' % (
+        editor.getTitle(), LocalHistoryDialog.showStamp(stamp)))
+
   def openSettings(self) -> None:
     """Shows the settings, and keeps what is set when OK closes them."""
     dialog = SettingsDialog(self.getSettings(), self)
+    dialog.setCommands(self.getDefaultKeys())
+    dialog.setSuggestionCommands(self.SUGGESTION_COMMANDS)
     dialog.exec()
     if dialog.isAccepted():
       self.setSettings(dialog.createSettings())

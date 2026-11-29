@@ -15,7 +15,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.waitaminute import MissingVariable
 
-from cutienator.QtCore import QPointF, QRect, QRectF, Qt
+from cutienator.QtCore import QEvent, QPointF, QRect, QRectF, Qt
+from cutienator.QtGui import QFontMetricsF, QKeyEvent, QKeySequence
 from cutienator.QtGui import QPainter, QPainterPath, QPalette, QPen
 from cutienator.QtGui import QTextCursor
 from cutienator.QtWidgets import QFrame, QPlainTextEdit, QToolTip, QWidget
@@ -39,7 +40,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable, Dict, List, Optional, Tuple
 
   from cutienator.QtCore import QPoint
-  from cutienator.QtGui import QFocusEvent, QKeyEvent, QMouseEvent
+  from cutienator.QtGui import QFocusEvent, QMouseEvent
   from cutienator.QtGui import QPaintEvent, QResizeEvent, QTextBlock
   from cutienator.QtGui import QWheelEvent
 
@@ -63,7 +64,11 @@ class CodeEditor(QPlainTextEdit):
   goes to the code of the line; brackets and quotes come in pairs;
   Backspace takes back a unit of indentation; Ctrl+Space, a '.' or two
   letters of a name offer names to finish it (see 'CompletionSource');
-  Ctrl and a click go to where the name is defined.
+  Ctrl and a click go to where the name is defined. What a language
+  model offers: Tab takes all of it, Esc drops it, and the keys of
+  'setSuggestionKeys' take its next word or the rest of its line, the
+  rest staying offered; while it shows, those keys go before a command
+  of the menus that has them too.
 
   The editor keeps the breakpoints and the bookmarks of its lines, as
   'LineMarks', so they stay with their lines as the text is edited; the
@@ -81,6 +86,30 @@ class CodeEditor(QPlainTextEdit):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def findWordEnd(text: str) -> int:
+    """Gives how much of what the model offers its next word is: the
+    spaces and line breaks before it, and a name or a number, or a run
+    of other signs, as '(' or '):'; all of it when only spaces are
+    left."""
+    found = re.match(r'\s*(?:\w+|[^\w\s]+)', text)
+    return len(text) if found is None else found.end()
+
+  @staticmethod
+  def findLineEnd(text: str) -> int:
+    """Gives how much of what the model offers is the rest of the line
+    it begins on, the line break after it left out; when it begins with
+    a line break, the next line, the break included."""
+    end = text.find('\n', 1 if text.startswith('\n') else 0)
+    return len(text) if end < 0 else end
+
+  @staticmethod
+  def findPressedKeys(event: QKeyEvent) -> str:
+    """Gives the keys of a key event in Qt's portable text, as the keymap
+    has them, as 'Ctrl+Right'; the keypad is no part of them."""
+    combined = event.keyCombination().toCombined()
+    return QKeySequence(combined).toString().replace('Num+', '')
 
   @staticmethod
   def readStamp(path: str) -> Optional[Tuple[int, int]]:
@@ -154,6 +183,17 @@ class CodeEditor(QPlainTextEdit):
   __fold_boxes__ = None
   __definition_action__ = None
   __escape_action__ = None
+  #  What a language model offers to go on with, where the cursor was,
+  #  at what revision of the text; see 'getSuggestion'.
+  __ai_text__ = None
+  __ai_place__ = None
+  __ai_revision__ = None
+  #  Whether what is offered is the rest of a suggestion partly taken.
+  __ai_taken__ = False
+  #  The keys taking the next word and the rest of the line offered.
+  __word_keys__ = ''
+  __line_keys__ = ''
+  __accept_action__ = None
   __zoom_action__ = None
   __breakpoint_action__ = None
   __editor_breakpoints__ = None
@@ -329,6 +369,18 @@ class CodeEditor(QPlainTextEdit):
       self.__completion_list__ = listed
     return self.__completion_list__
 
+  def getSuggestion(self) -> Optional[str]:
+    """Gives what a language model offers to go on with at the cursor,
+    or None: there is none, or the cursor moved, or the text changed, or
+    text is selected, since it was offered."""
+    if self.__ai_text__ is None:
+      return None
+    cursor = self.textCursor()
+    if cursor.hasSelection() or cursor.position() != self.__ai_place__ or (
+        self.document().revision() != self.__ai_revision__):
+      return None
+    return self.__ai_text__
+
   def isCompleting(self) -> bool:
     """Tells whether names are offered."""
     listed = self.__completion_list__
@@ -411,6 +463,20 @@ class CodeEditor(QPlainTextEdit):
     """Sets the function Ctrl and a click call, with the editor and the
     position clicked."""
     self.__definition_action__ = action
+
+  def setAcceptAction(self, action: Callable[
+      [CodeEditor, int, int, str, bool], None]) -> None:
+    """Sets the function told when a suggestion of the model is taken,
+    or a part of it: the editor, where the text put in begins and ends,
+    in Qt's units, the text, and whether it goes on a suggestion partly
+    taken before."""
+    self.__accept_action__ = action
+
+  def setSuggestionKeys(self, word: str, line: str) -> None:
+    """Sets the keys that take the next word and the rest of the line of
+    what the model offers, in Qt's portable text, '' for none."""
+    self.__word_keys__ = word
+    self.__line_keys__ = line
 
   def setEscapeAction(self, action: Callable[[], None]) -> None:
     """Sets the function Escape calls when no names are offered."""
@@ -748,10 +814,15 @@ class CodeEditor(QPlainTextEdit):
 
   def _afterType(self, text: str) -> None:
     """After a key: notes the cursor, and offers names or updates
-    them."""
+    them; what the model offered stays as far as the key typed it."""
     self._noteCursor()
+    self._typeThrough(text)
     if self.isCompleting():
       self._updateCompletion()
+    elif self.getSuggestion() is not None:
+      #  The names would take Tab from what the model offers; Ctrl+Space
+      #  still shows them.
+      return
     elif text and (text == '.' or re.fullmatch(r'\w', text)):
       if text != '.' or self.isPython():
         self._showCompletion(False)
@@ -786,6 +857,20 @@ class CodeEditor(QPlainTextEdit):
   #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def event(self, event: QEvent) -> bool:
+    """While the model offers code, takes the keys of its next word and
+    of the rest of its line before a command of the menus that has them
+    too, as Forward has Ctrl+Alt+Right: Qt asks the editor first, by a
+    'ShortcutOverride', and then gives them to 'keyPressEvent'."""
+    if self.__ai_text__ is not None and (
+        event.type() is QEvent.Type.ShortcutOverride) and isinstance(
+        event, QKeyEvent) and self.getSuggestion() is not None:
+      pressed = self.findPressedKeys(event)
+      if pressed and pressed in (self.__word_keys__, self.__line_keys__):
+        event.accept()
+        return True
+    return super().event(event)
+
   def keyPressEvent(self, event: QKeyEvent) -> None:
     """The smart keys of the editor; see the class."""
     key, Key = event.key(), Qt.Key
@@ -796,6 +881,22 @@ class CodeEditor(QPlainTextEdit):
     unit, python = self.__indent_unit__, self.isPython()
     if self.isCompleting() and self._handleCompletionKey(event):
       return
+    if self.getSuggestion() is not None:
+      pressed = self.findPressedKeys(event)
+      if pressed and pressed == self.__word_keys__:
+        self.acceptSuggestedWord()
+        return
+      if pressed and pressed == self.__line_keys__:
+        self.acceptSuggestedLine()
+        return
+    if self.getSuggestion() is not None and not (ctrl or alt):
+      if key == Key.Key_Tab.value and not shift:
+        self.acceptSuggestion()
+        self._afterType('')
+        return
+      if key == Key.Key_Escape.value:
+        self.clearSuggestion()
+        return
     if key == Key.Key_Space.value and ctrl:
       self._showCompletion(True)
       return
@@ -912,6 +1013,9 @@ class CodeEditor(QPlainTextEdit):
     painter = QPainter(self.viewport())
     painter.setRenderHint(QPainter.RenderHint.Antialiasing)
     self._drawOver(painter, lines)
+    suggestion = self.getSuggestion()
+    if suggestion:
+      self._drawSuggestion(painter, suggestion)
     painter.end()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -922,6 +1026,112 @@ class CodeEditor(QPlainTextEdit):
     """Offers names to finish the word at the cursor, as Ctrl+Space
     does."""
     self._showCompletion(True)
+
+  def setSuggestion(self, text: str) -> None:
+    """Shows what a language model offers to go on with at the cursor,
+    gray, after it; Tab takes it, Esc drops it, and typing what it
+    begins with keeps the rest."""
+    self.__ai_text__ = text
+    self.__ai_taken__ = False
+    self.__ai_place__ = self.textCursor().position()
+    self.__ai_revision__ = self.document().revision()
+    self.viewport().update()
+
+  def clearSuggestion(self) -> None:
+    """Drops what the model offered."""
+    self.__ai_taken__ = False
+    if self.__ai_text__ is not None:
+      self.__ai_text__ = None
+      self.viewport().update()
+
+  def acceptSuggestion(self) -> bool:
+    """Puts what the model offered at the cursor, as one step to undo;
+    tells whether there was any."""
+    return self._takeSuggestion(None)
+
+  def acceptSuggestedWord(self) -> bool:
+    """Puts the next word of what the model offered at the cursor, as
+    one step to undo, the rest staying offered; see 'findWordEnd'. Tells
+    whether there was any."""
+    return self._takeSuggestion(self.findWordEnd)
+
+  def acceptSuggestedLine(self) -> bool:
+    """Puts the rest of the line of what the model offered at the
+    cursor, as one step to undo, the rest staying offered; see
+    'findLineEnd'. Tells whether there was any."""
+    return self._takeSuggestion(self.findLineEnd)
+
+  def _takeSuggestion(self, findEnd: Optional[Callable[[str], int]]
+                      ) -> bool:
+    """Puts what the model offered at the cursor, as much as a function
+    finds, or all of it for None, as one step to undo; offers the rest,
+    and tells the function of 'setAcceptAction'. Tells whether there was
+    any."""
+    text = self.getSuggestion()
+    continued = self.__ai_taken__
+    self.clearSuggestion()
+    if not text:
+      return False
+    count = len(text) if findEnd is None else findEnd(text)
+    taken, rest = text[:count], text[count:]
+    cursor = self.textCursor()
+    start = cursor.position()
+    cursor.beginEditBlock()
+    cursor.insertText(taken)
+    cursor.endEditBlock()
+    self.setTextCursor(cursor)
+    if rest:
+      self.setSuggestion(rest)
+      self.__ai_taken__ = True
+    if self.__accept_action__ is not None:
+      self.__accept_action__(self, start, cursor.position(), taken,
+                             continued)
+    return True
+
+  def _typeThrough(self, text: str) -> None:
+    """After a key typed what the model offered begins with, the rest of
+    it stays offered; after any other key, it goes."""
+    offered = self.__ai_text__
+    if offered is None:
+      return
+    units = len(text.encode('utf-16-le')) // 2
+    cursor = self.textCursor()
+    if text and offered.startswith(text) and len(offered) > len(text) and (
+        not cursor.hasSelection()) and (
+        cursor.position() == self.__ai_place__ + units):
+      self.__ai_text__ = offered[len(text):]
+      self.__ai_place__ = cursor.position()
+      self.__ai_revision__ = self.document().revision()
+      return
+    self.clearSuggestion()
+
+  def _drawSuggestion(self, painter: QPainter, text: str) -> None:
+    """Draws what the model offers: its first line gray after the
+    cursor, the lines after it in a box under the line of the cursor."""
+    shown = text.replace('\t', ' ' * self.getSettings().get('tabWidth'))
+    first, *rest = shown.split('\n')
+    place = self.cursorRect()
+    height = self.getLineHeight()
+    metrics = QFontMetricsF(self.font())
+    painter.setFont(self.font())
+    painter.setPen(CodeStyle.getColor('weak'))
+    if first:
+      painter.drawText(QPointF(place.left() + 1, place.top()
+                               + metrics.ascent()), first)
+    if not rest:
+      return
+    left = self._getLeft()
+    advance = CodeStyle.getAdvance()
+    widest = max(len(line) for line in rest)
+    box = QRectF(left - 2, place.top() + height, widest * advance + 12,
+                 len(rest) * height + 4)
+    painter.setPen(CodeStyle.getColor('margin'))
+    painter.setBrush(CodeStyle.getColor('current line', 240))
+    painter.drawRoundedRect(box, 3, 3)
+    painter.setPen(CodeStyle.getColor('weak'))
+    for index, line in enumerate(rest):
+      painter.drawText(QPointF(left + 4, box.top() + 2 + index * height
+                               + metrics.ascent()), line)
 
   def loadFile(self, path: str) -> None:
     """

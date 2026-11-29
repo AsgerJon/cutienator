@@ -23,6 +23,7 @@ from ._wait import WAIT
 from ._cute_overload import CuteOverload
 from ._cute_space import CuteSpace
 from ._meta_cute import MetaCute
+from ._event_classes import EventClasses
 from ._cute_mixin import CuteMixin
 from ._cute_map import CuteMap
 
@@ -43,6 +44,7 @@ __all__ = (
     'WAIT',
     'CuteOverload',
     'CuteSpace',
+    'EventClasses',
     'MetaCute',
     'CuteMixin',
     'CuteMap',

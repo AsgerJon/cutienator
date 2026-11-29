@@ -31,6 +31,8 @@ from bin.dev_tooling.yolo_dev import runTests, runTest, yolo
 from examples.cute_paint import main as launchCutePaint
 from examples.cute_video import main as launchCuteVideo
 from examples.cute_ide import main as launchCuteIde
+from examples.cute_ide import IdeWindow, Session
+from examples.cute_kit import Theme
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import TypeAlias, Union, Optional, Callable
@@ -203,5 +205,29 @@ def tester05() -> int:
   return 0 if app is not None else 1
 
 
+def tester06() -> int:
+  """
+  Launches Cute IDE on the folder 'examples' with code offered by a
+  language model on this machine: LM Studio's server, at its address
+  'http://127.0.0.1:1234/v1', serving a model of code, as
+  qwen2.5-coder-1.5b. The completion is turned on, should the session
+  have it off; the model found shows in the status bar as 'AI: ...'.
+  Type, and stop at the end of a line: what the model offers shows gray
+  after the cursor; Tab takes it, Esc drops it. The server, the model and
+  the delay are on the page 'AI Completion' of the settings, Ctrl+Alt+S.
+  The run ends when the window is closed.
+  """
+  here = os.path.dirname(os.path.abspath(__file__))
+  app = QApplication(sys.argv)
+  Theme.apply(app)
+  window = IdeWindow()
+  window.setSession(Session.load())
+  window.build()
+  window.restoreSession(os.path.join(here, 'examples'))
+  window.setSettings(window.getSettings().replace(aiComplete=True))
+  window.show()
+  return QApplication.exec()
+
+
 if __name__ == '__main__':
-  yolo(tester04)
+  yolo(tester06)
