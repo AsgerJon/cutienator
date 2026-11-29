@@ -15,8 +15,10 @@ What it does
   folding, the guides of indentation, the line of the cursor, the
   other places of the name at the cursor, the partner of a bracket,
   smart Return, Tab, Home and Backspace, brackets and quotes in pairs,
-  comment, duplicate, delete and move lines, and names offered to
-  finish a word.
+  comment, duplicate, delete and move lines, names offered to finish a
+  word, the selection grown and shrunk by the parts of the code,
+  Alt+Shift+Right and Alt+Shift+Left, and the headers of the blocks
+  the top of the view is in kept at the top, a click going to them.
 - The problems of a file found as it is typed, by Python's own 'ast':
   what Python refuses, and imports, variables and code never used,
   '== None', bare 'except:' and more; drawn as wavy lines, listed in a

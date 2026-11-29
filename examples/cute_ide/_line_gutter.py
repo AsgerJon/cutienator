@@ -193,7 +193,9 @@ class LineGutter(QWidget):
     return QSize(self.getWidthNeeded(), 0)
 
   def paintEvent(self, event: QPaintEvent) -> None:
-    """Draws the numbers, the marks and the arrows of the lines seen."""
+    """Draws the numbers, the marks and the arrows of the lines seen, and
+    over them the numbers of the lines the editor keeps at its top; see
+    'CodeEditor.findStickyLines'."""
     editor = self.getEditor()
     painter = QPainter(self)
     painter.setRenderHint(QPainter.RenderHint.Antialiasing)
@@ -226,6 +228,18 @@ class LineGutter(QWidget):
         self._drawChange(painter, top, height, changes[number])
       if text.strip() and FoldRanges.isFoldable(block):
         self._drawArrow(painter, top, height, FoldRanges.isFolded(block))
+    sticky = editor.findStickyLines()
+    for row, number in enumerate(sticky):
+      top = row * height
+      painter.fillRect(QRectF(0, top, self.width(), height),
+                       CodeStyle.getColor('gutter'))
+      painter.setPen(bright if number == current else dim)
+      painter.drawText(QRectF(self.MARKS, top, right - self.MARKS, height),
+                       flags, str(number + 1))
+    if sticky:
+      painter.setPen(CodeStyle.getColor('fold'))
+      line = len(sticky) * height - 0.5
+      painter.drawLine(QPointF(0, line), QPointF(self.width(), line))
     painter.end()
 
   def mousePressEvent(self, event: QMouseEvent) -> None:

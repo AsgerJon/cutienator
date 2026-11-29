@@ -346,6 +346,8 @@ class SettingsDialog(QDialog):
     self._addCheck(form, 'spacesAroundOperators', 'Spaces around '
                    'operators')
     self._addCheck(form, 'spaceAfterComma', 'A space after a comma')
+    self._addSpin(form, 'stickyLines', 'Headers kept at the top of the '
+                  'editor, at most:', ' lines')
     self._addNote(form, 'Code > Reformat Code, Ctrl+Alt+L, reformats the '
                   'file shown to this style; the sample shows how.')
     preview = QPlainTextEdit()

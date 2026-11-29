@@ -630,6 +630,10 @@ class IdeWindow(QMainWindow):
     add(menu, 'Move Lines Do&wn', 'Alt+Shift+Down', edit(
         lambda e: EditActions.moveLines(e, False)))
     add(menu, 'C&omplete', None, edit(lambda e: e.complete()))
+    add(menu, 'E&xtend Selection', 'Alt+Shift+Right',
+        edit(lambda e: e.extendSelection()))
+    add(menu, 'Shrin&k Selection', 'Alt+Shift+Left',
+        edit(lambda e: e.shrinkSelection()))
     for text, keys, take in (
         ('Accept &Suggested Word', 'Ctrl+Right',
          lambda e: e.acceptSuggestedWord()),

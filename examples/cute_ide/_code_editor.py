@@ -34,6 +34,7 @@ from ._line_gutter import LineGutter
 from ._line_marks import LineMarks
 from ._python_highlighter import PythonHighlighter
 from ._python_lexer import PythonLexer
+from ._selection_steps import SelectionSteps
 from ._text_units import TextUnits
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -64,7 +65,9 @@ class CodeEditor(QPlainTextEdit):
   goes to the code of the line; brackets and quotes come in pairs;
   Backspace takes back a unit of indentation; Ctrl+Space, a '.' or two
   letters of a name offer names to finish it (see 'CompletionSource');
-  Ctrl and a click go to where the name is defined. What a language
+  Ctrl and a click go to where the name is defined; Extend Selection
+  and Shrink Selection grow and shrink the selection by the parts of
+  the code, see 'SelectionSteps'. What a language
   model offers: Tab takes all of it, Esc drops it, and the keys of
   'setSuggestionKeys' take its next word or the rest of its line, the
   rest staying offered; while it shows, those keys go before a command
@@ -194,6 +197,16 @@ class CodeEditor(QPlainTextEdit):
   __word_keys__ = ''
   __line_keys__ = ''
   __accept_action__ = None
+  #  The selections Extend Selection grew from, and the one it made.
+  __selection_steps__ = None
+  __selection_grown__ = None
+  #  The most lines of the blocks the top of the view is in drawn at the
+  #  top, those found for a first line and revision, and where each is
+  #  drawn, for a click; see 'findStickyLines'.
+  __sticky_count__ = 5
+  __sticky_key__ = None
+  __sticky_lines__ = None
+  __sticky_rows__ = None
   __zoom_action__ = None
   __breakpoint_action__ = None
   __editor_breakpoints__ = None
@@ -339,6 +352,36 @@ class CodeEditor(QPlainTextEdit):
       return False
     return self.readStamp(self.__editor_path__) != self.__disk_stamp__
 
+  def findStickyLines(self) -> List[int]:
+    """Gives the numbers, from 0, of the lines drawn at the top of the
+    view: the headers of the blocks the first line seen is in, as a
+    'class', a 'def', an 'if' or a 'for', the outermost first, at most
+    as many as the settings say, the innermost kept."""
+    first = self.firstVisibleBlock()
+    count = self.__sticky_count__
+    if count <= 0 or not first.isValid() or first.blockNumber() == 0:
+      return []
+    key = (first.blockNumber(), self.document().revision(), count)
+    if key == self.__sticky_key__:
+      return list(self.__sticky_lines__)
+    want, block = None, first
+    while block.isValid() and want is None:
+      want = FoldRanges.indentOf(block.text())
+      block = block.next()
+    headers, block = [], first.previous()
+    header = re.compile(r'\s*(async\s+)?(class|def|if|elif|else|for|'
+                        r'while|with|try|except|finally|match|case)\b')
+    while block.isValid() and want:
+      indent = FoldRanges.indentOf(block.text())
+      if indent is not None and indent < want:
+        if header.match(block.text()):
+          headers.append(block.blockNumber())
+        want = indent
+      block = block.previous()
+    found = headers[::-1][-count:]
+    self.__sticky_key__, self.__sticky_lines__ = key, found
+    return list(found)
+
   def findVisibleLines(self) -> List[Line]:
     """Gives the lines seen, each its block, the top of its line in the
     viewport, its number from 0 and its text."""
@@ -433,6 +476,7 @@ class CodeEditor(QPlainTextEdit):
     and the settings say to keep it, else the style's; how wide a tab is
     drawn; where the margin is."""
     self.__editor_settings__ = settings
+    self.__sticky_count__ = settings.get('stickyLines')
     found = self.findIndentUnit(self.toPlainText(), None)
     if found is None or not settings.get('detectIndent'):
       found = settings.getIndentUnit()
@@ -944,6 +988,11 @@ class CodeEditor(QPlainTextEdit):
     clicked is defined; else places the cursor."""
     self._hideCompletion()
     point = event.position()
+    for top, bottom, line in self.__sticky_rows__ or ():
+      if top <= point.y() < bottom:
+        self.goTo(line + 1, 0, 0, False)
+        self._noteCursor()
+        return
     for box, line in self.__fold_boxes__ or ():
       if box.contains(point):
         self.toggleFold(self.document().findBlockByNumber(line))
@@ -1016,7 +1065,32 @@ class CodeEditor(QPlainTextEdit):
     suggestion = self.getSuggestion()
     if suggestion:
       self._drawSuggestion(painter, suggestion)
+    self._drawSticky(painter)
     painter.end()
+
+  def _drawSticky(self, painter: QPainter) -> None:
+    """Draws the lines of 'findStickyLines' at the top of the view, as
+    the highlighter colors them, over a ground of their own, with a
+    line under them."""
+    rows = []
+    numbers = self.findStickyLines()
+    if numbers:
+      height = self.getLineHeight()
+      width = self.viewport().width()
+      x = self.contentOffset().x()
+      bottom = height * len(numbers)
+      painter.fillRect(QRectF(0, 0, width, bottom),
+                       CodeStyle.getColor('gutter'))
+      document = self.document()
+      for row, number in enumerate(numbers):
+        top = row * height
+        layout = document.findBlockByNumber(number).layout()
+        layout.draw(painter, QPointF(x, top), [])
+        rows.append((top, top + height, number))
+      painter.setPen(CodeStyle.getColor('fold'))
+      line = bottom - 0.5
+      painter.drawLine(QPointF(0, line), QPointF(width, line))
+    self.__sticky_rows__ = rows
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1026,6 +1100,44 @@ class CodeEditor(QPlainTextEdit):
     """Offers names to finish the word at the cursor, as Ctrl+Space
     does."""
     self._showCompletion(True)
+
+  def extendSelection(self) -> bool:
+    """Grows the selection to the smallest part of the code that holds
+    it and is larger; see 'SelectionSteps'. Tells whether it grew."""
+    cursor = self.textCursor()
+    here = (cursor.selectionStart(), cursor.selectionEnd())
+    if here != self.__selection_grown__:
+      self.__selection_steps__ = []
+    text = self.toPlainText()
+    start = TextUnits.fromUnits(text, here[0])
+    end = TextUnits.fromUnits(text, here[1])
+    first, last = SelectionSteps.findLarger(text, start, end)
+    if (first, last) == (start, end):
+      return False
+    self.__selection_steps__.append(here)
+    self._selectUnits(TextUnits.toUnits(text, first),
+                      TextUnits.toUnits(text, last))
+    return True
+
+  def shrinkSelection(self) -> bool:
+    """Gives back the selection Extend Selection grew the one shown from;
+    tells whether there was one. A selection made otherwise is left."""
+    cursor = self.textCursor()
+    here = (cursor.selectionStart(), cursor.selectionEnd())
+    if here != self.__selection_grown__ or not self.__selection_steps__:
+      return False
+    self._selectUnits(*self.__selection_steps__.pop())
+    return True
+
+  def _selectUnits(self, start: int, end: int) -> None:
+    """Selects from a place to another, in Qt's units, the cursor at the
+    end, and keeps it as the selection grown."""
+    cursor = self.textCursor()
+    cursor.setPosition(start)
+    cursor.setPosition(end, QTextCursor.MoveMode.KeepAnchor)
+    self.setTextCursor(cursor)
+    self.__selection_grown__ = (start, end)
+    self._noteCursor()
 
   def setSuggestion(self, text: str) -> None:
     """Shows what a language model offers to go on with at the cursor,

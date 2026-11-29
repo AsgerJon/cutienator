@@ -26,6 +26,10 @@ class IdeSettings:
   lines in a row; 'spacesBeforeComment', before a comment after code;
   'spacesAroundOperators' and 'spaceAfterComma', for a reformat.
 
+  The editor: 'stickyLines', the most headers of the blocks the top of
+  the view is in, as a 'class' and a 'def', drawn at the top of it, 0
+  for none.
+
   The actions on save, each run when the user saves, not when the IDE
   saves by itself, and run before it is asked whether the file has
   changes, so a file with none is written when they change it:
@@ -146,6 +150,7 @@ class IdeSettings:
       'aiKeepSeconds': (30, 1, 600),
       'aiExamples': (3, 0, 8),
       'keymap': ({},),
+      'stickyLines': (5, 0, 10),
   }
 
   #  Fallback Variables
