@@ -5702,8 +5702,6 @@ void ritual_own_ZN16QQuickGraphsItem31startRecordingRemovesAndInsertsEv(
 //  in the place of an address and a count.
 
 #if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
-#include <QtQml/QQmlListProperty>
-#include <QtGraphs/QCustom3DItem>
 
 //  reads the data member QQuick3DModel *
 //      QQuickGraphsItem::m_targetVisualizer
@@ -7670,20 +7668,6 @@ void ritual_set_16QQuickGraphsItem13m_activeTheme(
     QQuickGraphsItem *self,
     QGraphsTheme *value) {
   self->m_activeTheme = value;
-}
-
-//  a QQmlListProperty<QCustom3DItem> a ritual of QQuickGraphsItem gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QQuickGraphsItem__QQmlListProperty_QCustom3DItem(
-    QQmlListProperty<QCustom3DItem> *self) {
-  delete self;
-}
-
-//  a QQuickGraphsItem::MultiAxis a ritual of QQuickGraphsItem gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QQuickGraphsItem__QQuickGraphsItem_MultiAxis(
-    QQuickGraphsItem::MultiAxis *self) {
-  delete self;
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))

@@ -50,20 +50,21 @@ class QSerialPortPrivate(QIODevicePrivate):
   -----------
 
   Every function of Qt's QSerialPortPrivate that has a ritual and that Python
-  can call so far, 18 names in all: 'q_func', 'setError', 'setBindableError',
+  can call so far, 19 names in all: 'q_func', 'setError', 'setBindableError',
   '_qt_property_error_offset', 'setBindableDataBits',
   '_qt_property_dataBits_offset', 'setBindableParity',
   '_qt_property_parity_offset', 'setBindableStopBits',
   '_qt_property_stopBits_offset', 'setBindableFlowControl',
   '_qt_property_flowControl_offset', 'setBindableBreakEnabled',
-  '_qt_property_isBreakEnabled_offset', 'isReadNotificationEnabled',
-  'isWriteNotificationEnabled', 'writeToPort', 'handleException'. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QSerialPortPrivate that Python can read are attributes, 18 in all:
-  'readBufferMaxSize', 'writeBufferMaxSize', 'systemLocation',
-  'inputBaudRate', 'outputBaudRate', 'settingsRestoredOnClose',
-  'emittedReadyRead', 'descriptor', 'readNotifier', 'writeNotifier',
-  'exceptionNotifier', 'readPortNotifierCalled', 'readPortNotifierState',
+  '_qt_property_isBreakEnabled_offset', 'settingFromBaudRate',
+  'isReadNotificationEnabled', 'isWriteNotificationEnabled', 'writeToPort',
+  'handleException'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QSerialPortPrivate that Python can read are
+  attributes, 18 in all: 'readBufferMaxSize', 'writeBufferMaxSize',
+  'systemLocation', 'inputBaudRate', 'outputBaudRate',
+  'settingsRestoredOnClose', 'emittedReadyRead', 'descriptor',
+  'readNotifier', 'writeNotifier', 'exceptionNotifier',
+  'readPortNotifierCalled', 'readPortNotifierState',
   'readPortNotifierStateSet', 'emittedBytesWritten', 'pendingBytesWritten',
   'writeSequenceStarted', 'gotException'; see the section 'NAMESPACE'.
 
@@ -79,9 +80,9 @@ class QSerialPortPrivate(QIODevicePrivate):
   What has no ritual
   ------------------
 
-  33 of the 54 functions Qt declares: 23 cannot be called and cannot be
+  32 of the 54 functions Qt declares: 23 cannot be called and cannot be
   called through the meta-object and cannot be copied; 8 leans on
-  'QSerialPortPrivate; 2 Qt's library has no name for it, and its code in
+  'QSerialPortPrivate; 1 Qt's library has no name for it, and its code in
   Qt's source does not compile apart from its file.
 
   What to expect
@@ -102,11 +103,10 @@ class QSerialPortPrivate(QIODevicePrivate):
     'setCustomBaudRate', 'setDataBits', 'setDataTerminalReady',
     'setFlowControl', 'setParity', 'setReadNotificationEnabled',
     'setRequestToSend', 'setStandardBaudRate', 'setStopBits', 'setTermios',
-    'setWriteNotificationEnabled', 'settingFromBaudRate',
-    'standardBaudRates', 'startAsyncRead', 'startAsyncWrite',
-    'waitForBytesWritten', 'waitForReadOrWrite', 'waitForReadyRead',
-    'writeData', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    'setWriteNotificationEnabled', 'standardBaudRates', 'startAsyncRead',
+    'startAsyncWrite', 'waitForBytesWritten', 'waitForReadOrWrite',
+    'waitForReadyRead', 'writeData', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -192,6 +192,27 @@ class QSerialPortPrivate(QIODevicePrivate):
     return Rituals.call(
         'ritual_ZN18QSerialPortPrivate34_qt_property_isBreakEnabled_offsetE'
         'v',
+    )
+
+  @staticmethod
+  @overload(int)
+  def settingFromBaudRate(baudRate: int) -> int:
+    """
+    Calls Qt's 'qint32 QSerialPortPrivate::settingFromBaudRate(qint32
+    baudRate)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qserialportprivate.html#settingFromBaudRate
+
+    Parameters
+    ----------
+
+    baudRate : int
+      Passed on as it is.
+    """
+    #  qint32 QSerialPortPrivate::settingFromBaudRate(qint32 baudRate)
+    return Rituals.call(
+        'ritual_ZN18QSerialPortPrivate19settingFromBaudRateEi', baudRate,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1462,22 +1483,6 @@ class QSerialPortPrivate(QIODevicePrivate):
         "leans on 'QSerialPortPrivate::getSystemError(int) const', which "
         "Qt's source does not mark for use from outside Qt and has no code "
         "for that could be taken.")
-
-  @staticmethod
-  def settingFromBaudRate(*__, **_) -> Never:
-    """
-    Qt's 'qint32 QSerialPortPrivate::settingFromBaudRate(qint32 baudRate)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier
-    'standardBaudRateMap'; did you mean 'standardBaudRates'?.
-    """
-    raise NotImplementedError(
-        "'QSerialPortPrivate.settingFromBaudRate' has no cute function yet. "
-        "Qt's 'qint32 QSerialPortPrivate::settingFromBaudRate(qint32 "
-        "baudRate)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'standardBaudRateMap'; did you mean "
-        "'standardBaudRates'?.")
 
   @staticmethod
   def standardBaudRates(*__, **_) -> Never:

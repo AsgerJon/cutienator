@@ -89,6 +89,9 @@ class PointRenderer(QQuickItem):
     class yet.
   - Qt's 'SeriesStyle PointRenderer::getSeriesStyle(PointGroup *group)':
     names 'PointRenderer::PointGroup', which has no cute class yet.
+  - Qt's 'void PointRenderer::updatePointDelegate(QXYSeries *series,
+    PointGroup *group, qsizetype pointIndex, qreal x, qreal y)': names
+    'PointRenderer::PointGroup', which has no cute class yet.
   - Qt's 'void PointRenderer::destroyGroupMarkers(PointGroup *group,
     qsizetype keepCount)': names 'PointRenderer::PointGroup', which has no
     cute class yet.
@@ -98,7 +101,7 @@ class PointRenderer(QQuickItem):
   What has no ritual
   ------------------
 
-  11 of the 36 functions Qt declares: 6 Qt's library has no name for it, and
+  10 of the 36 functions Qt declares: 5 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 3 leans on
   'PointRenderer; 2 not a gap.
 
@@ -1452,17 +1455,14 @@ class PointRenderer(QQuickItem):
   def updatePointDelegate(*__, **_) -> Never:
     """
     Qt's 'void PointRenderer::updatePointDelegate(QXYSeries *series,
-    PointGroup *group, qsizetype pointIndex, qreal x, qreal y)': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: use of undeclared identifier 'TAG_POINT_SELECTED'.
+    PointGroup *group, qsizetype pointIndex, qreal x, qreal y)': names
+    'PointRenderer::PointGroup', which has no cute class yet.
     """
     raise NotImplementedError(
         "'PointRenderer.updatePointDelegate' has no cute function yet. Qt's "
         "'void PointRenderer::updatePointDelegate(QXYSeries *series, "
-        "PointGroup *group, qsizetype pointIndex, qreal x, qreal y)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'TAG_POINT_SELECTED'.")
+        "PointGroup *group, qsizetype pointIndex, qreal x, qreal y)': names "
+        "'PointRenderer::PointGroup', which has no cute class yet.")
 
   @staticmethod
   def updateScatterSeries(*__, **_) -> Never:

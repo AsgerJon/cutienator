@@ -243,18 +243,3 @@ bool ritual_own_ZN10QtTaskTree8QBarrier5eventEP6QEvent(
   return static_cast<OwnQtTaskTree_QBarrier *>(self)->OwnQtTaskTree_QBarrier::event(
       event);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#include <optional>
-#include <QtTaskTree/QtTaskTree>
-
-//  a std::optional<QtTaskTree::DoneResult> a ritual of QtTaskTree::QBarrier
-//      gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QtTaskTree_QBarrier__std_optional_QtTaskTree_DoneResult(
-    std::optional<QtTaskTree::DoneResult> *self) {
-  delete self;
-}

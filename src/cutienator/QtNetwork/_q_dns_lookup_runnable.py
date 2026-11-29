@@ -138,16 +138,14 @@ class QDnsLookupRunnable(QObject, QRunnable):
   def _getRequestName(self) -> QByteArray:
     """
     Reads Qt's data member 'QDnsLookupRunnable::EncodedLabel
-    QDnsLookupRunnable::requestName' in place: what it gives stands for the
-    member itself, and a change made through it changes this
-    QDnsLookupRunnable. It keeps this object alive while it is held.
+    QDnsLookupRunnable::requestName'.
     """
     #  reads the data member EncodedLabel QDnsLookupRunnable::requestName
     address = self.uglySide.call(
         'ritual_get_18QDnsLookupRunnable11requestName',
     )
     from ..QtCore import QByteArray
-    return QByteArray._cuteInside(address, self)
+    return QByteArray._cuteOwning(address)
 
   @nameserver.GET
   def _getNameserver(self) -> QHostAddress:
@@ -382,14 +380,15 @@ class QDnsLookupRunnable(QObject, QRunnable):
     Qt's 'void QDnsLookupRunnable::parseResponse(QDnsLookupReply *reply,
     ReplyBuffer &buffer, int responseLength)': Qt's library has no name for
     it, and its code in Qt's source does not compile apart from its file: use
-    of undeclared identifier 'host'.
+    of undeclared identifier 'Cache'; did you mean 'QCache'?.
     """
     raise NotImplementedError(
         "'QDnsLookupRunnable.parseResponse' has no cute function yet. Qt's "
         "'void QDnsLookupRunnable::parseResponse(QDnsLookupReply *reply, "
         "ReplyBuffer &buffer, int responseLength)': Qt's library has no "
         "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'host'.")
+        "from its file: use of undeclared identifier 'Cache'; did you mean "
+        "'QCache'?.")
 
   @staticmethod
   def query(*__, **_) -> Never:

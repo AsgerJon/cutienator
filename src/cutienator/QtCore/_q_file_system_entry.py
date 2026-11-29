@@ -19,13 +19,18 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
 
   from . import QByteArray
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
 
 
 class QFileSystemEntry(CuteMixin, metaclass=MetaCute):
@@ -41,12 +46,13 @@ class QFileSystemEntry(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFileSystemEntry that has a ritual and that Python
-  can call so far, 14 names in all: 'filePath', 'fileName', 'path',
+  can call so far, 16 names in all: 'filePath', 'fileName', 'path',
   'nativeFilePath', 'baseName', 'completeBaseName', 'suffix',
   'completeSuffix', 'isRoot', 'isEmpty', 'clear', 'isRootPath',
-  'resolveFilePath', 'resolveNativeFilePath'. It can be made from Python, in
-  2 ways; see '__init__'. The data members of Qt's QFileSystemEntry that
-  Python can read are attributes, 5 in all: 'm_filePath', 'm_nativeFilePath',
+  'resolveFilePath', 'resolveNativeFilePath', 'findLastSeparator',
+  'findFileNameSeparators'. It can be made from Python, in 6 ways; see
+  '__init__'. The data members of Qt's QFileSystemEntry that Python can read
+  are attributes, 5 in all: 'm_filePath', 'm_nativeFilePath',
   'm_lastSeparator', 'm_firstDotInFileName', 'm_lastDotInFileName'; see the
   section 'NAMESPACE'.
 
@@ -59,10 +65,9 @@ class QFileSystemEntry(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  9 of the 26 functions Qt declares: 6 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 cannot be
-  called and cannot be called through the meta-object and cannot be copied; 1
-  leans on 'qt_isPathNormalized(QString const&, QFlags<QDirPrivate.
+  3 of the 26 functions Qt declares: 2 cannot be called and cannot be called
+  through the meta-object and cannot be copied; 1 leans on
+  'qt_isPathNormalized(QString const&, QFlags<QDirPrivate.
 
   What to expect
   --------------
@@ -77,9 +82,8 @@ class QFileSystemEntry(CuteMixin, metaclass=MetaCute):
   - A function giving a QFileSystemEntry back gives a copy the ritual made
     for Python, in a new cute QFileSystemEntry.
   - Each name of Qt's QFileSystemEntry that has no cute function yet,
-    'findFileNameSeparators', 'findLastSeparator', 'isAbsolute', 'isClean',
-    'isRelative', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    'isAbsolute', 'isClean', 'isRelative', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QFileSystemEntry, each a class in here as
@@ -469,16 +473,14 @@ class QFileSystemEntry(CuteMixin, metaclass=MetaCute):
   def _getM_nativeFilePath(self) -> QByteArray:
     """
     Reads Qt's data member 'QFileSystemEntry::NativePath
-    QFileSystemEntry::m_nativeFilePath' in place: what it gives stands for
-    the member itself, and a change made through it changes this
-    QFileSystemEntry. It keeps this object alive while it is held.
+    QFileSystemEntry::m_nativeFilePath'.
     """
     #  reads the data member NativePath QFileSystemEntry::m_nativeFilePath
     address = self.uglySide.call(
         'ritual_get_16QFileSystemEntry16m_nativeFilePath',
     )
     from . import QByteArray
-    return QByteArray._cuteInside(address, self)
+    return QByteArray._cuteOwning(address)
 
   @m_lastSeparator.GET
   def _getM_lastSeparator(self) -> int:
@@ -767,6 +769,112 @@ class QFileSystemEntry(CuteMixin, metaclass=MetaCute):
         'ritual_ZN16QFileSystemEntryC1Ev',
     ))
 
+  @overload(str)
+  def __init__(self, filePath: str) -> None:
+    """
+    Notes what was given, for Qt's 'QFileSystemEntry::QFileSystemEntry(const
+    QString &filePath)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfilesystementry.html#QFileSystemEntry
+
+    Parameters
+    ----------
+
+    filePath : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  QFileSystemEntry::QFileSystemEntry(const QString &filePath)
+    self._noteCreation(QFileSystemEntry, lambda: Rituals.call(
+        'ritual_ZN16QFileSystemEntryC1ERK7QString', filePath,
+    ))
+
+  @overload(str, FromInternalPath)
+  def __init__(self, filePath: str, dummy: FromInternalPath) -> None:
+    """
+    Notes what was given, for Qt's 'QFileSystemEntry::QFileSystemEntry(const
+    QString &filePath, FromInternalPath dummy)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfilesystementry.html#QFileSystemEntry
+
+    Parameters
+    ----------
+
+    filePath : str
+      Passed on as it is: a QString is made of it for the call.
+
+    dummy : FromInternalPath
+      Passed on as a value: Qt reads the C++
+      QFileSystemEntry::FromInternalPath, which stays Python's own.
+    """
+    #  QFileSystemEntry::QFileSystemEntry(const QString &filePath,
+    #      FromInternalPath dummy)
+    self._noteCreation(QFileSystemEntry, lambda: Rituals.call(
+        'ritual_ZN16QFileSystemEntryC1ERK7QStringNS_16FromInternalPathE',
+        filePath, self._valueOf(dummy),
+    ))
+
+  @overload(QByteArray, FromNativePath)
+  def __init__(
+      self,
+      nativeFilePath: QByteArray,
+      dummy: FromNativePath,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QFileSystemEntry::QFileSystemEntry(const
+    NativePath &nativeFilePath, FromNativePath dummy)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfilesystementry.html#QFileSystemEntry
+
+    Parameters
+    ----------
+
+    nativeFilePath : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    dummy : FromNativePath
+      Passed on as a value: Qt reads the C++
+      QFileSystemEntry::FromNativePath, which stays Python's own.
+    """
+    #  QFileSystemEntry::QFileSystemEntry(const NativePath &nativeFilePath,
+    #      FromNativePath dummy)
+    self._noteCreation(QFileSystemEntry, lambda: Rituals.call(
+        'ritual_ZN16QFileSystemEntryC1ERK10QByteArrayNS_14FromNativePathE',
+        self._valueOf(nativeFilePath), self._valueOf(dummy),
+    ))
+
+  @overload(str, QByteArray)
+  def __init__(self, filePath: str, nativeFilePath: QByteArray) -> None:
+    """
+    Notes what was given, for Qt's 'QFileSystemEntry::QFileSystemEntry(const
+    QString &filePath, const NativePath &nativeFilePath)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfilesystementry.html#QFileSystemEntry
+
+    Parameters
+    ----------
+
+    filePath : str
+      Passed on as it is: a QString is made of it for the call.
+
+    nativeFilePath : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+    """
+    #  QFileSystemEntry::QFileSystemEntry(const QString &filePath, const
+    #      NativePath &nativeFilePath)
+    self._noteCreation(QFileSystemEntry, lambda: Rituals.call(
+        'ritual_ZN16QFileSystemEntryC1ERK7QStringRK10QByteArray',
+        filePath, self._valueOf(nativeFilePath),
+    ))
+
   @overload(THIS)
   def __init__(self, other: QFileSystemEntry) -> None:
     """
@@ -839,33 +947,27 @@ class QFileSystemEntry(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK16QFileSystemEntry21resolveNativeFilePathEv',
     )
 
-  @staticmethod
-  def findFileNameSeparators(*__, **_) -> Never:
+  def findLastSeparator(self) -> None:
     """
-    Qt's 'void QFileSystemEntry::findFileNameSeparators() const': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'Uninitialized'.
-    """
-    raise NotImplementedError(
-        "'QFileSystemEntry.findFileNameSeparators' has no cute function "
-        "yet. Qt's 'void QFileSystemEntry::findFileNameSeparators() const': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'Uninitialized'.")
+    Calls Qt's 'void QFileSystemEntry::findLastSeparator() const'.
 
-  @staticmethod
-  def findLastSeparator(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfilesystementry.html#findLastSeparator
     """
-    Qt's 'void QFileSystemEntry::findLastSeparator() const': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'Uninitialized'.
+    #  void QFileSystemEntry::findLastSeparator() const
+    self.uglySide.call('ritual_ZNK16QFileSystemEntry17findLastSeparatorEv')
+
+  def findFileNameSeparators(self) -> None:
     """
-    raise NotImplementedError(
-        "'QFileSystemEntry.findLastSeparator' has no cute function yet. "
-        "Qt's 'void QFileSystemEntry::findLastSeparator() const': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'Uninitialized'.")
+    Calls Qt's 'void QFileSystemEntry::findFileNameSeparators() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfilesystementry.html#findFileNameSeparators
+    """
+    #  void QFileSystemEntry::findFileNameSeparators() const
+    self.uglySide.call(
+        'ritual_ZNK16QFileSystemEntry22findFileNameSeparatorsEv',
+    )
 
   @staticmethod
   def isAbsolute(*__, **_) -> Never:

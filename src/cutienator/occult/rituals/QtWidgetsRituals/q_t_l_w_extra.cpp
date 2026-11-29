@@ -14,12 +14,6 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qrect.h>
 
-//  QTLWExtra::QTLWExtra()
-extern "C" Q_DECL_EXPORT
-QTLWExtra *ritual_ZN9QTLWExtraC1Ev() {
-  return new QTLWExtra();
-}
-
 //  reads the data member QBackingStore * QTLWExtra::backingStore
 extern "C" Q_DECL_EXPORT
 QBackingStore *ritual_get_9QTLWExtra12backingStore(QTLWExtra *self) {

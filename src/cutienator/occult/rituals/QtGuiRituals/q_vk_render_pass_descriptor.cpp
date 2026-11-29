@@ -289,10 +289,10 @@ const QRhiNativeHandles *ritual_own_ZN23QVkRenderPassDescriptor13nativeHandlesEv
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
+#if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
 #if QT_CONFIG(vulkan)
 #include <QtGui/6.12.0/QtGui/rhi/qrhi_platform.h>
 #include <QtCore/qlist.h>
-#include <QtCore/QVector>
 
 //  reads the data member VkRenderPass QVkRenderPassDescriptor::rp
 extern "C" Q_DECL_EXPORT
@@ -435,11 +435,5 @@ void ritual_set_23QVkRenderPassDescriptor19lastActiveFrameSlot(
   self->lastActiveFrameSlot = value;
 }
 
-//  a QVector<quint32> a ritual of QVkRenderPassDescriptor gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QVkRenderPassDescriptor__QVector_quint32(
-    QVector<quint32> *self) {
-  delete self;
-}
-
 #endif  // QT_CONFIG(vulkan)
+#endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)

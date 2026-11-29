@@ -65,10 +65,8 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
   ------------------
 
   32 of the 44 functions Qt declares: 25 cannot be called and cannot be
-  called through the meta-object and cannot be copied; 4 leans on
-  'QFileSystemEngine; 1 Qt's library has no name for it, and its code in Qt's
-  source does not compile apart from its file; 1 leans on
-  'QFileSystemMetaData; 1 leans on 'QFileSystemEntry.
+  called through the meta-object and cannot be copied; 6 leans on
+  'QFileSystemEngine; 1 leans on 'QFileSystemMetaData.
 
   What to expect
   --------------
@@ -547,25 +545,31 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
     """
     - Qt's 'std::unique_ptr<QAbstractFileEngine>
       QFileSystemEngine::createLegacyEngine(QFileSystemEntry &entry,
-      QFileSystemMetaData &data)': Qt's library has no name for it, and its
-      code in Qt's source does not compile apart from its file: use of
-      undeclared identifier '_q_createLegacyEngine_recursive'.
+      QFileSystemMetaData &data)': leans on
+      'QFileSystemEngine::fillMetaData(QFileSystemEntry const&,
+      QFileSystemMetaData&, QFlags<QFileSystemMetaData::MetaDataFlag>)',
+      which Qt's source does not mark for use from outside Qt and has no code
+      for that could be taken.
     - Qt's 'std::unique_ptr<QAbstractFileEngine>
       QFileSystemEngine::createLegacyEngine(const QString &fileName)': leans
-      on 'QFileSystemEntry::QFileSystemEntry(QString const&)', which Qt's
-      source does not mark for use from outside Qt and has no code for that
-      could be taken.
+      on 'QFileSystemEngine::fillMetaData(QFileSystemEntry const&,
+      QFileSystemMetaData&, QFlags<QFileSystemMetaData::MetaDataFlag>)',
+      which Qt's source does not mark for use from outside Qt and has no code
+      for that could be taken.
     """
     raise NotImplementedError(
         "'QFileSystemEngine.createLegacyEngine' has no cute function yet. "
         "Qt's 'std::unique_ptr<QAbstractFileEngine> "
         "QFileSystemEngine::createLegacyEngine(QFileSystemEntry &entry, "
-        "QFileSystemMetaData &data)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier '_q_createLegacyEngine_recursive'. Qt's "
+        "QFileSystemMetaData &data)': leans on "
+        "'QFileSystemEngine::fillMetaData(QFileSystemEntry const&, "
+        "QFileSystemMetaData&, QFlags<QFileSystemMetaData::MetaDataFlag>)', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken. Qt's "
         "'std::unique_ptr<QAbstractFileEngine> "
         "QFileSystemEngine::createLegacyEngine(const QString &fileName)': "
-        "leans on 'QFileSystemEntry::QFileSystemEntry(QString const&)', "
+        "leans on 'QFileSystemEngine::fillMetaData(QFileSystemEntry const&, "
+        "QFileSystemMetaData&, QFlags<QFileSystemMetaData::MetaDataFlag>)', "
         "which Qt's source does not mark for use from outside Qt and has no "
         "code for that could be taken.")
 

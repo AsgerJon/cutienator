@@ -289,6 +289,7 @@ void ritual_own_ZN10QVkTexture15setNativeLayoutEi(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
+#if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
 #if QT_CONFIG(vulkan)
 
 //  reads the data member VkImage QVkTexture::image
@@ -392,10 +393,5 @@ void ritual_set_10QVkTexture10generation(QVkTexture *self, uint value) {
   self->generation = value;
 }
 
-//  a VkImageView a ritual of QVkTexture gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QVkTexture__VkImageView(VkImageView *self) {
-  delete self;
-}
-
 #endif  // QT_CONFIG(vulkan)
+#endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)

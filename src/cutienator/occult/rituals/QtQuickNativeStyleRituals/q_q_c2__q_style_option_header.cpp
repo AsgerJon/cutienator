@@ -5,6 +5,9 @@
 //  only, as quickcontrols/CMakeLists.txt says), as the module
 //  and its global header are not there on Linux. Kept as it is
 //  when the generator runs again.
+//  Edited again on 2026-11-29: the rituals added at the end (phase 2)
+//  stand under the same condition, with the code of Qt's they need,
+//  which Qt's library offers under no name, taken from Qt's source.
 #include <QtCore/qglobal.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
@@ -19,8 +22,83 @@
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
+#if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
 #include <QtCore/qstring.h>
 #include <QtGui/qicon.h>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQuickNativeStyle/private/qqc2qstyleoption_p.h>
+#include <QtGui/private/qguiapplication_p.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmath.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 16, as _ZN4QQC212QStyleOptionC2Eii
+namespace QQC2 {
+inline QStyleOption::QStyleOption(int version, int type)
+    : version(version), type(type), state(QStyle::State_None),
+      direction(QGuiApplication::layoutDirection()), fontMetrics(QFont()),
+      styleObject(nullptr), control(nullptr), window(nullptr)
+{
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 27, as _ZN4QQC212QStyleOptionD2Ev
+namespace QQC2 {
+inline QStyleOption::~QStyleOption()
+{
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 47, as _ZN4QQC212QStyleOptionaSERKS0_
+namespace QQC2 {
+inline QStyleOption &QStyleOption::operator=(const QStyleOption &other)
+{
+    control = other.control;
+    window = other.window;
+    state = other.state;
+    direction = other.direction;
+    rect = other.rect;
+    fontMetrics = other.fontMetrics;
+    palette = other.palette;
+    styleObject = other.styleObject;
+    return *this;
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 122, as _ZN4QQC218QStyleOptionHeaderC1Ev
+namespace QQC2 {
+inline QStyleOptionHeader::QStyleOptionHeader()
+    : QStyleOption(QStyleOptionHeader::Version, SO_Header),
+      section(0), textAlignment(Qt::AlignLeft), iconAlignment(Qt::AlignLeft),
+      position(QStyleOptionHeader::Beginning),
+      selectedPosition(QStyleOptionHeader::NotAdjacent), sortIndicator(None),
+      orientation(Qt::Horizontal)
+{
+}
+}  // namespace QQC2
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 134, as _ZN4QQC218QStyleOptionHeaderC1Ei
+namespace QQC2 {
+inline QStyleOptionHeader::QStyleOptionHeader(int versionIn)
+    : QStyleOption(versionIn, SO_Header),
+      section(0), textAlignment(Qt::AlignLeft), iconAlignment(Qt::AlignLeft),
+      position(QStyleOptionHeader::Beginning),
+      selectedPosition(QStyleOptionHeader::NotAdjacent), sortIndicator(None),
+      orientation(Qt::Horizontal)
+{
+}
+}  // namespace QQC2
+
+//  -----------------------------------------------------------------------
 
 //  QStyleOptionHeader &QQC2::QStyleOptionHeader::operator=(const
 //      QStyleOptionHeader &a0)
@@ -175,3 +253,5 @@ void ritual_set_4QQC218QStyleOptionHeader11orientation(
     Qt::Orientation value) {
   self->orientation = value;
 }
+
+#endif  // defined(Q_OS_MACOS) || defined(Q_OS_WIN)

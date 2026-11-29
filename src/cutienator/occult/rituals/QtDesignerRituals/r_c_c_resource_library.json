@@ -172,9 +172,6 @@
     "ritual_get_18RCCResourceLibrary8m_noZstd": ["bool", "address"],
     "ritual_set_18RCCResourceLibrary8m_noZstd": [
       "nothing", "address", "bool"
-    ],
-    "ritual_drop_RCCResourceLibrary__RCCResourceLibrary_ResourceDataFileMap": [
-      "nothing", "address"
     ]
   }
 }

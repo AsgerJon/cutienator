@@ -14,7 +14,6 @@
     "ritual_ZN21QWindowCapturePrivate19setIgnoreDropShadowEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN21QWindowCapturePrivateC1Ev": ["address"],
     "ritual_get_21QWindowCapturePrivate14captureSession": [
       "address", "address"
     ],

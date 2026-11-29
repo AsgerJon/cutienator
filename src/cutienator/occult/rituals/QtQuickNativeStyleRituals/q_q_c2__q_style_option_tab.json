@@ -2,5 +2,55 @@
   "about": [
     "Edited by hand: see the ritual file."
   ],
-  "sigils": {}
+  "sigils": {
+    "ritual_ZN4QQC215QStyleOptionTabaSERKS0_": [
+      "address", "address", "address"
+    ],
+    "ritual_get_4QQC215QStyleOptionTab4text": ["text", "address"],
+    "ritual_set_4QQC215QStyleOptionTab4text": ["nothing", "address", "text"],
+    "ritual_get_4QQC215QStyleOptionTab4icon": ["address", "address"],
+    "ritual_set_4QQC215QStyleOptionTab4icon": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QQC215QStyleOptionTab3row": ["int", "address"],
+    "ritual_set_4QQC215QStyleOptionTab3row": ["nothing", "address", "int"],
+    "ritual_get_4QQC215QStyleOptionTab8position": ["int", "address"],
+    "ritual_set_4QQC215QStyleOptionTab8position": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC215QStyleOptionTab5shape": ["int", "address"],
+    "ritual_set_4QQC215QStyleOptionTab5shape": ["nothing", "address", "int"],
+    "ritual_get_4QQC215QStyleOptionTab16selectedPosition": ["int", "address"],
+    "ritual_set_4QQC215QStyleOptionTab16selectedPosition": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC215QStyleOptionTab13cornerWidgets": ["int", "address"],
+    "ritual_set_4QQC215QStyleOptionTab13cornerWidgets": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC215QStyleOptionTab8iconSize": ["address", "address"],
+    "ritual_set_4QQC215QStyleOptionTab8iconSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QQC215QStyleOptionTab12documentMode": ["bool", "address"],
+    "ritual_set_4QQC215QStyleOptionTab12documentMode": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_4QQC215QStyleOptionTab14leftButtonSize": [
+      "address", "address"
+    ],
+    "ritual_set_4QQC215QStyleOptionTab14leftButtonSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QQC215QStyleOptionTab15rightButtonSize": [
+      "address", "address"
+    ],
+    "ritual_set_4QQC215QStyleOptionTab15rightButtonSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QQC215QStyleOptionTab8features": ["int", "address"],
+    "ritual_set_4QQC215QStyleOptionTab8features": [
+      "nothing", "address", "int"
+    ]
+  }
 }

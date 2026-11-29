@@ -1034,6 +1034,11 @@ QtWebEngineWidgets QWebEngineViewAccessible q_web_engine_view_accessible EDITED 
 # 'ListExpert.getNumberKinds' of the generator names them:
 QtCore QList<number> q_list_of_numbers EDITED make, add, size, at and drop of the lists of int, qreal, float, quint32, qint64, quint64, qsizetype, qint16, quint16, quint8, qint8 and bool
 
+# Found by the four-horsemen run of 2026-11-29 (GitHub run 46258045068
+# on 07b112f59, phase 2) and fixed by hand:
+QtCore QFileSystemIterator q_file_system_iterator EDITED the reading and the writing of 'dirEntry' take and give a 'QT_DIRENT *', as Qt declares it: on Linux that is 'struct dirent64 *', not 'struct dirent *'
+QtNetwork QNetworkReplyHttpImplPrivate q_network_reply_http_impl_private EDITED the code of 'QHttpNetworkRequest::operator=' and of the destructor of 'QHttpNetworkRequestPrivate', which the writing of 'httpRequest' calls and Qt's library offers under no name, is taken from Qt's source before that ritual; no other code of phase 2 is taken, as the code taken for the rest stands under conditions of its own
+
 
 # Cute class files edited by hand, 2026-11-28 and after (his order: "Fix getInt
 # and getText and QImage.bits"). 'ClassGenerator' writes a function

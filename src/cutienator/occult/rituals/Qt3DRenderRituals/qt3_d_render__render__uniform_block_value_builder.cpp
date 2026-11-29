@@ -98,5 +98,12 @@ void ritual_set_10Qt3DRender6Render24UniformBlockValueBuilder16m_textureManager(
 extern "C" Q_DECL_EXPORT
 QMatrix4x4 *ritual_get_10Qt3DRender6Render24UniformBlockValueBuilder12m_viewMatrix(
     Qt3DRender::Render::UniformBlockValueBuilder *self) {
-  return new QMatrix4x4(self->m_viewMatrix);
+  return new QMatrix4x4([](const auto &member) -> QMatrix4x4 {
+    if constexpr (std::is_same_v<
+        std::decay_t<decltype(member)>, QMatrix4x4>) {
+      return member;
+    } else {
+      return member.toQMatrix4x4();
+    }
+  }(self->m_viewMatrix));
 }

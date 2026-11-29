@@ -147,6 +147,44 @@ void ritual_ZN13Qt3DAnimation9Animation16ChannelComponentD1Ev(
 //  in the place of an address and a count.
 
 #include <QtCore/qstring.h>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <Qt3DAnimation/private/functionrangefinder_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qt3d/src/animation/backend/fcurve.cpp, line 16, as _ZN13Qt3DAnimation9Animation6FCurveC1Ev
+namespace Qt3DAnimation::Animation {
+inline FCurve::FCurve()
+    : m_rangeFinder(&m_localTimes)
+{
+}
+}  // namespace Qt3DAnimation::Animation
+
+//  from ../qt3d/src/animation/backend/functionrangefinder.cpp, line 39, as _ZN13Qt3DAnimation9Animation19FunctionRangeFinderC1EP5QListIfE
+namespace Qt3DAnimation::Animation {
+inline FunctionRangeFinder::FunctionRangeFinder(QList<float> *x)
+    : m_x(x)
+    , m_previousLowerBound(0)
+    , m_correlated(0)
+    , m_rangeSize(2)
+    , m_correlationThreshold(1)
+    , m_ascending(true)
+{
+    updateAutomaticCorrelationThreshold();
+    if (!m_x->isEmpty())
+        m_ascending = (m_x->last() >= m_x->first());
+}
+}  // namespace Qt3DAnimation::Animation
+
+//  -----------------------------------------------------------------------
 
 //  Qt3DAnimation::Animation::ChannelComponent::ChannelComponent()
 extern "C" Q_DECL_EXPORT

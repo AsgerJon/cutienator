@@ -2,5 +2,49 @@
   "about": [
     "Edited by hand: see the ritual file."
   ],
-  "sigils": {}
+  "sigils": {
+    "ritual_ZN4QQC223QStyleOptionProgressBaraSERKS0_": [
+      "address", "address", "address"
+    ],
+    "ritual_get_4QQC223QStyleOptionProgressBar7minimum": ["int", "address"],
+    "ritual_set_4QQC223QStyleOptionProgressBar7minimum": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC223QStyleOptionProgressBar7maximum": ["int", "address"],
+    "ritual_set_4QQC223QStyleOptionProgressBar7maximum": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC223QStyleOptionProgressBar8progress": ["int", "address"],
+    "ritual_set_4QQC223QStyleOptionProgressBar8progress": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC223QStyleOptionProgressBar4text": ["text", "address"],
+    "ritual_set_4QQC223QStyleOptionProgressBar4text": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_4QQC223QStyleOptionProgressBar13textAlignment": [
+      "int", "address"
+    ],
+    "ritual_set_4QQC223QStyleOptionProgressBar13textAlignment": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC223QStyleOptionProgressBar11textVisible": [
+      "bool", "address"
+    ],
+    "ritual_set_4QQC223QStyleOptionProgressBar11textVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_4QQC223QStyleOptionProgressBar18invertedAppearance": [
+      "bool", "address"
+    ],
+    "ritual_set_4QQC223QStyleOptionProgressBar18invertedAppearance": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_4QQC223QStyleOptionProgressBar11bottomToTop": [
+      "bool", "address"
+    ],
+    "ritual_set_4QQC223QStyleOptionProgressBar11bottomToTop": [
+      "nothing", "address", "bool"
+    ]
+  }
 }

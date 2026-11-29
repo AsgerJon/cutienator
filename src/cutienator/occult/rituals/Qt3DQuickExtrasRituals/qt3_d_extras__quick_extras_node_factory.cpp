@@ -60,6 +60,35 @@ void ritual_ZN10Qt3DExtras22QuickExtrasNodeFactoryD1Ev(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qt3d/src/quick3d/quick3dextras/qt3dquickextrasnodefactory.cpp, line 22, as _ZN10Qt3DExtras22QuickExtrasNodeFactory10createNodeEPKc
+namespace Qt3DExtras {
+inline Qt3DCore::QNode *QuickExtrasNodeFactory::createNode(const char *type)
+{
+    if (!m_types.contains(type))
+        return nullptr;
+
+    Type &typeInfo(m_types[type]);
+
+    if (!typeInfo.resolved) {
+        typeInfo.resolved = true;
+        typeInfo.t = QQmlMetaType::qmlType(QString::fromLatin1(typeInfo.quickName), QTypeRevision::fromVersion(typeInfo.version.first, typeInfo.version.second));
+    }
+
+    return typeInfo.t.isValid() ? qobject_cast<Qt3DCore::QNode *>(typeInfo.t.create()) : nullptr;
+}
+}  // namespace Qt3DExtras
+
+//  -----------------------------------------------------------------------
+
 //  Qt3DExtras::QuickExtrasNodeFactory::QuickExtrasNodeFactory()
 extern "C" Q_DECL_EXPORT
 Qt3DExtras::QuickExtrasNodeFactory *ritual_ZN10Qt3DExtras22QuickExtrasNodeFactoryC1Ev() {

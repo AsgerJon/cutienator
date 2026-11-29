@@ -316,12 +316,6 @@
     ],
     "ritual_set_10QRhiVulkan30vkCmdSetFragmentShadingRateKHR": [
       "nothing", "address", "address"
-    ],
-    "ritual_drop_QRhiVulkan__VkResult": ["nothing", "address"],
-    "ritual_drop_QRhiVulkan__VkFormat": ["nothing", "address"],
-    "ritual_drop_QRhiVulkan__VkSampleCountFlagBits": ["nothing", "address"],
-    "ritual_drop_QRhiVulkan__VkShaderModule": ["nothing", "address"],
-    "ritual_drop_QRhiVulkan__VkCommandBuffer": ["nothing", "address"],
-    "ritual_drop_QRhiVulkan__VkDeviceSize": ["nothing", "address"]
+    ]
   }
 }

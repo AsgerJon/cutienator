@@ -14,15 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
-from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -37,19 +35,26 @@ class QWExtra(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QWExtra yet. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QWExtra that Python can read are
-  attributes, 17 in all: 'proxyWidget', 'mask', 'styleSheet', 'minw', 'minh',
-  'maxw', 'maxh', 'customDpiX', 'customDpiY', 'staticContentsSize',
-  'explicitMinSize', 'explicitMaxSize', 'autoFillBackground',
-  'nativeChildrenForced', 'inRenderWithPainter', 'hasMask',
-  'hasWindowContainer'; see the section 'NAMESPACE'.
+  No function of Qt's QWExtra yet. None can be made from Python: one comes
+  out of a function of another class that gives one back. The data members of
+  Qt's QWExtra that Python can read are attributes, 17 in all: 'proxyWidget',
+  'mask', 'styleSheet', 'minw', 'minh', 'maxw', 'maxh', 'customDpiX',
+  'customDpiY', 'staticContentsSize', 'explicitMinSize', 'explicitMaxSize',
+  'autoFillBackground', 'nativeChildrenForced', 'inRenderWithPainter',
+  'hasMask', 'hasWindowContainer'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'reads the data member void * QWExtra::glContext': gives 'void',
     which has no cute class yet.
+
+  What has no ritual
+  ------------------
+
+  1 of the 1 functions Qt declares: 1 the compiler refuses code it writes
+  itself for the class, where the file stands, and names no line of the
+  ritual.
 
   What to expect
   --------------
@@ -61,6 +66,9 @@ class QWExtra(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QWExtra.
+  - Each name of Qt's QWExtra that has no cute function yet, '__init__',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -466,18 +474,20 @@ class QWExtra(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload()
-  def __init__(self) -> None:
+  @staticmethod
+  def __init__(*__, **_) -> Never:
     """
-    Notes what was given, for Qt's 'QWExtra::QWExtra()', which is called at
-    the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwextra.html#QWExtra
+    Qt's 'QWExtra::QWExtra()': the compiler refuses code it writes itself for
+    the class, where the file stands, and names no line of the ritual:
+    invalid application of 'sizeof' to an incomplete type
+    'QWidgetRepaintManager'.
     """
-    #  QWExtra::QWExtra()
-    self._noteCreation(QWExtra, lambda: Rituals.call(
-        'ritual_ZN7QWExtraC1Ev',
-    ))
+    raise NotImplementedError(
+        "'QWExtra.__init__' has no cute function yet. Qt's "
+        "'QWExtra::QWExtra()': the compiler refuses code it writes itself "
+        "for the class, where the file stands, and names no line of the "
+        "ritual: invalid application of 'sizeof' to an incomplete type "
+        "'QWidgetRepaintManager'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

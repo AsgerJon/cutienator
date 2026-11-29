@@ -2,5 +2,55 @@
   "about": [
     "Edited by hand: see the ritual file."
   ],
-  "sigils": {}
+  "sigils": {
+    "ritual_ZN4QQC220QStyleOptionMenuItemaSERKS0_": [
+      "address", "address", "address"
+    ],
+    "ritual_get_4QQC220QStyleOptionMenuItem12menuItemType": [
+      "int", "address"
+    ],
+    "ritual_set_4QQC220QStyleOptionMenuItem12menuItemType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC220QStyleOptionMenuItem9checkType": ["int", "address"],
+    "ritual_set_4QQC220QStyleOptionMenuItem9checkType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC220QStyleOptionMenuItem7checked": ["bool", "address"],
+    "ritual_set_4QQC220QStyleOptionMenuItem7checked": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_4QQC220QStyleOptionMenuItem21menuHasCheckableItems": [
+      "bool", "address"
+    ],
+    "ritual_set_4QQC220QStyleOptionMenuItem21menuHasCheckableItems": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_4QQC220QStyleOptionMenuItem8menuRect": ["address", "address"],
+    "ritual_set_4QQC220QStyleOptionMenuItem8menuRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QQC220QStyleOptionMenuItem4text": ["text", "address"],
+    "ritual_set_4QQC220QStyleOptionMenuItem4text": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_4QQC220QStyleOptionMenuItem4icon": ["address", "address"],
+    "ritual_set_4QQC220QStyleOptionMenuItem4icon": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QQC220QStyleOptionMenuItem12maxIconWidth": [
+      "int", "address"
+    ],
+    "ritual_set_4QQC220QStyleOptionMenuItem12maxIconWidth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC220QStyleOptionMenuItem8tabWidth": ["int", "address"],
+    "ritual_set_4QQC220QStyleOptionMenuItem8tabWidth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC220QStyleOptionMenuItem4font": ["address", "address"],
+    "ritual_set_4QQC220QStyleOptionMenuItem4font": [
+      "nothing", "address", "address"
+    ]
+  }
 }

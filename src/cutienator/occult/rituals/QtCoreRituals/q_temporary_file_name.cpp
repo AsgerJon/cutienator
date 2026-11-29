@@ -30,7 +30,14 @@ QTemporaryFileName *ritual_ZN18QTemporaryFileNameC1ERKS_(
 //      QTemporaryFileName::path
 extern "C" Q_DECL_EXPORT
 QByteArray *ritual_get_18QTemporaryFileName4path(QTemporaryFileName *self) {
-  return &self->path;
+  return new QByteArray([](const auto &member) -> QByteArray {
+    if constexpr (std::is_same_v<
+        std::decay_t<decltype(member)>, QByteArray>) {
+      return member;
+    } else {
+      return member.toQByteArray();
+    }
+  }(self->path));
 }
 
 //  writes the data member QFileSystemEntry::NativePath
@@ -39,7 +46,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_18QTemporaryFileName4path(
     QTemporaryFileName *self,
     const QByteArray *value) {
-  self->path = *value;
+  self->path = decltype(self->path)(*value);
 }
 
 //  reads the data member qsizetype QTemporaryFileName::pos

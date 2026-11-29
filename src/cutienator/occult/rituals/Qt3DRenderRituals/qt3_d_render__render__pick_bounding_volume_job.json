@@ -57,12 +57,6 @@
     ],
     "ritual_set_10Qt3DRender6Render21PickBoundingVolumeJob17m_currentViewport": [
       "nothing", "address", "address"
-    ],
-    "ritual_drop_Qt3DRender_Render_PickBoundingVolumeJob__Qt3DRender_Render_HObjectPicker": [
-      "nothing", "address"
-    ],
-    "ritual_drop_Qt3DRender_Render_PickBoundingVolumeJob__QList_Qt3DRender_Render_HObjectPicker": [
-      "nothing", "address"
     ]
   }
 }

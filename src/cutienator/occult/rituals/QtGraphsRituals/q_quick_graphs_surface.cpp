@@ -3321,9 +3321,6 @@ QVector3D *ritual_ZN19QQuickGraphsSurface12pickSurfacesE9QVector3DS0_RPNS_12Surf
 //  in the place of an address and a count.
 
 #if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
-#include <QtQml/QQmlListProperty>
-#include <QtGraphs/QSurface3DSeries>
-#include <QtGraphs/QSurfaceDataArray>
 
 //  reads the data member bool QQuickGraphsSurface::m_isIndexDirty
 extern "C" Q_DECL_EXPORT
@@ -3577,20 +3574,6 @@ void ritual_set_19QQuickGraphsSurface12m_grabresult(
     QQuickGraphsSurface *self,
     QImage *value) {
   self->m_grabresult = value;
-}
-
-//  a QQmlListProperty<QSurface3DSeries> a ritual of QQuickGraphsSurface gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QQuickGraphsSurface__QQmlListProperty_QSurface3DSeries(
-    QQmlListProperty<QSurface3DSeries> *self) {
-  delete self;
-}
-
-//  a QSurfaceDataArray a ritual of QQuickGraphsSurface gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QQuickGraphsSurface__QSurfaceDataArray(
-    QSurfaceDataArray *self) {
-  delete self;
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))

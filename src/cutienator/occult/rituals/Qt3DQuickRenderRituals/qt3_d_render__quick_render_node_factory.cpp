@@ -60,6 +60,35 @@ void ritual_ZN10Qt3DRender22QuickRenderNodeFactoryD1Ev(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qt3d/src/quick3d/quick3drender/qt3dquickrendernodefactory.cpp, line 22, as _ZN10Qt3DRender22QuickRenderNodeFactory10createNodeEPKc
+namespace Qt3DRender {
+inline Qt3DCore::QNode *QuickRenderNodeFactory::createNode(const char *type)
+{
+    if (!m_types.contains(type))
+        return nullptr;
+
+    Type &typeInfo(m_types[type]);
+
+    if (!typeInfo.resolved) {
+        typeInfo.resolved = true;
+        typeInfo.t = QQmlMetaType::qmlType(QString::fromLatin1(typeInfo.quickName), QTypeRevision::fromVersion(typeInfo.version.first, typeInfo.version.second));
+    }
+
+    return typeInfo.t.isValid() ? qobject_cast<Qt3DCore::QNode *>(typeInfo.t.create()) : nullptr;
+}
+}  // namespace Qt3DRender
+
+//  -----------------------------------------------------------------------
+
 //  Qt3DRender::QuickRenderNodeFactory::QuickRenderNodeFactory()
 extern "C" Q_DECL_EXPORT
 Qt3DRender::QuickRenderNodeFactory *ritual_ZN10Qt3DRender22QuickRenderNodeFactoryC1Ev() {

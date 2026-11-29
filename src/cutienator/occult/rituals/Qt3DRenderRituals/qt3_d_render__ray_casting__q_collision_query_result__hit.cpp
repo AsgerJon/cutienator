@@ -92,7 +92,14 @@ void ritual_set_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit6m_type(
 extern "C" Q_DECL_EXPORT
 QVector3D *ritual_get_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit14m_intersection(
     Qt3DRender::RayCasting::QCollisionQueryResult::Hit *self) {
-  return &self->m_intersection;
+  return new QVector3D([](const auto &member) -> QVector3D {
+    if constexpr (std::is_same_v<
+        std::decay_t<decltype(member)>, QVector3D>) {
+      return member;
+    } else {
+      return member.toQVector3D();
+    }
+  }(self->m_intersection));
 }
 
 //  writes the data member Vector3D
@@ -101,7 +108,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit14m_intersection(
     Qt3DRender::RayCasting::QCollisionQueryResult::Hit *self,
     const QVector3D *value) {
-  self->m_intersection = *value;
+  self->m_intersection = decltype(self->m_intersection)(*value);
 }
 
 //  reads the data member float
@@ -143,7 +150,14 @@ void ritual_set_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit16m_primitive
 extern "C" Q_DECL_EXPORT
 QVector3D *ritual_get_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit5m_uvw(
     Qt3DRender::RayCasting::QCollisionQueryResult::Hit *self) {
-  return &self->m_uvw;
+  return new QVector3D([](const auto &member) -> QVector3D {
+    if constexpr (std::is_same_v<
+        std::decay_t<decltype(member)>, QVector3D>) {
+      return member;
+    } else {
+      return member.toQVector3D();
+    }
+  }(self->m_uvw));
 }
 
 //  writes the data member Vector3D
@@ -152,5 +166,5 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit5m_uvw(
     Qt3DRender::RayCasting::QCollisionQueryResult::Hit *self,
     const QVector3D *value) {
-  self->m_uvw = *value;
+  self->m_uvw = decltype(self->m_uvw)(*value);
 }

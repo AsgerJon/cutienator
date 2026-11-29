@@ -68,6 +68,49 @@ void ritual_drop_QGeoPositionInfoSourcePrivate__QMultiHash_QString_QCborMap(
 //  in the place of an address and a count.
 
 #include <QtCore/qstring.h>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtPositioning/private/qgeopositioninfosource_p.h>
+#include <QtPositioning/qgeopositioninfosourcefactory.h>
+#include <QtCore/QFile>
+#include <QtCore/QPluginLoader>
+#include <QtCore/QStringList>
+#include <QtCore/QCryptographicHash>
+#include <QtCore/private/qfactoryloader_p.h>
+#include <QtCore/private/qthread_p.h>
+#include <algorithm>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qtpositioning/src/positioning/qgeopositioninfosource.cpp, line 105, as local:qgeopositioninfosource.cpp:pluginComparator
+static bool pluginComparator(const QCborMap &p1, const QCborMap &p2)
+{
+    const QString prio = QStringLiteral("Priority");
+    if (p1.contains(prio) && !p2.contains(prio))
+        return true;
+    if (!p1.contains(prio) && p2.contains(prio))
+        return false;
+    if (p1.value(prio).isDouble() && !p2.value(prio).isDouble())
+        return true;
+    if (!p1.value(prio).isDouble() && p2.value(prio).isDouble())
+        return false;
+    return (p1.value(prio).toDouble() > p2.value(prio).toDouble());
+}
+
+//  from ../qtpositioning/src/positioning/qgeopositioninfosource.cpp, line 74, as _ZN29QGeoPositionInfoSourcePrivateD1Ev
+inline QGeoPositionInfoSourcePrivate::~QGeoPositionInfoSourcePrivate()
+{
+
+}
+
+//  -----------------------------------------------------------------------
 
 //  QGeoPositionInfoSourcePrivate::QGeoPositionInfoSourcePrivate()
 extern "C" Q_DECL_EXPORT

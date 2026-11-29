@@ -143,6 +143,21 @@ QSvgNode::Type ritual_own_ZNK9QSvgVideo4typeEv(const QSvgVideo *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qtsvg/src/svg/qsvggraphics.cpp, line 691, as _ZN9QSvgVideoD2Ev
+inline QSvgVideo::~QSvgVideo()
+    = default;
+
+//  -----------------------------------------------------------------------
+
 //  QSvgVideo::QSvgVideo()
 extern "C" Q_DECL_EXPORT
 QSvgVideo *ritual_ZN9QSvgVideoC1Ev() {

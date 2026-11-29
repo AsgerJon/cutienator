@@ -119,10 +119,7 @@ class Transform(Qt3DRender.Render.BackendNode):
   def _getM_viewMatrix(self) -> QMatrix4x4:
     """
     Reads Qt's data member 'Matrix4x4
-    Qt3DRender::Render::Transform::m_viewMatrix' in place: what it gives
-    stands for the member itself, and a change made through it changes this
-    Qt3DRender::Render::Transform. It keeps this object alive while it is
-    held.
+    Qt3DRender::Render::Transform::m_viewMatrix'.
     """
     #  reads the data member Matrix4x4
     #      Qt3DRender::Render::Transform::m_viewMatrix
@@ -130,16 +127,13 @@ class Transform(Qt3DRender.Render.BackendNode):
         'ritual_get_10Qt3DRender6Render9Transform12m_viewMatrix',
     )
     from ..QtGui import QMatrix4x4
-    return QMatrix4x4._cuteInside(address, self)
+    return QMatrix4x4._cuteOwning(address)
 
   @m_transformMatrix.GET
   def _getM_transformMatrix(self) -> QMatrix4x4:
     """
     Reads Qt's data member 'Matrix4x4
-    Qt3DRender::Render::Transform::m_transformMatrix' in place: what it gives
-    stands for the member itself, and a change made through it changes this
-    Qt3DRender::Render::Transform. It keeps this object alive while it is
-    held.
+    Qt3DRender::Render::Transform::m_transformMatrix'.
     """
     #  reads the data member Matrix4x4
     #      Qt3DRender::Render::Transform::m_transformMatrix
@@ -147,7 +141,7 @@ class Transform(Qt3DRender.Render.BackendNode):
         'ritual_get_10Qt3DRender6Render9Transform17m_transformMatrix',
     )
     from ..QtGui import QMatrix4x4
-    return QMatrix4x4._cuteInside(address, self)
+    return QMatrix4x4._cuteOwning(address)
 
   @m_rotation.GET
   def _getM_rotation(self) -> QQuaternion:

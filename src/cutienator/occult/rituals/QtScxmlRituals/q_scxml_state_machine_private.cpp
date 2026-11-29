@@ -489,7 +489,6 @@ QList<QScxmlInvokableService *> *ritual_ZNK25QScxmlStateMachinePrivate32invokedS
 
 #include <QtScxml/QtScxml>
 #include <QtScxml/6.12.0/QtScxml/private/qscxmlcompiler_p.h>
-#include <vector>
 
 //  reads the data member QString QScxmlStateMachinePrivate::m_sessionId
 extern "C" Q_DECL_EXPORT
@@ -685,11 +684,4 @@ void ritual_set_25QScxmlStateMachinePrivate17m_infoSignalProxy(
     QScxmlStateMachinePrivate *self,
     QScxmlInternal::StateMachineInfoProxy *value) {
   self->m_infoSignalProxy = value;
-}
-
-//  a std::vector<int> a ritual of QScxmlStateMachinePrivate gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QScxmlStateMachinePrivate__std_vector_int(
-    std::vector<int> *self) {
-  delete self;
 }

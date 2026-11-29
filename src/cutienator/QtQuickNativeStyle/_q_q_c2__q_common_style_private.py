@@ -24,15 +24,16 @@ from ..QtCore import Qt
 from . import QQC2
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QPointF, QRect
-  from ..QtGui import QFont, QTextOption
+  from ..QtCore import QPointF, QRect, QSize
+  from ..QtGui import QFont, QPainter, QTextOption
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QFont = WAIT['QFont']
+  QPainter = WAIT['QPainter']
   QPointF = WAIT['QPointF']
   QRect = WAIT['QRect']
   QTextOption = WAIT['QTextOption']
@@ -51,12 +52,13 @@ class QCommonStylePrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQC2::QCommonStylePrivate that has a ritual and that
-  Python can call so far, 5 names in all: 'calculateElidedText',
-  'viewItemLayout', 'isViewItemCached', 'toolButtonElideText', 'tabLayout'.
-  It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QQC2::QCommonStylePrivate that Python can read are attributes, 5 in
-  all: 'decorationRect', 'displayRect', 'checkRect', 'cachedOption',
-  'tabBarcloseButtonIcon'; see the section 'NAMESPACE'.
+  Python can call so far, 7 names in all: 'calculateElidedText',
+  'viewItemDrawText', 'viewItemLayout', 'viewItemSize', 'isViewItemCached',
+  'toolButtonElideText', 'tabLayout'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's QQC2::QCommonStylePrivate that
+  Python can read are attributes, 5 in all: 'decorationRect', 'displayRect',
+  'checkRect', 'cachedOption', 'tabBarcloseButtonIcon'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,12 +69,6 @@ class QCommonStylePrivate(CuteMixin, metaclass=MetaCute):
     gives 'QQC2::QCommonStyle', which has no cute class yet.
   - Qt's 'QQC2::QCommonStylePrivate::~QCommonStylePrivate()': the destructor:
     Python never removes a C++ QQC2::QCommonStylePrivate.
-
-  What has no ritual
-  ------------------
-
-  2 of the 11 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -85,9 +81,6 @@ class QCommonStylePrivate(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQC2::QCommonStylePrivate.
-  - Each name of Qt's QQC2::QCommonStylePrivate that has no cute function
-    yet, 'viewItemDrawText', 'viewItemSize', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -304,6 +297,46 @@ class QCommonStylePrivate(CuteMixin, metaclass=MetaCute):
         'QPointF'),
     )
 
+  @overload(WAIT['QQC2.QStyleOptionViewItem'], int)
+  @overload(NoneType, int)
+  def viewItemSize(
+      self,
+      option: Optional[QQC2.QStyleOptionViewItem],
+      role: int,
+  ) -> QSize:
+    """
+    Calls Qt's 'QSize QQC2::QCommonStylePrivate::viewItemSize(const
+    QStyleOptionViewItem *option, int role) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqc2-qcommonstyleprivate.html#viewItemSize
+
+    Parameters
+    ----------
+
+    option : Optional[QQC2.QStyleOptionViewItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    role : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QSize
+      A new cute QSize around the copy Qt gave back. Python owns it.
+    """
+    #  QSize QQC2::QCommonStylePrivate::viewItemSize(const
+    #      QStyleOptionViewItem *option, int role) const
+    address = self.uglySide.call(
+        'ritual_ZNK4QQC219QCommonStylePrivate12viewItemSizeEPKNS_20QStyleOp'
+        'tionViewItemEi',
+        self._addressOf(option), role,
+    )
+    from ..QtCore import QSize
+    return QSize._cuteOwning(address)
+
   @overload(WAIT['QQC2.QStyleOptionViewItem'])
   def isViewItemCached(self, option: QQC2.QStyleOptionViewItem) -> bool:
     """
@@ -503,6 +536,45 @@ class QCommonStylePrivate(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QPainter, WAIT['QQC2.QStyleOptionViewItem'], QRect)
+  @overload(QPainter, NoneType, QRect)
+  @overload(NoneType, WAIT['QQC2.QStyleOptionViewItem'], QRect)
+  @overload(NoneType, NoneType, QRect)
+  def viewItemDrawText(
+      self,
+      p: Optional[QPainter],
+      option: Optional[QQC2.QStyleOptionViewItem],
+      rect: QRect,
+  ) -> None:
+    """
+    Calls Qt's 'void QQC2::QCommonStylePrivate::viewItemDrawText(QPainter *p,
+    const QStyleOptionViewItem *option, const QRect &rect) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqc2-qcommonstyleprivate.html#viewItemDrawText
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    option : Optional[QQC2.QStyleOptionViewItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    rect : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+    """
+    #  void QQC2::QCommonStylePrivate::viewItemDrawText(QPainter *p, const
+    #      QStyleOptionViewItem *option, const QRect &rect) const
+    self.uglySide.call(
+        'ritual_ZNK4QQC219QCommonStylePrivate16viewItemDrawTextEP8QPainterP'
+        'KNS_20QStyleOptionViewItemERK5QRect',
+        self._addressOf(p), self._addressOf(option), self._valueOf(rect),
+    )
+
   @overload(WAIT['QQC2.QStyleOptionViewItem'], QRect, QRect, QRect, bool)
   @overload(WAIT['QQC2.QStyleOptionViewItem'], QRect, QRect, NoneType, bool)
   @overload(WAIT['QQC2.QStyleOptionViewItem'], QRect, NoneType, QRect, bool)
@@ -625,35 +697,3 @@ class QCommonStylePrivate(CuteMixin, metaclass=MetaCute):
         self._addressOf(opt), self._addressOf(textRect),
         self._addressOf(pixmapRect),
     )
-
-  @staticmethod
-  def viewItemDrawText(*__, **_) -> Never:
-    """
-    Qt's 'void QQC2::QCommonStylePrivate::viewItemDrawText(QPainter *p, const
-    QStyleOptionViewItem *option, const QRect &rect) const': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'viewItemTextLayout'.
-    """
-    raise NotImplementedError(
-        "'QQC2.QCommonStylePrivate.viewItemDrawText' has no cute function "
-        "yet. Qt's 'void "
-        "QQC2::QCommonStylePrivate::viewItemDrawText(QPainter *p, const "
-        "QStyleOptionViewItem *option, const QRect &rect) const': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'viewItemTextLayout'.")
-
-  @staticmethod
-  def viewItemSize(*__, **_) -> Never:
-    """
-    Qt's 'QSize QQC2::QCommonStylePrivate::viewItemSize(const
-    QStyleOptionViewItem *option, int role) const': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'viewItemTextLayout'.
-    """
-    raise NotImplementedError(
-        "'QQC2.QCommonStylePrivate.viewItemSize' has no cute function yet. "
-        "Qt's 'QSize QQC2::QCommonStylePrivate::viewItemSize(const "
-        "QStyleOptionViewItem *option, int role) const': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'viewItemTextLayout'.")

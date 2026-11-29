@@ -137,10 +137,7 @@ class FrustumCullingJob(Qt3DCore.QAspectJob):
   def _getM_viewProjection(self) -> QMatrix4x4:
     """
     Reads Qt's data member 'Matrix4x4
-    Qt3DRender::Render::FrustumCullingJob::m_viewProjection' in place: what
-    it gives stands for the member itself, and a change made through it
-    changes this Qt3DRender::Render::FrustumCullingJob. It keeps this object
-    alive while it is held.
+    Qt3DRender::Render::FrustumCullingJob::m_viewProjection'.
     """
     #  reads the data member Matrix4x4
     #      Qt3DRender::Render::FrustumCullingJob::m_viewProjection
@@ -149,7 +146,7 @@ class FrustumCullingJob(Qt3DCore.QAspectJob):
         'n',
     )
     from ..QtGui import QMatrix4x4
-    return QMatrix4x4._cuteInside(address, self)
+    return QMatrix4x4._cuteOwning(address)
 
   @m_root.GET
   def _getM_root(self) -> Optional[Qt3DRender.Render.Entity]:

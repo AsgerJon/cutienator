@@ -1410,11 +1410,3 @@ void ritual_set_20QTextDocumentPrivate7baseUrl(
     const QUrl *value) {
   self->baseUrl = *value;
 }
-
-//  a QTextDocumentPrivate::FragmentIterator a ritual of QTextDocumentPrivate
-//      gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QTextDocumentPrivate__QTextDocumentPrivate_FragmentIterator(
-    QTextDocumentPrivate::FragmentIterator *self) {
-  delete self;
-}

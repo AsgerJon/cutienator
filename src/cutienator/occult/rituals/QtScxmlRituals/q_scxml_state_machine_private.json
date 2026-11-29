@@ -227,9 +227,6 @@
     ],
     "ritual_set_25QScxmlStateMachinePrivate17m_infoSignalProxy": [
       "nothing", "address", "address"
-    ],
-    "ritual_drop_QScxmlStateMachinePrivate__std_vector_int": [
-      "nothing", "address"
     ]
   }
 }

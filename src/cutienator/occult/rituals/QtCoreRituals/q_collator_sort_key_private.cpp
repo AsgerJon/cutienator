@@ -24,7 +24,14 @@ QCollatorSortKeyPrivate *ritual_ZN23QCollatorSortKeyPrivateC1EO10QByteArray(
 extern "C" Q_DECL_EXPORT
 QByteArray *ritual_get_23QCollatorSortKeyPrivate5m_key(
     QCollatorSortKeyPrivate *self) {
-  return &self->m_key;
+  return new QByteArray([](const auto &member) -> QByteArray {
+    if constexpr (std::is_same_v<
+        std::decay_t<decltype(member)>, QByteArray>) {
+      return member;
+    } else {
+      return member.toQByteArray();
+    }
+  }(self->m_key));
 }
 
 //  writes the data member CollatorKeyType QCollatorSortKeyPrivate::m_key
@@ -32,5 +39,5 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_23QCollatorSortKeyPrivate5m_key(
     QCollatorSortKeyPrivate *self,
     const QByteArray *value) {
-  self->m_key = *value;
+  self->m_key = decltype(self->m_key)(*value);
 }

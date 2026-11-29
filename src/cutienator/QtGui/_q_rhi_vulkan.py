@@ -39,6 +39,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from . import QRhiShaderResourceBindings, QRhiShadingRateMap, QRhiStats
   from . import QRhiSwapChain, QRhiTextureRenderTargetDescription
   from . import QRhiViewport, QVkBuffer, QVkCommandBuffer, QVkRenderBuffer
+  from . import QVkTexture, QVkTextureRenderTarget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -59,6 +60,8 @@ else:
   QVkBuffer = WAIT['QVkBuffer']
   QVkCommandBuffer = WAIT['QVkCommandBuffer']
   QVkRenderBuffer = WAIT['QVkRenderBuffer']
+  QVkTexture = WAIT['QVkTexture']
+  QVkTextureRenderTarget = WAIT['QVkTextureRenderTarget']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -81,7 +84,7 @@ class QRhiVulkan(QRhiImplementation):
   -----------
 
   Every function of Qt's QRhiVulkan that has a ritual and that Python can
-  call so far, 63 names in all: 'create', 'destroy',
+  call so far, 66 names in all: 'create', 'destroy',
   'enumerateAdaptersBeforeCreate', 'createGraphicsPipeline',
   'createComputePipeline', 'createShaderResourceBindings', 'createBuffer',
   'createRenderBuffer', 'createTexture', 'createSampler',
@@ -100,12 +103,13 @@ class QRhiVulkan(QRhiImplementation):
   'setQueueSubmitParams', 'releaseCachedResources', 'isDeviceLost',
   'pipelineCacheData', 'setPipelineCacheData',
   'enqueueTransitionPassResources', 'trackedRegisterBuffer',
-  'depthStencilExplicitBarrier', 'elapsedSecondsFromTimestamp',
-  'printDeviceLossErrorInfo'. None can be made from Python: one comes out of
-  a function of another class that gives one back. The data members of Qt's
-  QRhiVulkan that Python can read are attributes, 19 in all: 'inst',
-  'maybeWindow', 'requestedDeviceExtensions', 'importedDevice',
-  'gfxQueueFamilyIdx', 'gfxQueueIdx', 'timestampValidBits',
+  'trackedRegisterTexture', 'activateTextureRenderTarget',
+  'trackedBufferBarrier', 'depthStencilExplicitBarrier',
+  'elapsedSecondsFromTimestamp', 'printDeviceLossErrorInfo'. None can be made
+  from Python: one comes out of a function of another class that gives one
+  back. The data members of Qt's QRhiVulkan that Python can read are
+  attributes, 19 in all: 'inst', 'maybeWindow', 'requestedDeviceExtensions',
+  'importedDevice', 'gfxQueueFamilyIdx', 'gfxQueueIdx', 'timestampValidBits',
   'importedAllocator', 'rhiFlags', 'ubufAlign', 'texbufAlign', 'deviceLost',
   'releaseCachedResourcesCalledBeforeFrameStart', 'timestampQueryPoolMap',
   'clipCorrectMatrix', 'currentSwapChain', 'nativeHandlesStruct',
@@ -133,9 +137,17 @@ class QRhiVulkan(QRhiImplementation):
   - Qt's 'VkDeviceSize QRhiVulkan::subresUploadByteSize(const
     QRhiTextureSubresourceUploadDescription &subresDesc) const': gives a type
     Python has no way to take yet.
+  - Qt's 'void QRhiVulkan::prepareUploadSubres(QVkTexture *texD, int layer,
+    int level, const QRhiTextureSubresourceUploadDescription &subresDesc,
+    size_t *curOfs, void *mp, BufferImageCopyList *copyInfos)': names 'void',
+    which has no cute class yet.
   - Qt's 'void QRhiVulkan::setObjectName(uint64_t object, VkObjectType type,
     const QByteArray &name, int slot)': takes a type Python has no way to
     hand over yet.
+  - Qt's 'void QRhiVulkan::trackedImageBarrier(QVkCommandBuffer *cbD,
+    QVkTexture *texD, VkImageLayout layout, VkAccessFlags access,
+    VkPipelineStageFlags stage)': takes a type Python has no way to hand over
+    yet.
   - Qt's 'void QRhiVulkan::subresourceBarrier(QVkCommandBuffer *cbD, VkImage
     image, VkImageLayout oldLayout, VkImageLayout newLayout, VkAccessFlags
     srcAccess, VkAccessFlags dstAccess, VkPipelineStageFlags srcStage,
@@ -211,8 +223,8 @@ class QRhiVulkan(QRhiImplementation):
   What has no ritual
   ------------------
 
-  35 of the 108 functions Qt declares: 31 Qt's library has no name for it,
-  and its code in Qt's source does not compile apart from its file; 4 leans
+  30 of the 108 functions Qt declares: 27 Qt's library has no name for it,
+  and its code in Qt's source does not compile apart from its file; 3 leans
   on 'QRhiVulkan.
 
   What to expect
@@ -227,11 +239,10 @@ class QRhiVulkan(QRhiImplementation):
   - A function giving a QRhiVulkan back gives a copy the ritual made for
     Python, in a new cute QRhiVulkan.
   - Each name of Qt's QRhiVulkan that has no cute function yet, '__init__',
-    'activateTextureRenderTarget', 'allocateDescriptorSet',
-    'chooseTransientImageMemType', 'createDefaultRenderPass',
-    'createDescriptorPool', 'createOffscreenRenderPass', 'createShader',
-    'createTransientImage', 'effectiveSampleCountBits',
-    'endAndEnqueueSecondaryCommandBuffer',
+    'allocateDescriptorSet', 'chooseTransientImageMemType',
+    'createDefaultRenderPass', 'createDescriptorPool',
+    'createOffscreenRenderPass', 'createShader', 'createTransientImage',
+    'effectiveSampleCountBits', 'endAndEnqueueSecondaryCommandBuffer',
     'endAndSubmitPrimaryCommandBuffer', 'enqueueResourceUpdates',
     'ensureCommandPoolForNewFrame', 'ensurePipelineCache',
     'executeBufferHostWritesForSlot', 'executeDeferredReleases',
@@ -241,10 +252,9 @@ class QRhiVulkan(QRhiImplementation):
     'recreateSwapChain', 'releaseSwapChainResources', 'setAllocationName',
     'setDefaultScissor', 'setObjectName', 'startPrimaryCommandBuffer',
     'startSecondaryCommandBuffer', 'subresUploadByteSize',
-    'subresourceBarrier', 'trackedBufferBarrier', 'trackedImageBarrier',
-    'trackedRegisterTexture', 'updateShaderResourceBindings',
-    'waitCommandCompletion', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'subresourceBarrier', 'trackedImageBarrier',
+    'updateShaderResourceBindings', 'waitCommandCompletion', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QRhiVulkan, each a class in here as in C++.
@@ -3981,6 +3991,151 @@ class QRhiVulkan(QRhiImplementation):
         access.value, stage.value,
     )
 
+  @overload(
+      QRhiPassResourceTracker, QVkTexture,
+      QRhiPassResourceTracker.TextureAccess,
+      QRhiPassResourceTracker.TextureStage,
+  )
+  @overload(
+      QRhiPassResourceTracker, NoneType,
+      QRhiPassResourceTracker.TextureAccess,
+      QRhiPassResourceTracker.TextureStage,
+  )
+  @overload(
+      NoneType, QVkTexture, QRhiPassResourceTracker.TextureAccess,
+      QRhiPassResourceTracker.TextureStage,
+  )
+  @overload(
+      NoneType, NoneType, QRhiPassResourceTracker.TextureAccess,
+      QRhiPassResourceTracker.TextureStage,
+  )
+  def trackedRegisterTexture(
+      self,
+      passResTracker: Optional[QRhiPassResourceTracker],
+      texD: Optional[QVkTexture],
+      access: QRhiPassResourceTracker.TextureAccess,
+      stage: QRhiPassResourceTracker.TextureStage,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QRhiVulkan::trackedRegisterTexture(QRhiPassResourceTracker
+    *passResTracker, QVkTexture *texD, QRhiPassResourceTracker::TextureAccess
+    access, QRhiPassResourceTracker::TextureStage stage)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhivulkan.html#trackedRegisterTexture
+
+    Parameters
+    ----------
+
+    passResTracker : Optional[QRhiPassResourceTracker]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    texD : Optional[QVkTexture]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    access : QRhiPassResourceTracker.TextureAccess
+      Passed on as its number.
+
+    stage : QRhiPassResourceTracker.TextureStage
+      Passed on as its number.
+    """
+    #  void QRhiVulkan::trackedRegisterTexture(QRhiPassResourceTracker
+    #      *passResTracker, QVkTexture *texD,
+    #      QRhiPassResourceTracker::TextureAccess access,
+    #      QRhiPassResourceTracker::TextureStage stage)
+    self.uglySide.call(
+        'ritual_ZN10QRhiVulkan22trackedRegisterTextureEP23QRhiPassResourceT'
+        'rackerP10QVkTextureNS0_13TextureAccessENS0_12TextureStageE',
+        self._addressOf(passResTracker), self._addressOf(texD), access.value,
+        stage.value,
+    )
+
+  @overload(QVkCommandBuffer, QVkTextureRenderTarget)
+  @overload(QVkCommandBuffer, NoneType)
+  @overload(NoneType, QVkTextureRenderTarget)
+  @overload(NoneType, NoneType)
+  def activateTextureRenderTarget(
+      self,
+      cbD: Optional[QVkCommandBuffer],
+      rtD: Optional[QVkTextureRenderTarget],
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiVulkan::activateTextureRenderTarget(QVkCommandBuffer
+    *cbD, QVkTextureRenderTarget *rtD)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhivulkan.html#activateTextureRenderTarget
+
+    Parameters
+    ----------
+
+    cbD : Optional[QVkCommandBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    rtD : Optional[QVkTextureRenderTarget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QRhiVulkan::activateTextureRenderTarget(QVkCommandBuffer *cbD,
+    #      QVkTextureRenderTarget *rtD)
+    self.uglySide.call(
+        'ritual_ZN10QRhiVulkan27activateTextureRenderTargetEP16QVkCommandBu'
+        'fferP22QVkTextureRenderTarget',
+        self._addressOf(cbD), self._addressOf(rtD),
+    )
+
+  @overload(QVkCommandBuffer, QVkBuffer, int, int, int)
+  @overload(QVkCommandBuffer, NoneType, int, int, int)
+  @overload(NoneType, QVkBuffer, int, int, int)
+  @overload(NoneType, NoneType, int, int, int)
+  def trackedBufferBarrier(
+      self,
+      cbD: Optional[QVkCommandBuffer],
+      bufD: Optional[QVkBuffer],
+      slot: int,
+      access: int,
+      stage: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiVulkan::trackedBufferBarrier(QVkCommandBuffer *cbD,
+    QVkBuffer *bufD, int slot, VkAccessFlags access, VkPipelineStageFlags
+    stage)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhivulkan.html#trackedBufferBarrier
+
+    Parameters
+    ----------
+
+    cbD : Optional[QVkCommandBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    bufD : Optional[QVkBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slot : int
+      Passed on as it is.
+
+    access : int
+      Passed on as it is.
+
+    stage : int
+      Passed on as it is.
+    """
+    #  void QRhiVulkan::trackedBufferBarrier(QVkCommandBuffer *cbD, QVkBuffer
+    #      *bufD, int slot, VkAccessFlags access, VkPipelineStageFlags stage)
+    self.uglySide.call(
+        'ritual_ZN10QRhiVulkan20trackedBufferBarrierEP16QVkCommandBufferP9Q'
+        'VkBufferijj',
+        self._addressOf(cbD), self._addressOf(bufD), slot, access, stage,
+    )
+
   @overload(QVkCommandBuffer, QVkRenderBuffer)
   @overload(QVkCommandBuffer, NoneType)
   @overload(NoneType, QVkRenderBuffer)
@@ -4049,27 +4204,6 @@ class QRhiVulkan(QRhiImplementation):
     """
     #  void QRhiVulkan::printDeviceLossErrorInfo() const
     self.uglySide.call('ritual_ZNK10QRhiVulkan24printDeviceLossErrorInfoEv')
-
-  @staticmethod
-  def activateTextureRenderTarget(*__, **_) -> Never:
-    """
-    Qt's 'void QRhiVulkan::activateTextureRenderTarget(QVkCommandBuffer *cbD,
-    QVkTextureRenderTarget *rtD)': leans on
-    'QRhiVulkan::trackedRegisterTexture(QRhiPassResourceTracker*,
-    QVkTexture*, QRhiPassResourceTracker::TextureAccess,
-    QRhiPassResourceTracker::TextureStage)', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QRhiVulkan.activateTextureRenderTarget' has no cute function yet. "
-        "Qt's 'void "
-        "QRhiVulkan::activateTextureRenderTarget(QVkCommandBuffer *cbD, "
-        "QVkTextureRenderTarget *rtD)': leans on "
-        "'QRhiVulkan::trackedRegisterTexture(QRhiPassResourceTracker*, "
-        "QVkTexture*, QRhiPassResourceTracker::TextureAccess, "
-        "QRhiPassResourceTracker::TextureStage)', which Qt's source does "
-        "not mark for use from outside Qt and has no code for that could be "
-        "taken.")
 
   @staticmethod
   def allocateDescriptorSet(*__, **_) -> Never:
@@ -4148,7 +4282,7 @@ class QRhiVulkan(QRhiImplementation):
     QRhiTexture *depthTexture, QRhiTexture *depthResolveTexture, int
     depthLayer, QRhiShadingRateMap *shadingRateMap)': Qt's library has no
     name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'fillRenderPassCreateInfo'.
+    file: member access into incomplete type 'QVulkanDeviceFunctions'.
     """
     raise NotImplementedError(
         "'QRhiVulkan.createOffscreenRenderPass' has no cute function yet. "
@@ -4160,8 +4294,8 @@ class QRhiVulkan(QRhiImplementation):
         "QRhiTexture *depthTexture, QRhiTexture *depthResolveTexture, int "
         "depthLayer, QRhiShadingRateMap *shadingRateMap)': Qt's library has "
         "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier "
-        "'fillRenderPassCreateInfo'.")
+        "from its file: member access into incomplete type "
+        "'QVulkanDeviceFunctions'.")
 
   @staticmethod
   def createShader(*__, **_) -> Never:
@@ -4329,14 +4463,14 @@ class QRhiVulkan(QRhiImplementation):
     """
     Qt's 'void QRhiVulkan::finishActiveReadbacks(bool forced)': Qt's library
     has no name for it, and its code in Qt's source does not compile apart
-    from its file: use of undeclared identifier 'toVmaAllocator'.
+    from its file: use of undeclared identifier 'vmaCopyAllocationToMemory'.
     """
     raise NotImplementedError(
         "'QRhiVulkan.finishActiveReadbacks' has no cute function yet. Qt's "
         "'void QRhiVulkan::finishActiveReadbacks(bool forced)': Qt's "
         "library has no name for it, and its code in Qt's source does not "
         "compile apart from its file: use of undeclared identifier "
-        "'toVmaAllocator'.")
+        "'vmaCopyAllocationToMemory'.")
 
   @staticmethod
   def optimalDepthStencilFormat(*__, **_) -> Never:
@@ -4371,19 +4505,15 @@ class QRhiVulkan(QRhiImplementation):
     """
     Qt's 'void QRhiVulkan::prepareUploadSubres(QVkTexture *texD, int layer,
     int level, const QRhiTextureSubresourceUploadDescription &subresDesc,
-    size_t *curOfs, void *mp, BufferImageCopyList *copyInfos)': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: use of undeclared identifier 'aligned'; did you mean
-    'alignof'?.
+    size_t *curOfs, void *mp, BufferImageCopyList *copyInfos)': names 'void',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QRhiVulkan.prepareUploadSubres' has no cute function yet. Qt's "
         "'void QRhiVulkan::prepareUploadSubres(QVkTexture *texD, int layer, "
         "int level, const QRhiTextureSubresourceUploadDescription "
         "&subresDesc, size_t *curOfs, void *mp, BufferImageCopyList "
-        "*copyInfos)': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'aligned'; did you mean 'alignof'?.")
+        "*copyInfos)': names 'void', which has no cute class yet.")
 
   @staticmethod
   def printExtraErrorInfo(*__, **_) -> Never:
@@ -4417,7 +4547,7 @@ class QRhiVulkan(QRhiImplementation):
     Qt's 'void QRhiVulkan::recordTransitionPassResources(QVkCommandBuffer
     *cbD, const QRhiPassResourceTracker &tracker)': Qt's library has no name
     for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'toVkAccess'.
+    member access into incomplete type 'QVulkanDeviceFunctions'.
     """
     raise NotImplementedError(
         "'QRhiVulkan.recordTransitionPassResources' has no cute function "
@@ -4425,7 +4555,8 @@ class QRhiVulkan(QRhiImplementation):
         "QRhiVulkan::recordTransitionPassResources(QVkCommandBuffer *cbD, "
         "const QRhiPassResourceTracker &tracker)': Qt's library has no name "
         "for it, and its code in Qt's source does not compile apart from "
-        "its file: use of undeclared identifier 'toVkAccess'.")
+        "its file: member access into incomplete type "
+        "'QVulkanDeviceFunctions'.")
 
   @staticmethod
   def recreateSwapChain(*__, **_) -> Never:
@@ -4463,14 +4594,15 @@ class QRhiVulkan(QRhiImplementation):
     Qt's 'void QRhiVulkan::setAllocationName(QVkAlloc allocation, const
     QByteArray &name, int slot)': Qt's library has no name for it, and its
     code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'toVmaAllocator'.
+    undeclared identifier 'toVmaAllocator'; did you mean 'toVmaAllocation'?.
     """
     raise NotImplementedError(
         "'QRhiVulkan.setAllocationName' has no cute function yet. Qt's "
         "'void QRhiVulkan::setAllocationName(QVkAlloc allocation, const "
         "QByteArray &name, int slot)': Qt's library has no name for it, and "
         "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'toVmaAllocator'.")
+        "of undeclared identifier 'toVmaAllocator'; did you mean "
+        "'toVmaAllocation'?.")
 
   @staticmethod
   def setDefaultScissor(*__, **_) -> Never:
@@ -4567,56 +4699,19 @@ class QRhiVulkan(QRhiImplementation):
         "names 'struct VkImage_T', which has no cute class yet.")
 
   @staticmethod
-  def trackedBufferBarrier(*__, **_) -> Never:
-    """
-    Qt's 'void QRhiVulkan::trackedBufferBarrier(QVkCommandBuffer *cbD,
-    QVkBuffer *bufD, int slot, VkAccessFlags access, VkPipelineStageFlags
-    stage)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    'accessIsWrite'.
-    """
-    raise NotImplementedError(
-        "'QRhiVulkan.trackedBufferBarrier' has no cute function yet. Qt's "
-        "'void QRhiVulkan::trackedBufferBarrier(QVkCommandBuffer *cbD, "
-        "QVkBuffer *bufD, int slot, VkAccessFlags access, "
-        "VkPipelineStageFlags stage)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'accessIsWrite'.")
-
-  @staticmethod
   def trackedImageBarrier(*__, **_) -> Never:
     """
     Qt's 'void QRhiVulkan::trackedImageBarrier(QVkCommandBuffer *cbD,
     QVkTexture *texD, VkImageLayout layout, VkAccessFlags access,
-    VkPipelineStageFlags stage)': Qt's library has no name for it, and its
-    code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'accessIsWrite'.
+    VkPipelineStageFlags stage)': takes a type Python has no way to hand over
+    yet.
     """
     raise NotImplementedError(
         "'QRhiVulkan.trackedImageBarrier' has no cute function yet. Qt's "
         "'void QRhiVulkan::trackedImageBarrier(QVkCommandBuffer *cbD, "
         "QVkTexture *texD, VkImageLayout layout, VkAccessFlags access, "
-        "VkPipelineStageFlags stage)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: use "
-        "of undeclared identifier 'accessIsWrite'.")
-
-  @staticmethod
-  def trackedRegisterTexture(*__, **_) -> Never:
-    """
-    Qt's 'void QRhiVulkan::trackedRegisterTexture(QRhiPassResourceTracker
-    *passResTracker, QVkTexture *texD, QRhiPassResourceTracker::TextureAccess
-    access, QRhiPassResourceTracker::TextureStage stage)': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'toVkAccess'.
-    """
-    raise NotImplementedError(
-        "'QRhiVulkan.trackedRegisterTexture' has no cute function yet. Qt's "
-        "'void QRhiVulkan::trackedRegisterTexture(QRhiPassResourceTracker "
-        "*passResTracker, QVkTexture *texD, "
-        "QRhiPassResourceTracker::TextureAccess access, "
-        "QRhiPassResourceTracker::TextureStage stage)': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'toVkAccess'.")
+        "VkPipelineStageFlags stage)': takes a type Python has no way to "
+        "hand over yet.")
 
   @staticmethod
   def updateShaderResourceBindings(*__, **_) -> Never:
@@ -4624,15 +4719,16 @@ class QRhiVulkan(QRhiImplementation):
     Qt's 'void
     QRhiVulkan::updateShaderResourceBindings(QRhiShaderResourceBindings
     *srb)': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier 'aligned'.
+    not compile apart from its file: member access into incomplete type
+    'QVulkanDeviceFunctions'.
     """
     raise NotImplementedError(
         "'QRhiVulkan.updateShaderResourceBindings' has no cute function "
         "yet. Qt's 'void "
         "QRhiVulkan::updateShaderResourceBindings(QRhiShaderResourceBindings"
         " *srb)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'aligned'.")
+        "source does not compile apart from its file: member access into "
+        "incomplete type 'QVulkanDeviceFunctions'.")
 
   @staticmethod
   def waitCommandCompletion(*__, **_) -> Never:

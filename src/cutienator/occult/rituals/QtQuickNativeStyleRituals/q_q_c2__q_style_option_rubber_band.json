@@ -2,5 +2,17 @@
   "about": [
     "Edited by hand: see the ritual file."
   ],
-  "sigils": {}
+  "sigils": {
+    "ritual_ZN4QQC222QStyleOptionRubberBandaSERKS0_": [
+      "address", "address", "address"
+    ],
+    "ritual_get_4QQC222QStyleOptionRubberBand6opaque": ["bool", "address"],
+    "ritual_set_4QQC222QStyleOptionRubberBand6opaque": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_4QQC222QStyleOptionRubberBand5shape": ["int", "address"],
+    "ritual_set_4QQC222QStyleOptionRubberBand5shape": [
+      "nothing", "address", "int"
+    ]
+  }
 }

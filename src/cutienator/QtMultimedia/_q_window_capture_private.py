@@ -23,7 +23,7 @@ from ..occult import Rituals
 from ..QtCore import QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from . import QWindowCapture
 else:
@@ -50,10 +50,17 @@ class QWindowCapturePrivate(QObjectPrivate):
 
   Every function of Qt's QWindowCapturePrivate that has a ritual and that
   Python can call so far, 3 names in all: 'get', 'setIgnoreCursor',
-  'setIgnoreDropShadow'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QWindowCapturePrivate that Python can
-  read are attributes, 1 in all: 'captureSession'; see the section
-  'NAMESPACE'.
+  'setIgnoreDropShadow'. None can be made from Python: one comes out of a
+  function of another class that gives one back. The data members of Qt's
+  QWindowCapturePrivate that Python can read are attributes, 1 in all:
+  'captureSession'; see the section 'NAMESPACE'.
+
+  What has no ritual
+  ------------------
+
+  1 of the 4 functions Qt declares: 1 the compiler refuses code it writes
+  itself for the class, where the file stands, and names no line of the
+  ritual.
 
   What to expect
   --------------
@@ -66,6 +73,9 @@ class QWindowCapturePrivate(QObjectPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QWindowCapturePrivate.
+  - Each name of Qt's QWindowCapturePrivate that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -215,20 +225,20 @@ class QWindowCapturePrivate(QObjectPrivate):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload()
-  def __init__(self) -> None:
+  @staticmethod
+  def __init__(*__, **_) -> Never:
     """
-    Notes what was given, for Qt's
-    'QWindowCapturePrivate::QWindowCapturePrivate()', which is called at the
-    first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwindowcaptureprivate.html#QWindowCapturePrivate
+    Qt's 'QWindowCapturePrivate::QWindowCapturePrivate()': the compiler
+    refuses code it writes itself for the class, where the file stands, and
+    names no line of the ritual: invalid application of 'sizeof' to an
+    incomplete type 'QPlatformSurfaceCapture'.
     """
-    #  QWindowCapturePrivate::QWindowCapturePrivate()
-    self._noteCreation(QWindowCapturePrivate, lambda: Rituals.call(
-        'ritual_ZN21QWindowCapturePrivateC1Ev',
-    ))
+    raise NotImplementedError(
+        "'QWindowCapturePrivate.__init__' has no cute function yet. Qt's "
+        "'QWindowCapturePrivate::QWindowCapturePrivate()': the compiler "
+        "refuses code it writes itself for the class, where the file "
+        "stands, and names no line of the ritual: invalid application of "
+        "'sizeof' to an incomplete type 'QPlatformSurfaceCapture'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -351,28 +351,3 @@ bool ritual_own_ZN16QEventTransition5eventEP6QEvent(
 }
 
 #endif  // QT_CONFIG(qeventtransition)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(qeventtransition)
-#include <QtCore/QBindable>
-#include <QtCore/QObject>
-#include <QtCore/QEvent>
-
-//  a QBindable<QObject *> a ritual of QEventTransition gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QEventTransition__QBindable_QObject(
-    QBindable<QObject *> *self) {
-  delete self;
-}
-
-//  a QBindable<QEvent::Type> a ritual of QEventTransition gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QEventTransition__QBindable_QEvent_Type(
-    QBindable<QEvent::Type> *self) {
-  delete self;
-}
-
-#endif  // QT_CONFIG(qeventtransition)

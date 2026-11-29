@@ -479,12 +479,6 @@
     "ritual_get_19QQuickGraphsSurface12m_grabresult": ["address", "address"],
     "ritual_set_19QQuickGraphsSurface12m_grabresult": [
       "nothing", "address", "address"
-    ],
-    "ritual_drop_QQuickGraphsSurface__QQmlListProperty_QSurface3DSeries": [
-      "nothing", "address"
-    ],
-    "ritual_drop_QQuickGraphsSurface__QSurfaceDataArray": [
-      "nothing", "address"
     ]
   }
 }

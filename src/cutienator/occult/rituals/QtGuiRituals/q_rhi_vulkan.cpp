@@ -2505,11 +2505,11 @@ bool ritual_own_ZNK10QRhiVulkan12isDeviceLostEv(const QRhiVulkan *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
+#if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
 #if QT_CONFIG(vulkan)
 #include <QtCore/qbitarray.h>
 #include <QtGui/6.12.0/QtGui/rhi/qrhi_platform.h>
 #include <QtCore/qlist.h>
-#include <QtCore/QByteArray>
 
 //  reads the data member QVulkanInstance * QRhiVulkan::inst
 extern "C" Q_DECL_EXPORT
@@ -3157,41 +3157,5 @@ void ritual_set_10QRhiVulkan30vkCmdSetFragmentShadingRateKHR(
 }
 #endif  // defined(VK_KHR_fragment_shading_rate)
 
-//  a VkResult a ritual of QRhiVulkan gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QRhiVulkan__VkResult(VkResult *self) {
-  delete self;
-}
-
-//  a VkFormat a ritual of QRhiVulkan gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QRhiVulkan__VkFormat(VkFormat *self) {
-  delete self;
-}
-
-//  a VkSampleCountFlagBits a ritual of QRhiVulkan gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QRhiVulkan__VkSampleCountFlagBits(
-    VkSampleCountFlagBits *self) {
-  delete self;
-}
-
-//  a VkShaderModule a ritual of QRhiVulkan gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QRhiVulkan__VkShaderModule(VkShaderModule *self) {
-  delete self;
-}
-
-//  a VkCommandBuffer a ritual of QRhiVulkan gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QRhiVulkan__VkCommandBuffer(VkCommandBuffer *self) {
-  delete self;
-}
-
-//  a VkDeviceSize a ritual of QRhiVulkan gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QRhiVulkan__VkDeviceSize(VkDeviceSize *self) {
-  delete self;
-}
-
 #endif  // QT_CONFIG(vulkan)
+#endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)

@@ -127,7 +127,14 @@ void ritual_set_10Qt3DRender6Render10CameraLens23m_pendingViewAllRequest(
 extern "C" Q_DECL_EXPORT
 QMatrix4x4 *ritual_get_10Qt3DRender6Render10CameraLens12m_projection(
     Qt3DRender::Render::CameraLens *self) {
-  return &self->m_projection;
+  return new QMatrix4x4([](const auto &member) -> QMatrix4x4 {
+    if constexpr (std::is_same_v<
+        std::decay_t<decltype(member)>, QMatrix4x4>) {
+      return member;
+    } else {
+      return member.toQMatrix4x4();
+    }
+  }(self->m_projection));
 }
 
 //  writes the data member Matrix4x4
@@ -136,7 +143,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_10Qt3DRender6Render10CameraLens12m_projection(
     Qt3DRender::Render::CameraLens *self,
     const QMatrix4x4 *value) {
-  self->m_projection = *value;
+  self->m_projection = decltype(self->m_projection)(*value);
 }
 
 //  reads the data member float Qt3DRender::Render::CameraLens::m_exposure

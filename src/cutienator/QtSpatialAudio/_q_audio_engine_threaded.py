@@ -50,11 +50,12 @@ class QAudioEngineThreaded(QAudioEnginePrivate):
   -----------
 
   Every function of Qt's QAudioEngineThreaded that has a ritual and that
-  Python can call so far, 6 names in all: 'isPaused', 'setOutputDevice',
-  'outputDevice', 'addSound', 'removeSound', 'updateRoomEffects'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back. The data members of Qt's QAudioEngineThreaded that Python can
-  read are attributes, 1 in all: 'm_device'; see the section 'NAMESPACE'.
+  Python can call so far, 7 names in all: 'setPaused', 'isPaused',
+  'setOutputDevice', 'outputDevice', 'addSound', 'removeSound',
+  'updateRoomEffects'. None can be made from Python: one comes out of a
+  function of another class that gives one back. The data members of Qt's
+  QAudioEngineThreaded that Python can read are attributes, 1 in all:
+  'm_device'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,9 +68,9 @@ class QAudioEngineThreaded(QAudioEnginePrivate):
   What has no ritual
   ------------------
 
-  9 of the 16 functions Qt declares: 4 forbidden; 3 Qt's library has no name
-  for it, and its code in Qt's source does not compile apart from its file; 2
-  leans on 'QAudioEnginePrivate.
+  8 of the 16 functions Qt declares: 4 forbidden; 4 leans on 'typeinfo for
+  QAudioOutputStream', which Qt's source does not mark for use from outside
+  Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -179,6 +180,23 @@ class QAudioEngineThreaded(QAudioEnginePrivate):
         'ritual_set_20QAudioEngineThreaded8m_device', self._valueOf(value),
     )
 
+  @overload(bool)
+  def setPaused(self, paused: bool) -> None:
+    """
+    Calls Qt's 'void QAudioEngineThreaded::setPaused(bool paused)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaudioenginethreaded.html#setPaused
+
+    Parameters
+    ----------
+
+    paused : bool
+      Passed on as it is.
+    """
+    #  void QAudioEngineThreaded::setPaused(bool paused)
+    self.uglySide.call('ritual_ZN20QAudioEngineThreaded9setPausedEb', paused)
+
   @overload(QAudioDevice)
   def setOutputDevice(self, device: QAudioDevice) -> None:
     """
@@ -217,17 +235,15 @@ class QAudioEngineThreaded(QAudioEnginePrivate):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QAudioEngineThreaded::QAudioEngineThreaded(int sampleRate)': leans
-    on 'QAudioEnginePrivate::setOutputMode(QAudioEngine::OutputMode)', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
+    on 'typeinfo for QAudioOutputStream', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QAudioEngineThreaded.__init__' has no cute function yet. Qt's "
         "'QAudioEngineThreaded::QAudioEngineThreaded(int sampleRate)': "
-        "leans on "
-        "'QAudioEnginePrivate::setOutputMode(QAudioEngine::OutputMode)', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+        "leans on 'typeinfo for QAudioOutputStream', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

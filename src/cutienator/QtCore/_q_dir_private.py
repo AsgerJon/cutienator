@@ -61,15 +61,17 @@ class QDirPrivate(QSharedData):
   What has a ritual and is left out, and why
   ------------------------------------------
 
+  - Qt's 'void QDirPrivate::sortFileList(QDir::SortFlags a0, const
+    QFileInfoList &a1, QStringList *a2, QFileInfoList *a3)': names
+    'QStringList', which has no cute class yet.
   - Qt's 'QDirPrivate::~QDirPrivate()': the destructor: Python removes its
     C++ QDirPrivate by it, and has no other use for it.
 
   What has no ritual
   ------------------
 
-  6 of the 13 functions Qt declares: 3 leans on 'QFileSystemEntry; 2 leans on
-  'QFileSystemEngine; 1 Qt's library has no name for it, and its code in Qt's
-  source does not compile apart from its file.
+  5 of the 13 functions Qt declares: 3 leans on 'QFileSystemEntry; 2 leans on
+  'QFileSystemEngine.
 
   What to expect
   --------------
@@ -704,16 +706,18 @@ class QDirPrivate(QSharedData):
   def clearCache(*__, **_) -> Never:
     """
     Qt's 'void QDirPrivate::clearCache(MetaDataClearing mode)': leans on
-    'QFileSystemEngine::createLegacyEngine(QFileSystemEntry&,
-    QFileSystemMetaData&)', which Qt's source does not mark for use from
-    outside Qt and has no code for that could be taken.
+    'QFileSystemEngine::fillMetaData(QFileSystemEntry const&,
+    QFileSystemMetaData&, QFlags<QFileSystemMetaData::MetaDataFlag>)', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'QDirPrivate.clearCache' has no cute function yet. Qt's 'void "
         "QDirPrivate::clearCache(MetaDataClearing mode)': leans on "
-        "'QFileSystemEngine::createLegacyEngine(QFileSystemEntry&, "
-        "QFileSystemMetaData&)', which Qt's source does not mark for use "
-        "from outside Qt and has no code for that could be taken.")
+        "'QFileSystemEngine::fillMetaData(QFileSystemEntry const&, "
+        "QFileSystemMetaData&, QFlags<QFileSystemMetaData::MetaDataFlag>)', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   @staticmethod
   def exists(*__, **_) -> Never:
@@ -768,14 +772,11 @@ class QDirPrivate(QSharedData):
   def sortFileList(*__, **_) -> Never:
     """
     Qt's 'void QDirPrivate::sortFileList(QDir::SortFlags a0, const
-    QFileInfoList &a1, QStringList *a2, QFileInfoList *a3)': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'QDirSortItemComparator'.
+    QFileInfoList &a1, QStringList *a2, QFileInfoList *a3)': names
+    'QStringList', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QDirPrivate.sortFileList' has no cute function yet. Qt's 'void "
         "QDirPrivate::sortFileList(QDir::SortFlags a0, const QFileInfoList "
-        "&a1, QStringList *a2, QFileInfoList *a3)': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier "
-        "'QDirSortItemComparator'.")
+        "&a1, QStringList *a2, QFileInfoList *a3)': names 'QStringList', "
+        "which has no cute class yet.")

@@ -422,10 +422,6 @@ void ritual_ZN17QFileSystemEngineD1Ev(QFileSystemEngine *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtCore/QDateTime>
-#include <QtCore/QFile>
-#include <memory>
-
 //  QFileSystemEngine::QFileSystemEngine()
 extern "C" Q_DECL_EXPORT
 QFileSystemEngine *ritual_ZN17QFileSystemEngineC1Ev() {
@@ -437,11 +433,4 @@ extern "C" Q_DECL_EXPORT
 QFileSystemEngine *ritual_ZN17QFileSystemEngineC1ERKS_(
     const QFileSystemEngine *other) {
   return new QFileSystemEngine(*other);
-}
-
-//  a std::unique_ptr<QAbstractFileEngine> a ritual of QFileSystemEngine gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QFileSystemEngine__std_unique_ptr_QAbstractFileEngine(
-    std::unique_ptr<QAbstractFileEngine> *self) {
-  delete self;
 }

@@ -109,6 +109,22 @@ void ritual_ZN17UserExtensionPassD1Ev(UserExtensionPass *self) {
 #include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrenderextensions.h>
 #include <QtCore/qlist.h>
 
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qtquick3d/src/runtimerender/rendererimpl/qssgrenderpass.cpp, line 52, as _ZN14QSSGRenderPassD2Ev
+inline QSSGRenderPass::~QSSGRenderPass()
+{
+
+}
+
+//  -----------------------------------------------------------------------
+
 //  UserExtensionPass::UserExtensionPass()
 extern "C" Q_DECL_EXPORT
 UserExtensionPass *ritual_ZN17UserExtensionPassC1Ev() {

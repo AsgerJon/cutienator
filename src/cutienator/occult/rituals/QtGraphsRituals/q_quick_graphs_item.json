@@ -1709,12 +1709,6 @@
     "ritual_get_16QQuickGraphsItem13m_activeTheme": ["address", "address"],
     "ritual_set_16QQuickGraphsItem13m_activeTheme": [
       "nothing", "address", "address"
-    ],
-    "ritual_drop_QQuickGraphsItem__QQmlListProperty_QCustom3DItem": [
-      "nothing", "address"
-    ],
-    "ritual_drop_QQuickGraphsItem__QQuickGraphsItem_MultiAxis": [
-      "nothing", "address"
     ]
   }
 }

@@ -113,15 +113,13 @@ class QTemporaryFileName(CuteMixin, metaclass=MetaCute):
   def _getPath(self) -> QByteArray:
     """
     Reads Qt's data member 'QFileSystemEntry::NativePath
-    QTemporaryFileName::path' in place: what it gives stands for the member
-    itself, and a change made through it changes this QTemporaryFileName. It
-    keeps this object alive while it is held.
+    QTemporaryFileName::path'.
     """
     #  reads the data member QFileSystemEntry::NativePath
     #      QTemporaryFileName::path
     address = self.uglySide.call('ritual_get_18QTemporaryFileName4path')
     from . import QByteArray
-    return QByteArray._cuteInside(address, self)
+    return QByteArray._cuteOwning(address)
 
   @pos.GET
   def _getPos(self) -> int:

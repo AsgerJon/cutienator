@@ -2,5 +2,37 @@
   "about": [
     "Edited by hand: see the ritual file."
   ],
-  "sigils": {}
+  "sigils": {
+    "ritual_ZN4QQC219QStyleOptionToolBaraSERKS0_": [
+      "address", "address", "address"
+    ],
+    "ritual_get_4QQC219QStyleOptionToolBar14positionOfLine": [
+      "int", "address"
+    ],
+    "ritual_set_4QQC219QStyleOptionToolBar14positionOfLine": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC219QStyleOptionToolBar18positionWithinLine": [
+      "int", "address"
+    ],
+    "ritual_set_4QQC219QStyleOptionToolBar18positionWithinLine": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC219QStyleOptionToolBar11toolBarArea": ["int", "address"],
+    "ritual_set_4QQC219QStyleOptionToolBar11toolBarArea": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC219QStyleOptionToolBar8features": ["int", "address"],
+    "ritual_set_4QQC219QStyleOptionToolBar8features": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC219QStyleOptionToolBar9lineWidth": ["int", "address"],
+    "ritual_set_4QQC219QStyleOptionToolBar9lineWidth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC219QStyleOptionToolBar12midLineWidth": ["int", "address"],
+    "ritual_set_4QQC219QStyleOptionToolBar12midLineWidth": [
+      "nothing", "address", "int"
+    ]
+  }
 }

@@ -17,9 +17,6 @@
     ],
     "ritual_take_Qt3DRender_Render_Quick_Quick3DShaderDataArray": [
       "bool", "address", "chars", "address"
-    ],
-    "ritual_drop_Qt3DRender_Render_Quick_Quick3DShaderDataArray__QQmlListProperty_Qt3DRender_QShaderData": [
-      "nothing", "address"
     ]
   }
 }

@@ -398,6 +398,7 @@ bool ritual_own_ZNK18QPulseAudioDevices14hasCallbackApiEv(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
+#if QT_CONFIG(pulseaudio) && __has_include(<pulse/pulseaudio.h>)
 #if QT_CONFIG(pulseaudio)
 
 //  reads the data member QPulseAudioContextManager *
@@ -418,3 +419,4 @@ void ritual_set_18QPulseAudioDevices11pulseEngine(
 }
 
 #endif  // QT_CONFIG(pulseaudio)
+#endif  // QT_CONFIG(pulseaudio) && __has_include(<pulse/pulseaudio.h>)

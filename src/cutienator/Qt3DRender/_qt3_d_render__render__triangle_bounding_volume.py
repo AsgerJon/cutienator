@@ -15,22 +15,25 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
-  from ..QtGui import QVector3D
+  from ..QtGui import QMatrix4x4, QVector3D
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QMatrix4x4 = WAIT['QMatrix4x4']
   QVector3D = WAIT['QVector3D']
 
 
@@ -53,26 +56,24 @@ class TriangleBoundingVolume(Qt3DRender.RayCasting.QBoundingVolume):
   -----------
 
   Every function of Qt's Qt3DRender::Render::TriangleBoundingVolume that has
-  a ritual and that Python can call so far, 8 names in all: 'id', 'type',
-  'a', 'b', 'c', 'setA', 'setB', 'setC'. None can be made from Python: one
-  comes out of a function of another class that gives one back. The data
-  members of Qt's Qt3DRender::Render::TriangleBoundingVolume that Python can
-  read are attributes, 4 in all: 'm_id', 'm_a', 'm_b', 'm_c'; see the section
+  a ritual and that Python can call so far, 10 names in all: 'id', 'type',
+  'a', 'b', 'c', 'setA', 'setB', 'setC', 'transformed', 'transform'. It can
+  be made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::TriangleBoundingVolume that Python can read are
+  attributes, 4 in all: 'm_id', 'm_a', 'm_b', 'm_c'; see the section
   'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
+  - Qt's 'bool Qt3DRender::Render::TriangleBoundingVolume::intersects(const
+    RayCasting::QRay3D &ray, Vector3D *q, Vector3D *uvw) const': names
+    'Vector3D', which has no cute class yet.
   - Qt's
     'Qt3DRender::Render::TriangleBoundingVolume::~TriangleBoundingVolume()':
     the destructor: Python removes its C++
     Qt3DRender::Render::TriangleBoundingVolume by it, and has no other use
     for it.
-
-  What has no ritual
-  ------------------
-
-  6 of the 15 functions Qt declares: 6 leans on 'Qt3DRender.
 
   What to expect
   --------------
@@ -87,9 +88,6 @@ class TriangleBoundingVolume(Qt3DRender.RayCasting.QBoundingVolume):
   - A function giving a Qt3DRender::Render::TriangleBoundingVolume back gives
     a copy the ritual made for Python, in a new cute
     Qt3DRender::Render::TriangleBoundingVolume.
-  - Each name of Qt's Qt3DRender::Render::TriangleBoundingVolume that has no
-    cute function yet, '__init__', 'transform', 'transformed', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,10 +151,7 @@ class TriangleBoundingVolume(Qt3DRender.RayCasting.QBoundingVolume):
   def _getM_a(self) -> QVector3D:
     """
     Reads Qt's data member 'Vector3D
-    Qt3DRender::Render::TriangleBoundingVolume::m_a' in place: what it gives
-    stands for the member itself, and a change made through it changes this
-    Qt3DRender::Render::TriangleBoundingVolume. It keeps this object alive
-    while it is held.
+    Qt3DRender::Render::TriangleBoundingVolume::m_a'.
     """
     #  reads the data member Vector3D
     #      Qt3DRender::Render::TriangleBoundingVolume::m_a
@@ -164,16 +159,13 @@ class TriangleBoundingVolume(Qt3DRender.RayCasting.QBoundingVolume):
         'ritual_get_10Qt3DRender6Render22TriangleBoundingVolume3m_a',
     )
     from ..QtGui import QVector3D
-    return QVector3D._cuteInside(address, self)
+    return QVector3D._cuteOwning(address)
 
   @m_b.GET
   def _getM_b(self) -> QVector3D:
     """
     Reads Qt's data member 'Vector3D
-    Qt3DRender::Render::TriangleBoundingVolume::m_b' in place: what it gives
-    stands for the member itself, and a change made through it changes this
-    Qt3DRender::Render::TriangleBoundingVolume. It keeps this object alive
-    while it is held.
+    Qt3DRender::Render::TriangleBoundingVolume::m_b'.
     """
     #  reads the data member Vector3D
     #      Qt3DRender::Render::TriangleBoundingVolume::m_b
@@ -181,16 +173,13 @@ class TriangleBoundingVolume(Qt3DRender.RayCasting.QBoundingVolume):
         'ritual_get_10Qt3DRender6Render22TriangleBoundingVolume3m_b',
     )
     from ..QtGui import QVector3D
-    return QVector3D._cuteInside(address, self)
+    return QVector3D._cuteOwning(address)
 
   @m_c.GET
   def _getM_c(self) -> QVector3D:
     """
     Reads Qt's data member 'Vector3D
-    Qt3DRender::Render::TriangleBoundingVolume::m_c' in place: what it gives
-    stands for the member itself, and a change made through it changes this
-    Qt3DRender::Render::TriangleBoundingVolume. It keeps this object alive
-    while it is held.
+    Qt3DRender::Render::TriangleBoundingVolume::m_c'.
     """
     #  reads the data member Vector3D
     #      Qt3DRender::Render::TriangleBoundingVolume::m_c
@@ -198,7 +187,7 @@ class TriangleBoundingVolume(Qt3DRender.RayCasting.QBoundingVolume):
         'ritual_get_10Qt3DRender6Render22TriangleBoundingVolume3m_c',
     )
     from ..QtGui import QVector3D
-    return QVector3D._cuteInside(address, self)
+    return QVector3D._cuteOwning(address)
 
   def id(self) -> Qt3DCore.QNodeId:
     """
@@ -305,6 +294,40 @@ class TriangleBoundingVolume(Qt3DRender.RayCasting.QBoundingVolume):
     )
     from ..QtGui import QVector3D
     return QVector3D._cuteOwning(address)
+
+  @overload(QMatrix4x4)
+  def transformed(self, mat: QMatrix4x4) -> TriangleBoundingVolume:
+    """
+    Calls Qt's 'TriangleBoundingVolume
+    Qt3DRender::Render::TriangleBoundingVolume::transformed(const Matrix4x4
+    &mat) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-triangleboundingvolume.html
+
+    Parameters
+    ----------
+
+    mat : QMatrix4x4
+      Passed on as a value: Qt reads the C++ QMatrix4x4, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    TriangleBoundingVolume
+      A new cute Qt3DRender::Render::TriangleBoundingVolume around the copy
+      Qt gave back. Python owns it.
+    """
+    #  TriangleBoundingVolume
+    #      Qt3DRender::Render::TriangleBoundingVolume::transformed(const
+    #      Matrix4x4 &mat) const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender6Render22TriangleBoundingVolume11transformed'
+        'ERK10QMatrix4x4',
+        self._valueOf(mat),
+    )
+    return TriangleBoundingVolume._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -457,58 +480,108 @@ class TriangleBoundingVolume(Qt3DRender.RayCasting.QBoundingVolume):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> TriangleBoundingVolume:
+    """
+    Gives a new Qt3DRender::Render::TriangleBoundingVolume made by Qt's copy
+    constructor: a C++ Qt3DRender::Render::TriangleBoundingVolume of its own,
+    which Python owns, holding what this one holds.
+    """
+    return TriangleBoundingVolume(self)
+
+  def __deepcopy__(self, memo: dict) -> TriangleBoundingVolume:
+    """As '__copy__': C++ copies a Qt3DRender::Render::TriangleBoundingVolume whole."""
+    return TriangleBoundingVolume(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    - Qt's
-      'Qt3DRender::Render::TriangleBoundingVolume::TriangleBoundingVolume()':
-      leans on 'Qt3DRender::Render::intersectsSegmentTriangle(Qt3DRender::
-      RayCasting::QRay3D const&, QVector3D const&, QVector3D const&,
-      QVector3D const&, QVector3D&, float&)', which Qt's source does not mark
-      for use from outside Qt and has no code for that could be taken.
-    - Qt's
-      'Qt3DRender::Render::TriangleBoundingVolume::TriangleBoundingVolume(
-      Qt3DCore::QNodeId id, const Vector3D &a, const Vector3D &b, const
-      Vector3D &c)': leans on
-      'Qt3DRender::Render::intersectsSegmentTriangle(Qt3DRender::
-      RayCasting::QRay3D const&, QVector3D const&, QVector3D const&,
-      QVector3D const&, QVector3D&, float&)', which Qt's source does not mark
-      for use from outside Qt and has no code for that could be taken.
-    - Qt's
-      'Qt3DRender::Render::TriangleBoundingVolume::TriangleBoundingVolume(
-      const Qt3DRender::Render::TriangleBoundingVolume &other)': leans on
-      'Qt3DRender::Render::intersectsSegmentTriangle(Qt3DRender::
-      RayCasting::QRay3D const&, QVector3D const&, QVector3D const&,
-      QVector3D const&, QVector3D&, float&)', which Qt's source does not mark
-      for use from outside Qt and has no code for that could be taken.
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::TriangleBoundingVolume::TriangleBoundingVolume()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-triangleboundingvolume.html
     """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.TriangleBoundingVolume.__init__' has no cute "
-        "function yet. Qt's "
-        "'Qt3DRender::Render::TriangleBoundingVolume::TriangleBoundingVolume"
-        "()': leans on "
-        "'Qt3DRender::Render::intersectsSegmentTriangle(Qt3DRender::RayCasti"
-        "ng::QRay3D const&, QVector3D const&, QVector3D const&, QVector3D "
-        "const&, QVector3D&, float&)', which Qt's source does not mark for "
-        "use from outside Qt and has no code for that could be taken. Qt's "
-        "'Qt3DRender::Render::TriangleBoundingVolume::TriangleBoundingVolume"
-        "(Qt3DCore::QNodeId id, const Vector3D &a, const Vector3D &b, const "
-        "Vector3D &c)': leans on "
-        "'Qt3DRender::Render::intersectsSegmentTriangle(Qt3DRender::RayCasti"
-        "ng::QRay3D const&, QVector3D const&, QVector3D const&, QVector3D "
-        "const&, QVector3D&, float&)', which Qt's source does not mark for "
-        "use from outside Qt and has no code for that could be taken. Qt's "
-        "'Qt3DRender::Render::TriangleBoundingVolume::TriangleBoundingVolume"
-        "(const Qt3DRender::Render::TriangleBoundingVolume &other)': leans "
-        "on "
-        "'Qt3DRender::Render::intersectsSegmentTriangle(Qt3DRender::RayCasti"
-        "ng::QRay3D const&, QVector3D const&, QVector3D const&, QVector3D "
-        "const&, QVector3D&, float&)', which Qt's source does not mark for "
-        "use from outside Qt and has no code for that could be taken.")
+    #  Qt3DRender::Render::TriangleBoundingVolume::TriangleBoundingVolume()
+    self._noteCreation(TriangleBoundingVolume, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render22TriangleBoundingVolumeC1Ev',
+    ))
+
+  @overload(WAIT['Qt3DCore.QNodeId'], QVector3D, QVector3D, QVector3D)
+  def __init__(
+      self,
+      id: Qt3DCore.QNodeId,
+      a: QVector3D,
+      b: QVector3D,
+      c: QVector3D,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::TriangleBoundingVolume::TriangleBoundingVolume(
+    Qt3DCore::QNodeId id, const Vector3D &a, const Vector3D &b, const
+    Vector3D &c)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-triangleboundingvolume.html
+
+    Parameters
+    ----------
+
+    id : Qt3DCore.QNodeId
+      Passed on as a value: Qt reads the C++ Qt3DCore::QNodeId, which stays
+      Python's own.
+
+    a : QVector3D
+      Passed on as a value: Qt reads the C++ QVector3D, which stays Python's
+      own.
+
+    b : QVector3D
+      Passed on as a value: Qt reads the C++ QVector3D, which stays Python's
+      own.
+
+    c : QVector3D
+      Passed on as a value: Qt reads the C++ QVector3D, which stays Python's
+      own.
+    """
+    #  Qt3DRender::Render::TriangleBoundingVolume::
+    #      TriangleBoundingVolume(Qt3DCore::QNodeId id, const Vector3D &a,
+    #      const Vector3D &b, const Vector3D &c)
+    self._noteCreation(TriangleBoundingVolume, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render22TriangleBoundingVolumeC1EN8Qt3DCore7'
+        'QNodeIdERK9QVector3DS6_S6_',
+        self._valueOf(id), self._valueOf(a), self._valueOf(b),
+        self._valueOf(c),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: TriangleBoundingVolume) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::TriangleBoundingVolume::TriangleBoundingVolume(const
+    Qt3DRender::Render::TriangleBoundingVolume &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-triangleboundingvolume.html
+
+    Parameters
+    ----------
+
+    other : TriangleBoundingVolume
+      Passed on as a value: Qt reads the C++
+      Qt3DRender::Render::TriangleBoundingVolume, which stays Python's own.
+    """
+    #  Qt3DRender::Render::TriangleBoundingVolume::
+    #      TriangleBoundingVolume(const
+    #      Qt3DRender::Render::TriangleBoundingVolume &other)
+    self._noteCreation(TriangleBoundingVolume, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render22TriangleBoundingVolumeC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -530,44 +603,36 @@ class TriangleBoundingVolume(Qt3DRender.RayCasting.QBoundingVolume):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def transform(*__, **_) -> Never:
+  @overload(QMatrix4x4)
+  def transform(self, mat: QMatrix4x4) -> Optional[TriangleBoundingVolume]:
     """
-    Qt's 'TriangleBoundingVolume
+    Calls Qt's 'TriangleBoundingVolume
     &Qt3DRender::Render::TriangleBoundingVolume::transform(const Matrix4x4
-    &mat)': leans on
-    'Qt3DRender::Render::intersectsSegmentTriangle(Qt3DRender::RayCasting::
-    QRay3D const&, QVector3D const&, QVector3D const&, QVector3D const&,
-    QVector3D&, float&)', which Qt's source does not mark for use from
-    outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.TriangleBoundingVolume.transform' has no cute "
-        "function yet. Qt's 'TriangleBoundingVolume "
-        "&Qt3DRender::Render::TriangleBoundingVolume::transform(const "
-        "Matrix4x4 &mat)': leans on "
-        "'Qt3DRender::Render::intersectsSegmentTriangle(Qt3DRender::RayCasti"
-        "ng::QRay3D const&, QVector3D const&, QVector3D const&, QVector3D "
-        "const&, QVector3D&, float&)', which Qt's source does not mark for "
-        "use from outside Qt and has no code for that could be taken.")
+    &mat)'.
 
-  @staticmethod
-  def transformed(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-triangleboundingvolume.html
+
+    Parameters
+    ----------
+
+    mat : QMatrix4x4
+      Passed on as a value: Qt reads the C++ QMatrix4x4, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[TriangleBoundingVolume]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
     """
-    Qt's 'TriangleBoundingVolume
-    Qt3DRender::Render::TriangleBoundingVolume::transformed(const Matrix4x4
-    &mat) const': leans on
-    'Qt3DRender::Render::intersectsSegmentTriangle(Qt3DRender::RayCasting::
-    QRay3D const&, QVector3D const&, QVector3D const&, QVector3D const&,
-    QVector3D&, float&)', which Qt's source does not mark for use from
-    outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.TriangleBoundingVolume.transformed' has no cute "
-        "function yet. Qt's 'TriangleBoundingVolume "
-        "Qt3DRender::Render::TriangleBoundingVolume::transformed(const "
-        "Matrix4x4 &mat) const': leans on "
-        "'Qt3DRender::Render::intersectsSegmentTriangle(Qt3DRender::RayCasti"
-        "ng::QRay3D const&, QVector3D const&, QVector3D const&, QVector3D "
-        "const&, QVector3D&, float&)', which Qt's source does not mark for "
-        "use from outside Qt and has no code for that could be taken.")
+    #  TriangleBoundingVolume
+    #      &Qt3DRender::Render::TriangleBoundingVolume::transform(const
+    #      Matrix4x4 &mat)
+    address = self.uglySide.call(
+        'ritual_ZN10Qt3DRender6Render22TriangleBoundingVolume9transformERK1'
+        '0QMatrix4x4',
+        self._valueOf(mat),
+    )
+    return TriangleBoundingVolume._cuteAt(address)

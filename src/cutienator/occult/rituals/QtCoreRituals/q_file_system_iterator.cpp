@@ -1,6 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/6.12.0/QtCore/private/qfilesystemiterator_p.h, Qt 6.12.0. Changes
 //  made here are lost.
+//  Edited by hand on 2026-11-29: 'dirEntry' is Qt's 'QT_DIRENT *',
+//  which on Linux is 'struct dirent64 *', not 'struct dirent *': its
+//  two rituals take and give a 'QT_DIRENT *', as the one of
+//  'QFileSystemMetaData::fillFromDirEnt' does.
 #include <QtCore/qglobal.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #if !defined(QT_NO_FILESYSTEMITERATOR)
@@ -37,7 +41,7 @@ void ritual_set_19QFileSystemIterator7dirPath(
 #if !(defined(Q_OS_WIN))
 //  reads the data member struct dirent * QFileSystemIterator::dirEntry
 extern "C" Q_DECL_EXPORT
-struct dirent *ritual_get_19QFileSystemIterator8dirEntry(
+QT_DIRENT *ritual_get_19QFileSystemIterator8dirEntry(
     QFileSystemIterator *self) {
   return self->dirEntry;
 }
@@ -48,7 +52,7 @@ struct dirent *ritual_get_19QFileSystemIterator8dirEntry(
 extern "C" Q_DECL_EXPORT
 void ritual_set_19QFileSystemIterator8dirEntry(
     QFileSystemIterator *self,
-    struct dirent *value) {
+    QT_DIRENT *value) {
   self->dirEntry = value;
 }
 #endif  // !(defined(Q_OS_WIN))

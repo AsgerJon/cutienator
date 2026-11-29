@@ -119,6 +119,10 @@ class CopyExpert(ReachExpert):
   #  library has no name for, taken along: a 'static' function, a
   #  constant, a type, a '#define'; see '_findFileLocal'.
   __file_locals__ = None  # type: Optional[List[Tuple[str, Record]]]
+  #  What '_mendCopy' took in the round 'settle' is in: a second piece
+  #  of code needing it the same round is mended by it as well, as the
+  #  two 'apply' of 'segmentsvisitor.cpp' both call 'isSegmentBased'.
+  __round_taken__ = None  # type: Optional[Set[str]]
   #  What '_findFileLocal' read of each '.cpp' file: its things at the
   #  top, outside every function.
   __file_items__ = dict()  # type: Dict[str, List[Record]]
@@ -133,10 +137,15 @@ class CopyExpert(ReachExpert):
       r'\s*(?:QT_(?:BEGIN|END|USE)_NAMESPACE|QT_WARNING_\w+'
       r'(?:\s*\([^()]*\))?)\s*;?\s*')
   #  What the compiler says when code needs a thing it does not see,
-  #  with the name of that thing.
+  #  with the name of that thing: also a function of a namespace that
+  #  only the '.cpp' file declares, as 'reduceToAllHits' of
+  #  'pickboundingvolumeutils.cpp' ("no member named 'reduceToAllHits'
+  #  in namespace 'Qt3DRender::Render::PickingUtils'").
   __needs_said__ = re.compile(
-      r"(?:undeclared identifier|unknown type name|no template named"
-      r"|incomplete type) '(?:const )?([A-Za-z_][\w:]*)'")
+      r"(?:(?:undeclared identifier|unknown type name|no template named"
+      r"|incomplete type) '(?:const )?"
+      r"|no member named '(?=[A-Za-z_]\w*' in namespace))"
+      r"([A-Za-z_][\w:]*)'")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -343,13 +352,28 @@ class CopyExpert(ReachExpert):
     unmarked = not any(
         callExpert.isMarkedForExport('::'.join(parts[:count]))
         for count in range(len(parts), 0, -1))
-    if not private and not unmarked and not any(
-        name in named for name in chosen):
+    #  What the compiler writes itself, a constructor of the class or the
+    #  reading and writing of a data member, is made of code in the
+    #  headers that may call what Qt marks nowhere, even in a class Qt
+    #  marks: 'QUntypedPropertyBinding' has a member whose 'operator='
+    #  calls 'QPropertyBindingPrivatePtr::reset', which Qt's library
+    #  offers under no name.
+    compilerMade = any(
+        plan.get('madeByCompiler') or plan.get('kind') == 'field'
+        for plan in written)
+    mustCompile = private or unmarked or any(
+        name in named for name in chosen)
+    if not mustCompile and not compilerMade:
       #  No ritual calls a function whose code would be taken, so
       #  there is nothing to compile for: every ritual calls what Qt's
       #  source marks or what a header has the code of.
       return
+    #  As the rituals stood, should the file be compiled for what the
+    #  compiler writes alone and not compile as written; see below.
+    saved = ([*written], [*unwritten], [*self.__unwritten_extras__])
     helpers = dict()  # type: Dict[str, Record]
+    #  For each piece of code taken, the rituals it was taken for.
+    takenFor = dict()  # type: Dict[str, Set[str]]
     lost = set()  # type: Set[str]
     marker = '//  ' + '-' * 71
     #  What the code of each ritual leans on, by the name of the ritual,
@@ -366,6 +390,7 @@ class CopyExpert(ReachExpert):
         unwritten.append((plan['function'], reason))
 
     for _ in range(60):
+      self.__round_taken__ = set()
       #  One round: write the file as it would be, compile it, look at
       #  what each ritual leans on. A round that changes nothing is
       #  the last.
@@ -389,6 +414,9 @@ class CopyExpert(ReachExpert):
           if match is not None:
             starts.append((number, match.group(2)))
         ends = lines.index(marker) + 1 if marker in lines else 0
+        #  What was mended for one line this round is not judged again
+        #  for another line of it: the compiler sees the mend next round.
+        mended = set()  # type: Set[str]
         for lineNumber, said in sorted(refused.items()):
           line = ''
           if 0 < lineNumber <= len(lines):
@@ -404,7 +432,7 @@ class CopyExpert(ReachExpert):
             for number, name in starts:
               if number <= lineNumber:
                 owner = name
-          if owner is None:
+          if owner is None or owner in mended:
             continue
           if owner.startswith('local:'):
             #  A thing of a '.cpp' file taken along that leans on another
@@ -415,6 +443,7 @@ class CopyExpert(ReachExpert):
                 one for key, one in self.__file_locals__ if key == owner),
                 None)
             if local is not None and self._mendCopy(local, said, lost):
+              mended.add(owner)
               changed = True
               continue
             self.__file_locals__ = [
@@ -426,6 +455,7 @@ class CopyExpert(ReachExpert):
           definition = helpers.get(owner) or chosen.get(owner)
           if definition is not None and self._mendCopy(
               definition, said, lost):
+            mended.add(owner)
             changed = True
             continue
           infoSpec = """Qt's library has no name for it, and its code in
@@ -483,6 +513,21 @@ class CopyExpert(ReachExpert):
           shown = '; '.join(
               'line %d: %s' % pair for pair in sorted(refused.items()))
           info = infoSpec % (className, shown[:600])
+          if not mustCompile:
+            #  Compiled only for what the compiler writes of a class Qt
+            #  marks, in a header Qt does not call private: the file as
+            #  written here does not compile, as that of
+            #  'QHelpSearchEngine' (its '#if' lines ask a switch before
+            #  the list of switches is read), which a hand made compile
+            #  in the package. The rituals stay as they were, with no
+            #  code taken from Qt's source.
+            written[:], unwritten[:] = saved[0], saved[1]
+            self.__unwritten_extras__ = saved[2]
+            self.__source_text__, self.__source_includes__ = '', ()
+            self.__file_locals__ = []
+            self.__table_members__ = dict()
+            self.__pulled_first__ = ()
+            return
           raise RuntimeError(' '.join(info.split()))
         continue
       #  What the code leans on is sorted by Qt's source: a thing Qt
@@ -515,6 +560,7 @@ class CopyExpert(ReachExpert):
           found = None
           if symbol in helpers and symbol not in compiled:
             #  Found for a ritual higher up, in this very round.
+            takenFor.setdefault(symbol, set()).add(ritualName)
             continue
           if symbol in helpers:
             #  Its code was in the file that was compiled, and the name
@@ -528,6 +574,7 @@ class CopyExpert(ReachExpert):
               found = self._findLoggingCategory(symbol)
           if found is not None:
             helpers[symbol] = found
+            takenFor.setdefault(symbol, set()).add(ritualName)
             changed = True
             continue
           if symbol not in lost:
@@ -540,12 +587,17 @@ class CopyExpert(ReachExpert):
                 if name not in helpers and name not in lost}
             if new:
               helpers.update(new)
+              for name in new:
+                takenFor.setdefault(name, set()).add(ritualName)
               self.__table_members__[symbol] = (*made,)
               changed = True
               continue
-            if made and any(name not in compiled for name in made):
+            if made and any(
+                name not in compiled and name not in lost for name in made):
               #  Copied in this very round, for the other of the two
               #  tables of the class: the compiler sees them next round.
+              #  One whose copy did not compile is lost, and waits for
+              #  nothing.
               continue
             if made:
               #  Copied in a round before, and the compiler wrote the
@@ -562,7 +614,32 @@ class CopyExpert(ReachExpert):
           break
       if not changed:
         break
+    #  Code taken for a ritual that went since is taken out again, and
+    #  the things of its '.cpp' file with it once no code of that file
+    #  stays: a copy of a virtual function makes the compiler write the
+    #  table of its class here, which names what may be had nowhere.
+    #  Kept is what a ritual that stays was taken for, or reaches.
+    alive = {plan.get('ritualName', '') for plan in written}
+    reachedAll = set()  # type: Set[str]
+    for ritualName in alive:
+      reachedAll.update(reachedBy.get(ritualName, ()))
+    for symbol in [*helpers]:
+      tables = [
+          table for table, members in self.__table_members__.items()
+          if symbol in members]
+      reached = symbol in reachedAll or any(
+          table in reachedAll for table in tables)
+      if takenFor.get(symbol) and not takenFor[symbol] & alive and (
+          not reached):
+        del helpers[symbol]
     named = self._nameWritten(written)
+    keptPaths = {definition['path'] for definition in helpers.values()}
+    keptPaths.update(
+        definition['path'] for name, definition in chosen.items()
+        if name in named)
+    self.__file_locals__ = [
+        (key, local) for key, local in self.__file_locals__
+        if local['path'] in keptPaths]
     taken = [*helpers.items()]
     taken.extend(
         (name, definition) for name, definition in chosen.items()
@@ -841,10 +918,25 @@ class CopyExpert(ReachExpert):
         stderr=subprocess.PIPE, universal_newlines=True).stdout.strip()
     if '(' not in said or said == symbol:
       return None
-    name = said[:said.index('(')].strip()
-    inside = said[said.index('(') + 1:said.rindex(')')]
-    count = len(source._splitArguments(inside))
     const = said.rstrip().endswith('const')
+    #  What the function takes is the last bracket of the name, so that
+    #  an 'operator()' keeps its own: 'X::operator()(Entity const*)'.
+    body = said.rstrip()
+    if const:
+      body = body[:-len('const')].rstrip()
+    if not body.endswith(')'):
+      return None
+    depth, start = 0, -1
+    for index in range(len(body) - 1, -1, -1):
+      depth += 1 if body[index] == ')' else -1 if body[index] == '(' else 0
+      if depth == 0:
+        start = index
+        break
+    if start <= 0:
+      return None
+    name = body[:start].strip()
+    inside = body[start + 1:-1]
+    count = len(source._splitArguments(inside))
     #  The code of a function of a class is in the source of the part
     #  that has the class, as the part of the generator sees it: two
     #  parts may each have a class by one name, as QtGraphs and
@@ -858,6 +950,33 @@ class CopyExpert(ReachExpert):
       partNames = (tree.getClassKey(owner, seenFrom)[0],)
     else:
       partNames = tree.getNeededParts(seenFrom)
+    #  The last name of the type of each argument, as 'PickingProxy' of
+    #  'Qt3DRender::Render::PickingProxy const*': it tells overloads of
+    #  as many arguments apart, as the two 'apply' of
+    #  'segmentsvisitor.cpp' taking a renderer or a proxy and an id.
+    plainWords = ('const', 'volatile', 'unsigned', 'signed', 'long', 'short')
+    typeNames = []  # type: List[str]
+    for argument in source._splitArguments(inside):
+      words = [
+          word for word in re.findall(r'\w+', argument)
+          if word not in plainWords]
+      typeNames.append(words[-1] if words else '')
+
+    #  A second name whose class Qt picks by the system, as 'Vector3D',
+    #  stands for whatever class the compiler's name has.
+    from . import FieldExpert
+    chosen = generator.getExpert(FieldExpert).getChosenNames()
+
+    def fits(definition: Record) -> bool:
+      """Says whether each argument of a definition names the type the
+      compiler's name has in its place."""
+      for typeName, argument in zip(typeNames, definition['arguments']):
+        words = re.findall(r'\w+', str(argument))
+        if typeName and typeName not in words and not any(
+            word in chosen for word in words):
+          return False
+      return True
+
     for partName in partNames:
       found = [
           self._placeIn(definition, name) for definition
@@ -865,9 +984,91 @@ class CopyExpert(ReachExpert):
           if len(definition['arguments']) == count
           and definition['const'] == const
       ]
+      if len(found) > 1:
+        found = [definition for definition in found if fits(definition)]
       if len(found) == 1:
         return found[0]
+    if owner and tree.hasClass(owner, seenFrom):
+      return None
+    return self._findFreeFunction(partNames, name, count, const, fits)
+
+  def _findFreeFunction(
+      self,
+      partNames: Tuple[str, ...],
+      name: str,
+      count: int,
+      const: bool,
+      fits: Any,
+  ) -> Optional[Record]:
+    """
+    Gives the definition of a function of a namespace, of no class, that
+    a '.cpp' file of one of the parts writes inside the namespace, as
+    'intersectsSegmentTriangle' of 'triangleboundingvolume.cpp' inside
+    'namespace Qt3DRender { namespace Render {'. 'SourceReader' reads
+    only functions written with their class in front. None unless
+    exactly one takes as many arguments and fits, as '_findHelper'
+    judges, the nearest part first.
+    """
+    source = self.getGenerator().getDependencyTree().getSourceReader()
+    namespace, _, bare = name.rpartition('::')
+    called = re.compile(r'(?:^|[\s*&>])%s\s*\(' % re.escape(bare))
+    for partName in partNames:
+      found = []  # type: List[Record]
+      for path in self._findNamedFiles(partName).get(bare, ()):
+        for item in self._readFileItems(path):
+          if item['anonymous'] or item['namespace'] != namespace:
+            continue
+          squeezed = ' '.join(item['text'].split())
+          if squeezed.startswith('#') or '{' not in squeezed:
+            continue
+          head = squeezed.split('{')[0]
+          match = called.search(head)
+          if match is None or '=' in head[:match.start()]:
+            continue
+          opened = head.index('(', match.start())
+          closes = head.rindex(')')
+          arguments = [
+              one.strip() for one in source._splitArguments(
+                  head[opened + 1:closes]) if one.strip()]
+          if len(arguments) != count:
+            continue
+          if bool(re.search(r'\)\s*const\b', head)) != const:
+            continue
+          with open(path, errors='replace') as file:
+            lines = file.read().replace('\r', '').split('\n')
+          definition = dict(
+              name=bare, path=path, line=item['line'],
+              text=item['text'].strip(), arguments=arguments,
+              const=const, includes=source._findIncludes(lines),
+              usings=item.get('usings', ()))
+          if fits(definition):
+            found.append(definition)
+      if len(found) == 1:
+        return self._placeIn(found[0], name)
     return None
+
+  #  For each part, the '.cpp' files that begin a line with the name of
+  #  a function, by that name; see '_findNamedFiles'.
+  __named_files__ = dict()  # type: Dict[str, Dict[str, Tuple[str, ...]]]
+
+  def _findNamedFiles(self, partName: str) -> Dict[str, Tuple[str, ...]]:
+    """Gives, by name, the '.cpp' files of a part with a line that begins
+    with what may be the head of a function of that name, as 'bool
+    intersectsSegmentTriangle(': the files '_findFreeFunction' reads.
+    Read once for each part."""
+    if partName in self.__named_files__:
+      return self.__named_files__[partName]
+    source = self.getGenerator().getDependencyTree().getSourceReader()
+    head = re.compile(r'^[A-Za-z_][\w:<>,\s*&]*?\b([A-Za-z_]\w*)\s*\(', re.M)
+    byName = dict()  # type: Dict[str, List[str]]
+    for path in source.getSourceFiles(partName):
+      with open(path, errors='replace') as file:
+        text = file.read()
+      for found in set(head.findall(text)):
+        byName.setdefault(found, []).append(path)
+    named = {key: (*paths,) for key, paths in byName.items()}
+    self.__named_files__[partName] = named
+    return named
 
   def _findTableMakers(self, symbol: str) -> Dict[str, Record]:
     """
@@ -953,15 +1154,33 @@ class CopyExpert(ReachExpert):
       if self._canPull(name):
         if name not in self.__pulled_first__:
           self.__pulled_first__ = (*self.__pulled_first__, name)
+          self.__round_taken__.add('pulled:%s' % name)
+          return True
+        if 'pulled:%s' % name in self.__round_taken__:
           return True
         continue
       key = 'local:%s:%s' % (
           os.path.basename(definition['path']), name.split('::')[-1])
+      if key in self.__round_taken__:
+        return True
       if key in lost or any(one == key for one, _ in self.__file_locals__):
         continue
       found = self._findFileLocal(definition['path'], name.split('::')[-1])
       if found is not None:
         self.__file_locals__.append((key, found))
+        self.__round_taken__.add(key)
+        if found['function']:
+          #  A function of the file that the file overloads, as the two
+          #  'sanityCheck' of 'qmdiarea.cpp': the code may call any of
+          #  them, so each comes.
+          for other in self._findFileOverloads(
+              definition['path'], name.split('::')[-1], found):
+            otherKey = '%s@%d' % (key, other['line'])
+            if otherKey in lost or any(
+                one == otherKey for one, _ in self.__file_locals__):
+              continue
+            self.__file_locals__.append((otherKey, other))
+            self.__round_taken__.add(otherKey)
         if not found['function']:
           #  A type of the file whose functions the file defines apart,
           #  as 'NumericTokenizer::nextToken' in 'qlocale.cpp': they
@@ -1146,6 +1365,36 @@ class CopyExpert(ReachExpert):
       if start <= place < end and len(name) > len(inner):
         inner = name
     return inner
+
+  def _findFileOverloads(
+      self,
+      path: str,
+      name: str,
+      found: Record,
+  ) -> List[Record]:
+    """
+    Gives the other functions of a '.cpp' file by the name of one that
+    '_findFileLocal' found, in the order the file has them: functions of
+    the file, not of a class, with their code, and with their '#if'
+    lines paired up inside them, as '_findFileLocal' takes them.
+    """
+    word = re.escape(name)
+    others = []  # type: List[Record]
+    for item in self._readFileItems(path):
+      if item['line'] == found['line']:
+        continue
+      text = item['text']
+      opened = len(re.findall(r'^\s*#\s*if', text, re.M))
+      if opened != len(re.findall(r'^\s*#\s*endif', text, re.M)):
+        continue
+      squeezed = ' '.join(text.split())
+      if squeezed.startswith('#') or '{' not in squeezed:
+        continue
+      head = squeezed.split('{')[0]
+      called = re.search(r'(?:^|[\s*&>])%s\s*\(' % word, head)
+      if called is not None and '=' not in head[:called.start()]:
+        others.append(dict(item, function=True))
+    return others
 
   def _findFileLocal(self, path: str, name: str) -> Optional[Record]:
     """

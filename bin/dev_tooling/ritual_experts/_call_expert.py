@@ -13,7 +13,7 @@ from .. import HeaderReader, Machine
 from . import ReachExpert
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Dict, FrozenSet, List, Set
+  from typing import Any, Dict, FrozenSet, List, Set, Tuple
 
   Record = Dict[str, Any]
 
@@ -40,6 +40,22 @@ class CallExpert(ReachExpert):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _lastNames(inside: str) -> Tuple[str, ...]:
+    """Gives the last name of each type between the brackets of a
+    template, as ('GeometryRenderer',) for
+    'Qt3DRender::Render::GeometryRenderer'."""
+    names, depth, last = [], 0, 0
+    for index, letter in enumerate(inside):
+      depth += 1 if letter == '<' else -1 if letter == '>' else 0
+      if letter == ',' and depth == 0:
+        names.append(inside[last:index])
+        last = index + 1
+    names.append(inside[last:])
+    return tuple(
+        re.sub(r'[\s*&]|\bconst\b', '', one).split('::')[-1]
+        for one in names)
 
   @staticmethod
   def plainSymbol(symbol: str) -> str:
@@ -251,8 +267,11 @@ class CallExpert(ReachExpert):
     function. The class is that very class: one written inside a
     marked class with no mark of its own is not marked. What the
     compiler makes for a class, as its table of virtual functions,
-    goes with the class. A function made from a template is not
-    marked: its code is in a header file or nowhere. Anything else is
+    goes with the class. A function made from a template is marked
+    where Qt writes it out and marks it, in a header file, as
+    'entity_p.h' of Qt3DRender, or a '.cpp' file; see
+    'isExportedInstance'. Else its code is in a header file or nowhere,
+    and it is not marked. Anything else is
     marked when the compiler wrote Qt's mark down on it, as
     'getMarkedSymbols' has them: a function outside of every class, a
     friend, a value of an instance of a template. A marked function
@@ -302,11 +321,14 @@ class CallExpert(ReachExpert):
         parts.append(name[last:index])
         last = index + 2
     parts.append(name[last:])
+    markedSymbol = self.plainSymbol(symbol) in self.getMarkedSymbols()
     if '<' in parts[-1] and 'operator' not in parts[-1]:
-      return False
+      #  Made from a template: marked where a header declares it so, as
+      #  'entity_p.h' of Qt3DRender does each 'renderComponent<Type>' it
+      #  writes out, or a '.cpp' file writes it out so.
+      return markedSymbol or self.isExportedInstance(parts)
     className = '::'.join(part.split('<')[0] for part in parts[:-1])
     bare = parts[-1].split('<')[0]
-    markedSymbol = self.plainSymbol(symbol) in self.getMarkedSymbols()
     generator = self.getGenerator()
     if not className or className not in generator._getKnownNames():
       return markedSymbol
@@ -325,6 +347,46 @@ class CallExpert(ReachExpert):
       if self.sameFunction(member.get('mangledName', ''), symbol):
         return not self.isWrittenInline(className, member)
     return True
+
+  def isExportedInstance(self, parts: List[str]) -> bool:
+    """
+    Says whether Qt's source writes out a function made from a template
+    and marks it for use from outside Qt, in a '.cpp' file of the part of
+    its class, as 'entity.cpp' of Qt3DRender does with 'template
+    Q_3DRENDERSHARED_PRIVATE_EXPORT GeometryRenderer
+    *Entity::renderComponent<GeometryRenderer>() const;'. Compared are
+    the name of the function and the last name of each type it is made
+    for. 'parts' are the names of the function as C++ writes it, the
+    class and its namespaces first, as 'Qt3DRender', 'Render', 'Entity',
+    'renderComponent<Qt3DRender::Render::GeometryRenderer>'.
+    """
+    last = parts[-1]
+    bare = last.split('<')[0].strip()
+    made = self._lastNames(last[last.index('<') + 1:last.rindex('>')])
+    owner = '::'.join(part.split('<')[0] for part in parts[:-1])
+    generator = self.getGenerator()
+    tree = generator.getDependencyTree()
+    source = tree.getSourceReader()
+    if source is None or not owner:
+      return False
+    seenFrom = generator.getPartName()
+    if not tree.hasClass(owner, seenFrom):
+      return False
+    partName = tree.getClassKey(owner, seenFrom)[0]
+    kept = tree.getKept('exported instances')
+    if partName not in kept:
+      written = re.compile(
+          r'^\s*template\s+(?:Q_\w*EXPORT|Q_DECL_EXPORT)\b([^;{]*);', re.M)
+      called = re.compile(r'\b(\w+)\s*<([^;{]*)>\s*\(')
+      found = set()  # type: Set[Any]
+      for path in source.getSourceFiles(partName):
+        with open(path, errors='replace') as file:
+          text = file.read()
+        for match in written.finditer(text):
+          for name, inside in called.findall(match.group(1)):
+            found.add((name, self._lastNames(inside)))
+      kept[partName] = frozenset(found)
+    return (bare, made) in kept[partName]
 
   def isMarked(self, member: Record) -> bool:
     """

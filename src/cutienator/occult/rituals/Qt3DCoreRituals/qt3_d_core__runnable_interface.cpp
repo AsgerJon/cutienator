@@ -226,6 +226,32 @@ bool ritual_take_Qt3DCore_RunnableInterface(
 //  in the place of an address and a count.
 
 #include <QtCore/qlist.h>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <Qt3DCore/private/task_p.h>
+#include <QtCore/QDebug>
+#include <QtCore/QElapsedTimer>
+#include <QtCore/QMutexLocker>
+#include <Qt3DCore/private/qthreadpooler_p.h>
+#include <Qt3DCore/private/qsysteminformationservice_p_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qt3d/src/core/jobs/task.cpp, line 17, as _ZN8Qt3DCore17RunnableInterfaceD2Ev
+namespace Qt3DCore {
+inline RunnableInterface::~RunnableInterface()
+{
+}
+}  // namespace Qt3DCore
+
+//  -----------------------------------------------------------------------
 
 //  Qt3DCore::RunnableInterface::RunnableInterface()
 extern "C" Q_DECL_EXPORT

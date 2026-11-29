@@ -40,10 +40,6 @@
     ],
     "ritual_own_ZN16QEventTransition5eventEP6QEvent": [
       "bool", "address", "address"
-    ],
-    "ritual_drop_QEventTransition__QBindable_QObject": ["nothing", "address"],
-    "ritual_drop_QEventTransition__QBindable_QEvent_Type": [
-      "nothing", "address"
     ]
   }
 }

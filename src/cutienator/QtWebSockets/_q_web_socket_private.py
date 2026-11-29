@@ -63,25 +63,27 @@ class QWebSocketPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QWebSocketPrivate that has a ritual and that Python
-  can call so far, 33 names in all: 'q_func', 'abort', 'error',
+  can call so far, 38 names in all: 'q_func', 'abort', 'error',
   'errorString', 'flush', 'version', 'resourceName', 'request', 'origin',
   'handshakeOptions', 'protocol', 'extension', 'closeCode', 'closeReason',
   'ignoreSslErrors', 'continueInterruptedHandshake', 'setSslConfiguration',
-  'sslConfiguration', '_q_updateSslConfiguration', 'setVersion',
+  'sslConfiguration', '_q_updateSslConfiguration', 'ping', 'setVersion',
   'setResourceName', 'setRequest', 'setOrigin', 'setProtocol',
   'setExtension', 'enableMasking', 'requestedSubProtocols',
-  'calculateAcceptKey', 'upgradeFrom', 'generateMaskingKey', 'generateKey',
-  'writeFrames', 'writeFrame'. None can be made from Python: one comes out of
-  a function of another class that gives one back. The data members of Qt's
-  QWebSocketPrivate that Python can read are attributes, 27 in all:
-  'm_pSocket', 'm_errorString', 'm_version', 'm_resource', 'm_resourceName',
-  'm_request', 'm_options', 'm_origin', 'm_protocol', 'm_extension',
-  'm_socketState', 'm_pauseMode', 'm_readBufferSize', 'm_authenticator',
-  'm_bytesToSkipBeforeNewResponse', 'm_key', 'm_mustMask',
-  'm_isClosingHandshakeSent', 'm_isClosingHandshakeReceived',
-  'm_needsResendWithCredentials', 'm_needsReconnect', 'm_closeCode',
-  'm_closeReason', 'm_pingTimer', 'm_dataProcessor', 'm_pMaskGenerator',
-  'm_outgoingFrameSize'; see the section 'NAMESPACE'.
+  'processHandshake', 'doWriteFrames', 'releaseConnections',
+  'getFrameHeader', 'calculateAcceptKey', 'upgradeFrom',
+  'generateMaskingKey', 'generateKey', 'writeFrames', 'writeFrame'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back. The data members of Qt's QWebSocketPrivate that Python can
+  read are attributes, 27 in all: 'm_pSocket', 'm_errorString', 'm_version',
+  'm_resource', 'm_resourceName', 'm_request', 'm_options', 'm_origin',
+  'm_protocol', 'm_extension', 'm_socketState', 'm_pauseMode',
+  'm_readBufferSize', 'm_authenticator', 'm_bytesToSkipBeforeNewResponse',
+  'm_key', 'm_mustMask', 'm_isClosingHandshakeSent',
+  'm_isClosingHandshakeReceived', 'm_needsResendWithCredentials',
+  'm_needsReconnect', 'm_closeCode', 'm_closeReason', 'm_pingTimer',
+  'm_dataProcessor', 'm_pMaskGenerator', 'm_outgoingFrameSize'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,11 +96,11 @@ class QWebSocketPrivate(QObjectPrivate):
   What has no ritual
   ------------------
 
-  53 of the 89 functions Qt declares: 40 cannot be called and cannot be
-  called through the meta-object and cannot be copied; 7 leans on
-  'QWebSocketPrivate; 3 Qt's library has no name for it, and its code in Qt's
-  source does not compile apart from its file; 2 forbidden; 1 leans on
-  'QWebSocketDataProcessor.
+  48 of the 89 functions Qt declares: 40 cannot be called and cannot be
+  called through the meta-object and cannot be copied; 3 leans on
+  'QWebSocketPrivate; 2 forbidden; 2 leans on 'QWebSocketDataProcessor; 1
+  Qt's library has no name for it, and its code in Qt's source does not
+  compile apart from its file.
 
   What to expect
   --------------
@@ -113,16 +115,14 @@ class QWebSocketPrivate(QObjectPrivate):
   - Python never removes the C++ QWebSocketPrivate.
   - Each name of Qt's QWebSocketPrivate that has no cute function yet,
     '__init__', 'close', 'closeGoingAway', 'createHandShakeRequest',
-    'doClose', 'doWriteFrames', 'emitErrorOccurred', 'getFrameHeader',
-    'init', 'isValid', 'localAddress', 'localPort', 'makeConnections',
-    'maskGenerator', 'maxAllowedIncomingFrameSize',
-    'maxAllowedIncomingMessageSize', 'maxIncomingFrameSize',
-    'maxIncomingMessageSize', 'maxOutgoingFrameSize', 'open',
-    'outgoingFrameSize', 'pauseMode', 'peerAddress', 'peerName', 'peerPort',
-    'ping', 'processClose', 'processData', 'processError',
-    'processHandshake', 'processPing', 'processPong', 'processStateChanged',
-    'proxy', 'readBufferSize', 'releaseConnections', 'resume',
-    'sendBinaryMessage', 'sendTextMessage', 'setErrorString',
+    'doClose', 'emitErrorOccurred', 'init', 'isValid', 'localAddress',
+    'localPort', 'makeConnections', 'maskGenerator',
+    'maxAllowedIncomingFrameSize', 'maxAllowedIncomingMessageSize',
+    'maxIncomingFrameSize', 'maxIncomingMessageSize', 'maxOutgoingFrameSize',
+    'open', 'outgoingFrameSize', 'pauseMode', 'peerAddress', 'peerName',
+    'peerPort', 'processClose', 'processData', 'processError', 'processPing',
+    'processPong', 'processStateChanged', 'proxy', 'readBufferSize',
+    'resume', 'sendBinaryMessage', 'sendTextMessage', 'setErrorString',
     'setMaskGenerator', 'setMaxAllowedIncomingFrameSize',
     'setMaxAllowedIncomingMessageSize', 'setOutgoingFrameSize',
     'setPauseMode', 'setProxy', 'setReadBufferSize', 'setSocketState',
@@ -1431,23 +1431,23 @@ class QWebSocketPrivate(QObjectPrivate):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    - Qt's 'QWebSocketPrivate::QWebSocketPrivate(QTcpSocket *pTcpSocket,
-      QWebSocketProtocol::Version version)': Qt's library has no name for it,
-      and its code in Qt's source does not compile apart from its file: use
-      of undeclared identifier 'DEFAULT_OUTGOING_FRAME_SIZE_IN_BYTES'.
     - Qt's 'QWebSocketPrivate::QWebSocketPrivate(const QString &origin,
+      QWebSocketProtocol::Version version)': leans on
+      'QWebSocketDataProcessor::staticMetaObject', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
+    - Qt's 'QWebSocketPrivate::QWebSocketPrivate(QTcpSocket *pTcpSocket,
       QWebSocketProtocol::Version version)': leans on
       'QWebSocketDataProcessor::staticMetaObject', which Qt's source does not
       mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QWebSocketPrivate.__init__' has no cute function yet. Qt's "
-        "'QWebSocketPrivate::QWebSocketPrivate(QTcpSocket *pTcpSocket, "
-        "QWebSocketProtocol::Version version)': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: use of undeclared identifier "
-        "'DEFAULT_OUTGOING_FRAME_SIZE_IN_BYTES'. Qt's "
         "'QWebSocketPrivate::QWebSocketPrivate(const QString &origin, "
+        "QWebSocketProtocol::Version version)': leans on "
+        "'QWebSocketDataProcessor::staticMetaObject', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken. Qt's "
+        "'QWebSocketPrivate::QWebSocketPrivate(QTcpSocket *pTcpSocket, "
         "QWebSocketProtocol::Version version)': leans on "
         "'QWebSocketDataProcessor::staticMetaObject', which Qt's source "
         "does not mark for use from outside Qt and has no code for that "
@@ -1568,6 +1568,26 @@ class QWebSocketPrivate(QObjectPrivate):
         'ritual_ZN17QWebSocketPrivate25_q_updateSslConfigurationEv',
     )
 
+  @overload(QByteArray)
+  def ping(self, payload: QByteArray) -> None:
+    """
+    Calls Qt's 'void QWebSocketPrivate::ping(const QByteArray &payload)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwebsocketprivate.html#ping
+
+    Parameters
+    ----------
+
+    payload : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+    """
+    #  void QWebSocketPrivate::ping(const QByteArray &payload)
+    self.uglySide.call(
+        'ritual_ZN17QWebSocketPrivate4pingERK10QByteArray',
+        self._valueOf(payload),
+    )
+
   @overload(bool)
   def enableMasking(self, enable: bool) -> None:
     """
@@ -1586,6 +1606,127 @@ class QWebSocketPrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_ZN17QWebSocketPrivate13enableMaskingEb', enable,
     )
+
+  @overload(QTcpSocket)
+  @overload(NoneType)
+  def processHandshake(self, pSocket: Optional[QTcpSocket]) -> None:
+    """
+    Calls Qt's 'void QWebSocketPrivate::processHandshake(QTcpSocket
+    *pSocket)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebsocketprivate.html#processHandshake
+
+    Parameters
+    ----------
+
+    pSocket : Optional[QTcpSocket]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QWebSocketPrivate::processHandshake(QTcpSocket *pSocket)
+    self.uglySide.call(
+        'ritual_ZN17QWebSocketPrivate16processHandshakeEP10QTcpSocket',
+        self._addressOf(pSocket),
+    )
+
+  @overload(QByteArray, bool)
+  def doWriteFrames(self, data: QByteArray, isBinary: bool) -> int:
+    """
+    Calls Qt's 'qint64 QWebSocketPrivate::doWriteFrames(const QByteArray
+    &data, bool isBinary)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebsocketprivate.html#doWriteFrames
+
+    Parameters
+    ----------
+
+    data : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    isBinary : bool
+      Passed on as it is.
+    """
+    #  qint64 QWebSocketPrivate::doWriteFrames(const QByteArray &data, bool
+    #      isBinary)
+    return self.uglySide.call(
+        'ritual_ZN17QWebSocketPrivate13doWriteFramesERK10QByteArrayb',
+        self._valueOf(data), isBinary,
+    )
+
+  @overload(QTcpSocket)
+  @overload(NoneType)
+  def releaseConnections(self, pTcpSocket: Optional[QTcpSocket]) -> None:
+    """
+    Calls Qt's 'void QWebSocketPrivate::releaseConnections(const QTcpSocket
+    *pTcpSocket)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebsocketprivate.html#releaseConnections
+
+    Parameters
+    ----------
+
+    pTcpSocket : Optional[QTcpSocket]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QWebSocketPrivate::releaseConnections(const QTcpSocket
+    #      *pTcpSocket)
+    self.uglySide.call(
+        'ritual_ZN17QWebSocketPrivate18releaseConnectionsEPK10QTcpSocket',
+        self._addressOf(pTcpSocket),
+    )
+
+  @overload(QWebSocketProtocol.OpCode, int, int, bool)
+  def getFrameHeader(
+      self,
+      opCode: QWebSocketProtocol.OpCode,
+      payloadLength: int,
+      maskingKey: int,
+      lastFrame: bool,
+  ) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray
+    QWebSocketPrivate::getFrameHeader(QWebSocketProtocol::OpCode opCode,
+    quint64 payloadLength, quint32 maskingKey, bool lastFrame)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebsocketprivate.html#getFrameHeader
+
+    Parameters
+    ----------
+
+    opCode : QWebSocketProtocol.OpCode
+      Passed on as its number.
+
+    payloadLength : int
+      Passed on as it is.
+
+    maskingKey : int
+      Passed on as it is.
+
+    lastFrame : bool
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray
+    #      QWebSocketPrivate::getFrameHeader(QWebSocketProtocol::OpCode
+    #      opCode, quint64 payloadLength, quint32 maskingKey, bool lastFrame)
+    address = self.uglySide.call(
+        'ritual_ZN17QWebSocketPrivate14getFrameHeaderEN18QWebSocketProtocol'
+        '6OpCodeEyjb',
+        opCode.value, payloadLength, maskingKey, lastFrame,
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
 
   @overload(QList[QByteArray])
   def writeFrames(self, frames: QList[QByteArray]) -> int:
@@ -1656,15 +1797,16 @@ class QWebSocketPrivate(QObjectPrivate):
   def closeGoingAway(*__, **_) -> Never:
     """
     Qt's 'void QWebSocketPrivate::closeGoingAway()': leans on
-    'QWebSocketPrivate::socketDestroyed(QObject*)', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    'QWebSocketPrivate::close(QWebSocketProtocol::CloseCode, QString)', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'QWebSocketPrivate.closeGoingAway' has no cute function yet. Qt's "
         "'void QWebSocketPrivate::closeGoingAway()': leans on "
-        "'QWebSocketPrivate::socketDestroyed(QObject*)', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
+        "'QWebSocketPrivate::close(QWebSocketProtocol::CloseCode, "
+        "QString)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   @staticmethod
   def createHandShakeRequest(*__, **_) -> Never:
@@ -1716,22 +1858,6 @@ class QWebSocketPrivate(QObjectPrivate):
         "for it that could be told from the rest.")
 
   @staticmethod
-  def doWriteFrames(*__, **_) -> Never:
-    """
-    Qt's 'qint64 QWebSocketPrivate::doWriteFrames(const QByteArray &data,
-    bool isBinary)': leans on 'QWebSocketPrivate::setErrorString(QString
-    const&)', which Qt's source does not mark for use from outside Qt and has
-    no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QWebSocketPrivate.doWriteFrames' has no cute function yet. Qt's "
-        "'qint64 QWebSocketPrivate::doWriteFrames(const QByteArray &data, "
-        "bool isBinary)': leans on "
-        "'QWebSocketPrivate::setErrorString(QString const&)', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
-
-  @staticmethod
   def emitErrorOccurred(*__, **_) -> Never:
     """
     Qt's 'void
@@ -1756,37 +1882,19 @@ class QWebSocketPrivate(QObjectPrivate):
         "from the rest.")
 
   @staticmethod
-  def getFrameHeader(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray
-    QWebSocketPrivate::getFrameHeader(QWebSocketProtocol::OpCode opCode,
-    quint64 payloadLength, quint32 maskingKey, bool lastFrame)': leans on
-    'QWebSocketPrivate::setErrorString(QString const&)', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
-    """
-    raise NotImplementedError(
-        "'QWebSocketPrivate.getFrameHeader' has no cute function yet. Qt's "
-        "'QByteArray "
-        "QWebSocketPrivate::getFrameHeader(QWebSocketProtocol::OpCode "
-        "opCode, quint64 payloadLength, quint32 maskingKey, bool "
-        "lastFrame)': leans on 'QWebSocketPrivate::setErrorString(QString "
-        "const&)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
-
-  @staticmethod
   def init(*__, **_) -> Never:
     """
     Qt's 'void QWebSocketPrivate::init()': leans on
-    'QWebSocketPrivate::processData()', which Qt's source does not mark for
-    use from outside Qt and has no code for that could be taken.
+    'QWebSocketPrivate::close(QWebSocketProtocol::CloseCode, QString)', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'QWebSocketPrivate.init' has no cute function yet. Qt's 'void "
         "QWebSocketPrivate::init()': leans on "
-        "'QWebSocketPrivate::processData()', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
+        "'QWebSocketPrivate::close(QWebSocketProtocol::CloseCode, "
+        "QString)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   @staticmethod
   def isValid(*__, **_) -> Never:
@@ -1846,15 +1954,16 @@ class QWebSocketPrivate(QObjectPrivate):
   def makeConnections(*__, **_) -> Never:
     """
     Qt's 'void QWebSocketPrivate::makeConnections(QTcpSocket *pTcpSocket)':
-    leans on 'QWebSocketPrivate::processData()', which Qt's source does not
-    mark for use from outside Qt and has no code for that could be taken.
+    leans on 'QWebSocketPrivate::close(QWebSocketProtocol::CloseCode,
+    QString)', which Qt's source does not mark for use from outside Qt and
+    has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QWebSocketPrivate.makeConnections' has no cute function yet. Qt's "
         "'void QWebSocketPrivate::makeConnections(QTcpSocket *pTcpSocket)': "
-        "leans on 'QWebSocketPrivate::processData()', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
+        "leans on 'QWebSocketPrivate::close(QWebSocketProtocol::CloseCode, "
+        "QString)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   @staticmethod
   def maskGenerator(*__, **_) -> Never:
@@ -2111,21 +2220,6 @@ class QWebSocketPrivate(QObjectPrivate):
         "for it that could be told from the rest.")
 
   @staticmethod
-  def ping(*__, **_) -> Never:
-    """
-    Qt's 'void QWebSocketPrivate::ping(const QByteArray &payload)': leans on
-    'QWebSocketPrivate::setErrorString(QString const&)', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
-    """
-    raise NotImplementedError(
-        "'QWebSocketPrivate.ping' has no cute function yet. Qt's 'void "
-        "QWebSocketPrivate::ping(const QByteArray &payload)': leans on "
-        "'QWebSocketPrivate::setErrorString(QString const&)', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
-
-  @staticmethod
   def processClose(*__, **_) -> Never:
     """
     Qt's 'void QWebSocketPrivate::processClose(QWebSocketProtocol::CloseCode
@@ -2190,20 +2284,6 @@ class QWebSocketPrivate(QObjectPrivate):
         "slot or invokable function giving back nothing, of a class built "
         "on QObject, and Qt's source has no code for it that could be told "
         "from the rest.")
-
-  @staticmethod
-  def processHandshake(*__, **_) -> Never:
-    """
-    Qt's 'void QWebSocketPrivate::processHandshake(QTcpSocket *pSocket)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: redefinition of 'isValid'.
-    """
-    raise NotImplementedError(
-        "'QWebSocketPrivate.processHandshake' has no cute function yet. "
-        "Qt's 'void QWebSocketPrivate::processHandshake(QTcpSocket "
-        "*pSocket)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: redefinition of "
-        "'isValid'.")
 
   @staticmethod
   def processPing(*__, **_) -> Never:
@@ -2312,22 +2392,6 @@ class QWebSocketPrivate(QObjectPrivate):
         "nowhere, and it is no signal, slot or invokable function giving "
         "back nothing, of a class built on QObject, and Qt's source has no "
         "code for it that could be told from the rest.")
-
-  @staticmethod
-  def releaseConnections(*__, **_) -> Never:
-    """
-    Qt's 'void QWebSocketPrivate::releaseConnections(const QTcpSocket
-    *pTcpSocket)': leans on 'QWebSocketPrivate::socketDestroyed(QObject*)',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QWebSocketPrivate.releaseConnections' has no cute function yet. "
-        "Qt's 'void QWebSocketPrivate::releaseConnections(const QTcpSocket "
-        "*pTcpSocket)': leans on "
-        "'QWebSocketPrivate::socketDestroyed(QObject*)', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
 
   @staticmethod
   def resume(*__, **_) -> Never:

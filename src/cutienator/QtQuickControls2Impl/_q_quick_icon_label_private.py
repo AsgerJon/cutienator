@@ -57,18 +57,18 @@ class QQuickIconLabelPrivate(QQuickItemPrivate):
   -----------
 
   Every function of Qt's QQuickIconLabelPrivate that has a ritual and that
-  Python can call so far, 24 names in all: 'q_func', 'hasIcon', 'hasText',
+  Python can call so far, 25 names in all: 'q_func', 'hasIcon', 'hasText',
   'createImage', 'destroyImage', 'updateImage', 'syncImage',
   'updateOrSyncImage', 'createLabel', 'destroyLabel', 'updateLabel',
   'syncLabel', 'updateOrSyncLabel', 'updateImplicitSize', 'layout',
-  'watchChanges', 'itemImplicitWidthChanged', 'itemImplicitHeightChanged',
-  'itemDestroyed', 'textChange', 'displayChange', 'beginClass',
-  'completeComponent', 'alignedRect'. It can be made from Python, in 1 way;
-  see '__init__'. The data members of Qt's QQuickIconLabelPrivate that Python
-  can read are attributes, 15 in all: 'mirrored', 'display', 'alignment',
-  'spacing', 'topPadding', 'leftPadding', 'rightPadding', 'bottomPadding',
-  'font', 'color', 'text', 'icon', 'defaultIconColor', 'image', 'label'; see
-  the section 'NAMESPACE'.
+  'watchChanges', 'unwatchChanges', 'itemImplicitWidthChanged',
+  'itemImplicitHeightChanged', 'itemDestroyed', 'textChange',
+  'displayChange', 'beginClass', 'completeComponent', 'alignedRect'. It can
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickIconLabelPrivate that Python can read are attributes, 15 in all:
+  'mirrored', 'display', 'alignment', 'spacing', 'topPadding', 'leftPadding',
+  'rightPadding', 'bottomPadding', 'font', 'color', 'text', 'icon',
+  'defaultIconColor', 'image', 'label'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,9 +82,8 @@ class QQuickIconLabelPrivate(QQuickItemPrivate):
   What has no ritual
   ------------------
 
-  3 of the 30 functions Qt declares: 2 cannot be called and cannot be called
-  through the meta-object and cannot be copied; 1 Qt's library has no name
-  for it, and its code in Qt's source does not compile apart from its file.
+  2 of the 30 functions Qt declares: 2 cannot be called and cannot be called
+  through the meta-object and cannot be copied.
 
   What to expect
   --------------
@@ -98,8 +97,8 @@ class QQuickIconLabelPrivate(QQuickItemPrivate):
     is as in C++.
   - Python never removes the C++ QQuickIconLabelPrivate.
   - Each name of Qt's QQuickIconLabelPrivate that has no cute function yet,
-    'isLeftToRight', 'setPositioningDirty', 'unwatchChanges', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'isLeftToRight', 'setPositioningDirty', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -918,6 +917,29 @@ class QQuickIconLabelPrivate(QQuickItemPrivate):
 
   @overload(QQuickItem)
   @overload(NoneType)
+  def unwatchChanges(self, item: Optional[QQuickItem]) -> None:
+    """
+    Calls Qt's 'void QQuickIconLabelPrivate::unwatchChanges(QQuickItem
+    *item)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickiconlabelprivate.html#unwatchChanges
+
+    Parameters
+    ----------
+
+    item : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickIconLabelPrivate::unwatchChanges(QQuickItem *item)
+    self.uglySide.call(
+        'ritual_ZN22QQuickIconLabelPrivate14unwatchChangesEP10QQuickItem',
+        self._addressOf(item),
+    )
+
+  @overload(QQuickItem)
+  @overload(NoneType)
   def itemImplicitWidthChanged(self, a0: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void
@@ -1062,18 +1084,3 @@ class QQuickIconLabelPrivate(QQuickItemPrivate):
         "'inline' or nowhere, and it is no signal, slot or invokable "
         "function giving back nothing, of a class built on QObject, and "
         "Qt's source has no code for it that could be told from the rest.")
-
-  @staticmethod
-  def unwatchChanges(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickIconLabelPrivate::unwatchChanges(QQuickItem *item)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier
-    'itemChangeTypes'; did you mean 'itemChange'?.
-    """
-    raise NotImplementedError(
-        "'QQuickIconLabelPrivate.unwatchChanges' has no cute function yet. "
-        "Qt's 'void QQuickIconLabelPrivate::unwatchChanges(QQuickItem "
-        "*item)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'itemChangeTypes'; did you mean 'itemChange'?.")

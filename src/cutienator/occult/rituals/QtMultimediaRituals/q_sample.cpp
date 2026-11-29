@@ -84,10 +84,6 @@ void ritual_ZN7QSample11clearParentEv(QSample *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtCore/QSpan>
-#include <QtCore/QUrl>
-#include <optional>
-
 //  QSample::QSample(const QSample &other)
 extern "C" Q_DECL_EXPORT
 QSample *ritual_ZN7QSampleC1ERKS_(const QSample *other) {
@@ -150,10 +146,4 @@ QSample::State ritual_get_7QSample7m_state(QSample *self) {
 extern "C" Q_DECL_EXPORT
 void ritual_set_7QSample7m_state(QSample *self, QSample::State value) {
   self->m_state = value;
-}
-
-//  a QSpan<const float> a ritual of QSample gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QSample__QSpan_const_float(QSpan<const float> *self) {
-  delete self;
 }

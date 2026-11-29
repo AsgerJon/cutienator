@@ -2,5 +2,69 @@
   "about": [
     "Edited by hand: see the ritual file."
   ],
-  "sigils": {}
+  "sigils": {
+    "ritual_ZN4QQC218QStyleOptionSlideraSERKS0_": [
+      "address", "address", "address"
+    ],
+    "ritual_get_4QQC218QStyleOptionSlider11orientation": ["int", "address"],
+    "ritual_set_4QQC218QStyleOptionSlider11orientation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC218QStyleOptionSlider7minimum": ["int", "address"],
+    "ritual_set_4QQC218QStyleOptionSlider7minimum": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC218QStyleOptionSlider7maximum": ["int", "address"],
+    "ritual_set_4QQC218QStyleOptionSlider7maximum": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC218QStyleOptionSlider12tickPosition": ["int", "address"],
+    "ritual_set_4QQC218QStyleOptionSlider12tickPosition": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC218QStyleOptionSlider12tickInterval": ["int", "address"],
+    "ritual_set_4QQC218QStyleOptionSlider12tickInterval": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC218QStyleOptionSlider10upsideDown": ["bool", "address"],
+    "ritual_set_4QQC218QStyleOptionSlider10upsideDown": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_4QQC218QStyleOptionSlider14sliderPosition": [
+      "int", "address"
+    ],
+    "ritual_set_4QQC218QStyleOptionSlider14sliderPosition": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC218QStyleOptionSlider11sliderValue": ["int", "address"],
+    "ritual_set_4QQC218QStyleOptionSlider11sliderValue": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC218QStyleOptionSlider10singleStep": ["int", "address"],
+    "ritual_set_4QQC218QStyleOptionSlider10singleStep": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC218QStyleOptionSlider8pageStep": ["int", "address"],
+    "ritual_set_4QQC218QStyleOptionSlider8pageStep": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC218QStyleOptionSlider11notchTarget": [
+      "double", "address"
+    ],
+    "ritual_set_4QQC218QStyleOptionSlider11notchTarget": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_4QQC218QStyleOptionSlider12dialWrapping": ["bool", "address"],
+    "ritual_set_4QQC218QStyleOptionSlider12dialWrapping": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_4QQC218QStyleOptionSlider10startAngle": ["double", "address"],
+    "ritual_set_4QQC218QStyleOptionSlider10startAngle": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_4QQC218QStyleOptionSlider8endAngle": ["double", "address"],
+    "ritual_set_4QQC218QStyleOptionSlider8endAngle": [
+      "nothing", "address", "double"
+    ]
+  }
 }

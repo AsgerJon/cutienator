@@ -385,6 +385,54 @@ void ritual_ZN16QFileSystemEntryD1Ev(QFileSystemEntry *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from src/corelib/io/qfilesystementry.cpp, line 58, as _ZN16QFileSystemEntryC1ERK7QString
+inline QFileSystemEntry::QFileSystemEntry(const QString &filePath)
+    : m_filePath(QDir::fromNativeSeparators(filePath)),
+    m_lastSeparator(Uninitialized),
+    m_firstDotInFileName(Uninitialized),
+    m_lastDotInFileName(0)
+{
+}
+
+//  from src/corelib/io/qfilesystementry.cpp, line 71, as _ZN16QFileSystemEntryC1ERK7QStringNS_16FromInternalPathE
+inline QFileSystemEntry::QFileSystemEntry(const QString &filePath, FromInternalPath /* dummy */)
+    : m_filePath(filePath),
+    m_lastSeparator(Uninitialized),
+    m_firstDotInFileName(Uninitialized),
+    m_lastDotInFileName(0)
+{
+}
+
+//  from src/corelib/io/qfilesystementry.cpp, line 83, as _ZN16QFileSystemEntryC1ERK10QByteArrayNS_14FromNativePathE
+inline QFileSystemEntry::QFileSystemEntry(const NativePath &nativeFilePath, FromNativePath /* dummy */)
+    : m_nativeFilePath(nativeFilePath),
+    m_lastSeparator(Uninitialized),
+    m_firstDotInFileName(Uninitialized),
+    m_lastDotInFileName(0)
+{
+}
+
+//  from src/corelib/io/qfilesystementry.cpp, line 91, as _ZN16QFileSystemEntryC1ERK7QStringRK10QByteArray
+inline QFileSystemEntry::QFileSystemEntry(const QString &filePath, const NativePath &nativeFilePath)
+    : m_filePath(QDir::fromNativeSeparators(filePath)),
+    m_nativeFilePath(nativeFilePath),
+    m_lastSeparator(Uninitialized),
+    m_firstDotInFileName(Uninitialized),
+    m_lastDotInFileName(0)
+{
+}
+
+//  -----------------------------------------------------------------------
+
 //  QFileSystemEntry::QFileSystemEntry(const QFileSystemEntry &other)
 extern "C" Q_DECL_EXPORT
 QFileSystemEntry *ritual_ZN16QFileSystemEntryC1ERKS_(
@@ -410,7 +458,14 @@ void ritual_set_16QFileSystemEntry10m_filePath(
 extern "C" Q_DECL_EXPORT
 QByteArray *ritual_get_16QFileSystemEntry16m_nativeFilePath(
     QFileSystemEntry *self) {
-  return &self->m_nativeFilePath;
+  return new QByteArray([](const auto &member) -> QByteArray {
+    if constexpr (std::is_same_v<
+        std::decay_t<decltype(member)>, QByteArray>) {
+      return member;
+    } else {
+      return member.toQByteArray();
+    }
+  }(self->m_nativeFilePath));
 }
 
 //  writes the data member NativePath QFileSystemEntry::m_nativeFilePath
@@ -418,7 +473,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_16QFileSystemEntry16m_nativeFilePath(
     QFileSystemEntry *self,
     const QByteArray *value) {
-  self->m_nativeFilePath = *value;
+  self->m_nativeFilePath = decltype(self->m_nativeFilePath)(*value);
 }
 
 //  reads the data member qint16 QFileSystemEntry::m_lastSeparator

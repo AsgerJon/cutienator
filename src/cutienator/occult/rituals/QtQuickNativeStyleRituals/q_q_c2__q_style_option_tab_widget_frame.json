@@ -2,5 +2,55 @@
   "about": [
     "Edited by hand: see the ritual file."
   ],
-  "sigils": {}
+  "sigils": {
+    "ritual_ZN4QQC226QStyleOptionTabWidgetFrameaSERKS0_": [
+      "address", "address", "address"
+    ],
+    "ritual_get_4QQC226QStyleOptionTabWidgetFrame9lineWidth": [
+      "int", "address"
+    ],
+    "ritual_set_4QQC226QStyleOptionTabWidgetFrame9lineWidth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC226QStyleOptionTabWidgetFrame12midLineWidth": [
+      "int", "address"
+    ],
+    "ritual_set_4QQC226QStyleOptionTabWidgetFrame12midLineWidth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC226QStyleOptionTabWidgetFrame5shape": ["int", "address"],
+    "ritual_set_4QQC226QStyleOptionTabWidgetFrame5shape": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC226QStyleOptionTabWidgetFrame10tabBarSize": [
+      "address", "address"
+    ],
+    "ritual_set_4QQC226QStyleOptionTabWidgetFrame10tabBarSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QQC226QStyleOptionTabWidgetFrame21rightCornerWidgetSize": [
+      "address", "address"
+    ],
+    "ritual_set_4QQC226QStyleOptionTabWidgetFrame21rightCornerWidgetSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QQC226QStyleOptionTabWidgetFrame20leftCornerWidgetSize": [
+      "address", "address"
+    ],
+    "ritual_set_4QQC226QStyleOptionTabWidgetFrame20leftCornerWidgetSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QQC226QStyleOptionTabWidgetFrame10tabBarRect": [
+      "address", "address"
+    ],
+    "ritual_set_4QQC226QStyleOptionTabWidgetFrame10tabBarRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QQC226QStyleOptionTabWidgetFrame15selectedTabRect": [
+      "address", "address"
+    ],
+    "ritual_set_4QQC226QStyleOptionTabWidgetFrame15selectedTabRect": [
+      "nothing", "address", "address"
+    ]
+  }
 }

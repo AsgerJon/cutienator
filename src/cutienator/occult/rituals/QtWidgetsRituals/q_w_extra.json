@@ -5,7 +5,6 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN7QWExtraC1Ev": ["address"],
     "ritual_get_7QWExtra9glContext": ["address", "address"],
     "ritual_set_7QWExtra9glContext": ["nothing", "address", "address"],
     "ritual_get_7QWExtra11proxyWidget": ["address", "address"],

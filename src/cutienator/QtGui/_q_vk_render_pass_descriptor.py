@@ -238,11 +238,14 @@ class QVkRenderPassDescriptor(QRhiRenderPassDescriptor):
     """
     #  bool QVkRenderPassDescriptor::isCompatible(const
     #      QRhiRenderPassDescriptor *other) const
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZNK23QVkRenderPassDescriptor12isCompatibleEPK24QRhiRenderPa'
-        'ssDescriptor',
-        self._addressOf(other),
-    )
+        'ssDescriptor')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK23QVkRenderPassDescriptor12isCompatibleEPK24QRhiRe'
+          'nderPassDescriptor')
+    return self.uglySide.call(ritual, self._addressOf(other))
 
   def newCompatibleRenderPassDescriptor(
       self,
@@ -414,17 +417,17 @@ class QVkRenderPassDescriptor(QRhiRenderPassDescriptor):
     """
     Qt's 'QVkRenderPassDescriptor::QVkRenderPassDescriptor(QRhiImplementation
     *rhi)': leans on
-    'QVkRenderPassDescriptor::isCompatible(QRhiRenderPassDescriptor const*)
-    const', which Qt's source does not mark for use from outside Qt and has
-    no code for that could be taken.
+    'QVkRenderPassDescriptor::newCompatibleRenderPassDescriptor() const',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
     """
     raise NotImplementedError(
         "'QVkRenderPassDescriptor.__init__' has no cute function yet. Qt's "
         "'QVkRenderPassDescriptor::QVkRenderPassDescriptor(QRhiImplementatio"
         "n *rhi)': leans on "
-        "'QVkRenderPassDescriptor::isCompatible(QRhiRenderPassDescriptor "
-        "const*) const', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+        "'QVkRenderPassDescriptor::newCompatibleRenderPassDescriptor() "
+        "const', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

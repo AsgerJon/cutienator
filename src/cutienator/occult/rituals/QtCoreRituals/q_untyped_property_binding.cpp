@@ -93,7 +93,42 @@ QUntypedPropertyBinding *ritual_ZN23QUntypedPropertyBindingC1EPv(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
+#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #include <QtCore/qpropertyprivate.h>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtCore/private/qproperty_p.h>
+#include <QtCore/qscopedvaluerollback.h>
+#include <QtCore/QScopeGuard>
+#include <QtCore/qalloc.h>
+#include <QtCore/qloggingcategory.h>
+#include <QtCore/private/qthread_p.h>
+#include <QtCore/qmetaobject.h>
+#include <QtCore/qmutex.h>
+#include <QtCore/private/qobject_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from src/corelib/kernel/qproperty.cpp, line 29, as _ZN26QPropertyBindingPrivatePtr5resetEPN9QtPrivate10RefCountedE
+inline void QPropertyBindingPrivatePtr::reset(QtPrivate::RefCounted *ptr) noexcept
+{
+    if (ptr != d) {
+        if (ptr)
+            ptr->addRef();
+        auto *old = std::exchange(d, ptr);
+        if (old && !old->deref())
+            QPropertyBindingPrivate::destroyAndFreeMemory(static_cast<QPropertyBindingPrivate *>(d));
+    }
+}
+
+//  -----------------------------------------------------------------------
 
 //  reads the data member QPropertyBindingPrivatePtr
 //      QUntypedPropertyBinding::d

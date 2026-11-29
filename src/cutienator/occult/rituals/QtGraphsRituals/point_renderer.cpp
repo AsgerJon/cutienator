@@ -1680,6 +1680,102 @@ bool ritual_take_PointRenderer(
 #if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_area) || QT_CONFIG(graphs_2d_line) || QT_CONFIG(graphs_2d_scatter) || QT_CONFIG(graphs_2d_spline))
 #include <QtCore/qlist.h>
 
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qtgraphs/src/graphs2d/qsgrenderer/pointrenderer.cpp, line 48, as local:pointrenderer.cpp:TAG_POINT_COLOR
+static const char *TAG_POINT_COLOR = "pointColor";
+
+//  from ../qtgraphs/src/graphs2d/qsgrenderer/pointrenderer.cpp, line 49, as local:pointrenderer.cpp:TAG_POINT_BORDER_COLOR
+static const char *TAG_POINT_BORDER_COLOR = "pointBorderColor";
+
+//  from ../qtgraphs/src/graphs2d/qsgrenderer/pointrenderer.cpp, line 50, as local:pointrenderer.cpp:TAG_POINT_BORDER_WIDTH
+static const char *TAG_POINT_BORDER_WIDTH = "pointBorderWidth";
+
+//  from ../qtgraphs/src/graphs2d/qsgrenderer/pointrenderer.cpp, line 51, as local:pointrenderer.cpp:TAG_POINT_SELECTED_COLOR
+static const char *TAG_POINT_SELECTED_COLOR = "pointSelectedColor";
+
+//  from ../qtgraphs/src/graphs2d/qsgrenderer/pointrenderer.cpp, line 52, as local:pointrenderer.cpp:TAG_POINT_SELECTED
+static const char *TAG_POINT_SELECTED = "pointSelected";
+
+//  from ../qtgraphs/src/graphs2d/qsgrenderer/pointrenderer.cpp, line 53, as local:pointrenderer.cpp:TAG_POINT_VALUE_X
+static const char *TAG_POINT_VALUE_X = "pointValueX";
+
+//  from ../qtgraphs/src/graphs2d/qsgrenderer/pointrenderer.cpp, line 54, as local:pointrenderer.cpp:TAG_POINT_VALUE_Y
+static const char *TAG_POINT_VALUE_Y = "pointValueY";
+
+//  from ../qtgraphs/src/graphs2d/qsgrenderer/pointrenderer.cpp, line 55, as local:pointrenderer.cpp:TAG_POINT_INDEX
+static const char *TAG_POINT_INDEX = "pointIndex";
+
+//  from ../qtgraphs/src/graphs2d/qsgrenderer/pointrenderer.cpp, line 91, as _ZN13PointRenderer13paintSnapshotERK5QListINS_14PointPaintDataEEP14QCanvasPainter
+#if QT_CONFIG(graphs_2d_high_performance_backend)
+inline void PointRenderer::paintSnapshot(const PaintSnapshot &snapshot, QCanvasPainter *p) {
+
+    p->setLineJoin(QCanvasPainter::LineJoin::Round);
+
+    for (const auto &pointSnapshot : snapshot) {
+        p->setStrokeStyle(pointSnapshot.strokeColor);
+        p->setLineWidth(pointSnapshot.lineWidth);
+        p->setLineCap(pointSnapshot.lineCap);
+        p->beginPath();
+        p->addPath(pointSnapshot.painterPath);
+        p->stroke();
+    }
+}
+#endif  // QT_CONFIG(graphs_2d_high_performance_backend)
+
+//  from ../qtgraphs/src/graphs2d/qsgrenderer/pointrenderer.cpp, line 159, as _ZNK13PointRenderer13paintSnapshotEv
+#if QT_CONFIG(graphs_2d_high_performance_backend)
+inline PointRenderer::PaintSnapshot PointRenderer::paintSnapshot() const
+{
+    return m_pointPaintSnapshot;
+}
+#endif  // QT_CONFIG(graphs_2d_high_performance_backend)
+
+//  from ../qtgraphs/src/graphs2d/qsgrenderer/pointrenderer.cpp, line 283, as _ZN13PointRenderer19updatePointDelegateEP9QXYSeriesPNS_10PointGroupExdd
+inline void PointRenderer::updatePointDelegate(
+    QXYSeries *series, PointGroup *group, qsizetype pointIndex, qreal x, qreal y)
+{
+    const auto style = getSeriesStyle(group);
+
+    auto marker = group->markers[pointIndex];
+    auto &rect = group->rects[pointIndex];
+
+    if (marker->property(TAG_POINT_SELECTED).isValid())
+        marker->setProperty(TAG_POINT_SELECTED, series->isPointSelected(pointIndex));
+    if (marker->property(TAG_POINT_COLOR).isValid())
+        marker->setProperty(TAG_POINT_COLOR, style.color);
+    if (marker->property(TAG_POINT_BORDER_COLOR).isValid())
+        marker->setProperty(TAG_POINT_BORDER_COLOR, style.borderColor);
+    if (marker->property(TAG_POINT_BORDER_WIDTH).isValid())
+        marker->setProperty(TAG_POINT_BORDER_WIDTH, style.borderWidth);
+    if (marker->property(TAG_POINT_SELECTED_COLOR).isValid())
+        marker->setProperty(TAG_POINT_SELECTED_COLOR, style.selectedColor);
+    const auto point = series->points().at(pointIndex);
+    if (marker->property(TAG_POINT_VALUE_X).isValid())
+        marker->setProperty(TAG_POINT_VALUE_X, point.x());
+    if (marker->property(TAG_POINT_VALUE_Y).isValid())
+        marker->setProperty(TAG_POINT_VALUE_Y, point.y());
+    if (marker->property(TAG_POINT_INDEX).isValid())
+        marker->setProperty(TAG_POINT_INDEX, pointIndex);
+
+    marker->setX(x - marker->width() / 2.0);
+    marker->setY(y - marker->height() / 2.0);
+    marker->setVisible(isValidValue(x) && isValidValue(y));
+
+    rect = QRectF(x - marker->width() / 2.0,
+                  y - marker->height() / 2.0,
+                  marker->width(),
+                  marker->height());
+}
+
+//  -----------------------------------------------------------------------
+
 #if QT_CONFIG(graphs_2d_high_performance_backend)
 //  reads the data member PaintSnapshot PointRenderer::m_pointPaintSnapshot
 extern "C" Q_DECL_EXPORT
@@ -1884,13 +1980,6 @@ void ritual_set_13PointRenderer12m_tapHandler(
     PointRenderer *self,
     QQuickTapHandler *value) {
   self->m_tapHandler = value;
-}
-
-//  a PointRenderer::SeriesStyle a ritual of PointRenderer gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_PointRenderer__PointRenderer_SeriesStyle(
-    PointRenderer::SeriesStyle *self) {
-  delete self;
 }
 
 #endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_area) || QT_CONFIG(graphs_2d_line) || QT_CONFIG(graphs_2d_scatter) || QT_CONFIG(graphs_2d_spline))

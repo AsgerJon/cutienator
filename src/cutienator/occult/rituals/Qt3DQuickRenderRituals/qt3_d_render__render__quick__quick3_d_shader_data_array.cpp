@@ -217,18 +217,3 @@ bool ritual_take_Qt3DRender_Render_Quick_Quick3DShaderDataArray(
     void *call) {
   return static_cast<CuteQt3DRender_Render_Quick_Quick3DShaderDataArray *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#include <QtQml/QQmlListProperty>
-#include <Qt3DRender/Qt3DRender>
-
-//  a QQmlListProperty<Qt3DRender::QShaderData> a ritual of
-//      Qt3DRender::Render::Quick::Quick3DShaderDataArray gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_Qt3DRender_Render_Quick_Quick3DShaderDataArray__QQmlListProperty_Qt3DRender_QShaderData(
-    QQmlListProperty<Qt3DRender::QShaderData> *self) {
-  delete self;
-}

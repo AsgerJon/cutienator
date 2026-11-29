@@ -2109,6 +2109,7 @@ void ritual_ZN14QWidgetPrivate22invalidateBackingStoreI5QRectEEvRKT_(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
+#include <QtGui/qtguiglobal.h>
 #include <QtWidgets/qsizepolicy.h>
 #include <QtGui/qaction.h>
 

@@ -16,6 +16,37 @@
 #include <QtCore/6.12.0/QtCore/private/qfilesystementry_p.h>
 #include <QtCore/6.12.0/QtCore/private/qfilesystemmetadata_p.h>
 #include <QtCore/qlist.h>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtCore/private/qfilesystementry_p.h>
+#include <QtCore/qdir.h>
+#include <QtCore/private/qdir_p.h>
+#include <QtCore/qfile.h>
+#include <QtCore/private/qfsfileengine_p.h>
+#ifdef Q_OS_WIN
+#include <QtCore/qstringbuilder.h>
+#endif
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+using namespace Qt::StringLiterals;
+
+//  from src/corelib/io/qfilesystementry.cpp, line 46, as _ZN16QFileSystemEntryC1Ev
+inline QFileSystemEntry::QFileSystemEntry()
+    : m_lastSeparator(-1),
+    m_firstDotInFileName(-1),
+    m_lastDotInFileName(-1)
+{
+}
+
+//  -----------------------------------------------------------------------
 
 //  QDirPrivate::FileCache::FileCache()
 extern "C" Q_DECL_EXPORT

@@ -158,10 +158,7 @@ class CameraLens(Qt3DRender.Render.BackendNode):
   def _getM_projection(self) -> QMatrix4x4:
     """
     Reads Qt's data member 'Matrix4x4
-    Qt3DRender::Render::CameraLens::m_projection' in place: what it gives
-    stands for the member itself, and a change made through it changes this
-    Qt3DRender::Render::CameraLens. It keeps this object alive while it is
-    held.
+    Qt3DRender::Render::CameraLens::m_projection'.
     """
     #  reads the data member Matrix4x4
     #      Qt3DRender::Render::CameraLens::m_projection
@@ -169,7 +166,7 @@ class CameraLens(Qt3DRender.Render.BackendNode):
         'ritual_get_10Qt3DRender6Render10CameraLens12m_projection',
     )
     from ..QtGui import QMatrix4x4
-    return QMatrix4x4._cuteInside(address, self)
+    return QMatrix4x4._cuteOwning(address)
 
   @m_exposure.GET
   def _getM_exposure(self) -> float:

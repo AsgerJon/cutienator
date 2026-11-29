@@ -288,11 +288,6 @@ bool ritual_own_ZNK28QBasicPlatformVulkanInstance7isValidEv(
 //  in the place of an address and a count.
 
 #if QT_CONFIG(vulkan)
-#include <QtGui/QVulkanInfoVector>
-#include <QtGui/QVulkanLayer>
-#include <QtGui/QVulkanExtension>
-#include <QtCore/QList>
-#include <QtGui/QVulkanInstance>
 
 //  reads the data member VkInstance QBasicPlatformVulkanInstance::m_vkInst
 extern "C" Q_DECL_EXPORT
@@ -537,56 +532,5 @@ void ritual_set_28QBasicPlatformVulkanInstance33m_vkDestroyDebugUtilsMessengerEX
   self->m_vkDestroyDebugUtilsMessengerEXT = reinterpret_cast<PFN_vkDestroyDebugUtilsMessengerEXT>(value);
 }
 #endif  // defined(VK_EXT_debug_utils)
-
-//  a QVulkanInfoVector<QVulkanLayer> a ritual of
-//      QBasicPlatformVulkanInstance gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QBasicPlatformVulkanInstance__QVulkanInfoVector_QVulkanLayer(
-    QVulkanInfoVector<QVulkanLayer> *self) {
-  delete self;
-}
-
-//  a QVulkanInfoVector<QVulkanExtension> a ritual of
-//      QBasicPlatformVulkanInstance gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QBasicPlatformVulkanInstance__QVulkanInfoVector_QVulkanExtension(
-    QVulkanInfoVector<QVulkanExtension> *self) {
-  delete self;
-}
-
-//  a VkResult a ritual of QBasicPlatformVulkanInstance gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QBasicPlatformVulkanInstance__VkResult(VkResult *self) {
-  delete self;
-}
-
-//  a VkInstance a ritual of QBasicPlatformVulkanInstance gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QBasicPlatformVulkanInstance__VkInstance(VkInstance *self) {
-  delete self;
-}
-
-//  a PFN_vkVoidFunction a ritual of QBasicPlatformVulkanInstance gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QBasicPlatformVulkanInstance__PFN_vkVoidFunction(
-    PFN_vkVoidFunction *self) {
-  delete self;
-}
-
-//  a QList<QVulkanInstance::DebugFilter> a ritual of
-//      QBasicPlatformVulkanInstance gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QBasicPlatformVulkanInstance__QList_QVulkanInstance_DebugFilter(
-    QList<QVulkanInstance::DebugFilter> *self) {
-  delete self;
-}
-
-//  a QList<QVulkanInstance::DebugUtilsFilter> a ritual of
-//      QBasicPlatformVulkanInstance gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QBasicPlatformVulkanInstance__QList_QVulkanInstance_DebugUtilsFilter(
-    QList<QVulkanInstance::DebugUtilsFilter> *self) {
-  delete self;
-}
 
 #endif  // QT_CONFIG(vulkan)

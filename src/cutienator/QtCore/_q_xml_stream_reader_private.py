@@ -56,22 +56,24 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
   -----------
 
   Every function of Qt's QXmlStreamReaderPrivate that has a ritual and that
-  Python can call so far, 27 names in all: 'q_func', 'init',
+  Python can call so far, 37 names in all: 'q_func', 'init', 'isValidToken',
   'resolvePublicNamespaces', 'resolveDtd', 'resolveCharRef', 'startDocument',
   'resume', 'entitiesMustBeDeclared', 'reallocateStack', 'sym',
   'clearTextBuffer', 'symString', 'symView', 'symName', 'symPrefix',
-  'clearSym', 'filterCarriageReturn', 'putChar', 'putString',
-  'putStringLiteral', 'putReplacement', 'putReplacementInAttributeValue',
-  'injectToken', 'resolveUndeclaredEntity', 'raiseError',
-  'raiseWellFormedError', 'raiseNamePrefixTooLongError'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QXmlStreamReaderPrivate that Python can read are attributes, 61 in all:
-  'q_ptr', 'dataInfo', 'rawReadBuffer', 'nbytesread', 'readBuffer',
-  'readBufferPos', 'entityExpansionLimit', 'entityLength', 'device',
-  'deleteDevice', 'atEnd', 'currentContext', 'foundDTD', 'type', 'error',
-  'errorString', 'unresolvedEntity', 'lineNumber', 'lastLineStart',
-  'characterOffset', 'attributes', 'scanDtd', 'lastAttributeValue',
-  'lastAttributeIsCData', 'publicNotationDeclarations',
+  'clearSym', 'filterCarriageReturn', 'getChar', 'peekChar', 'putChar',
+  'putString', 'putStringLiteral', 'putReplacement',
+  'putReplacementInAttributeValue', 'getChar_helper', 'scanUntil',
+  'scanString', 'injectToken', 'resolveUndeclaredEntity',
+  'fastScanLiteralContent', 'fastScanSpace', 'fastScanContentCharList',
+  'fastScanNMTOKEN', 'raiseError', 'raiseWellFormedError',
+  'raiseNamePrefixTooLongError'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QXmlStreamReaderPrivate that Python
+  can read are attributes, 61 in all: 'q_ptr', 'dataInfo', 'rawReadBuffer',
+  'nbytesread', 'readBuffer', 'readBufferPos', 'entityExpansionLimit',
+  'entityLength', 'device', 'deleteDevice', 'atEnd', 'currentContext',
+  'foundDTD', 'type', 'error', 'errorString', 'unresolvedEntity',
+  'lineNumber', 'lastLineStart', 'characterOffset', 'attributes', 'scanDtd',
+  'lastAttributeValue', 'lastAttributeIsCData', 'publicNotationDeclarations',
   'publicNamespaceDeclarations', 'publicEntityDeclarations', 'text',
   'prefix', 'namespaceUri', 'qualifiedName', 'name',
   'processingInstructionTarget', 'processingInstructionData', 'dtdName',
@@ -98,6 +100,9 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
   - Qt's 'bool QXmlStreamReaderPrivate::referenceEntity(QHash<QStringView,
     Entity> *hash, Entity &entity)': names 'QHash<QStringView,
     QXmlStreamReaderPrivate::Entity>', which has no cute class yet.
+  - Qt's 'std::optional<qsizetype>
+    QXmlStreamReaderPrivate::fastScanName(Value *val)': gives a type Python
+    has no way to take yet.
   - Qt's 'void QXmlStreamReaderPrivate::setType(const
     QXmlStreamReader::TokenType t)': takes a type Python has no way to hand
     over yet.
@@ -105,11 +110,11 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
   What has no ritual
   ------------------
 
-  28 of the 65 functions Qt declares: 15 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 9 leans on
-  'QXmlStreamGrammar; 3 cannot be called and cannot be called through the
-  meta-object and cannot be copied; 1 the compiler refuses its ritual as it
-  would be written here.
+  17 of the 65 functions Qt declares: 9 leans on 'QXmlStreamGrammar; 3 cannot
+  be called and cannot be called through the meta-object and cannot be
+  copied; 3 Qt's library has no name for it, and its code in Qt's source does
+  not compile apart from its file; 1 the compiler refuses its ritual as it
+  would be written here; 1 leans on 'QXmlStreamReaderPrivate.
 
   What to expect
   --------------
@@ -124,14 +129,11 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
   - Python never removes the C++ QXmlStreamReaderPrivate.
   - Each name of Qt's QXmlStreamReaderPrivate that has no cute function yet,
     'appendDataWithEncoding', 'checkPublicLiteral', 'checkStartDocument',
-    'checkToken', 'consumeRule', 'fastScanContentCharList',
-    'fastScanLiteralContent', 'fastScanNMTOKEN', 'fastScanName',
-    'fastScanSpace', 'getChar', 'getChar_helper', 'isValidToken',
-    'namespaceForPrefix', 'parse', 'parseEntity', 'parseError', 'peekChar',
-    'referenceEntity', 'resolveTag', 'scanAfterDefaultDecl',
-    'scanAfterLangleBang', 'scanAttType', 'scanNData', 'scanPublicOrSystem',
-    'scanString', 'scanUntil', 'setType', 'symQName', 'write', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'checkToken', 'consumeRule', 'fastScanName', 'namespaceForPrefix',
+    'parse', 'parseEntity', 'parseError', 'referenceEntity', 'resolveTag',
+    'scanAfterDefaultDecl', 'scanAfterLangleBang', 'scanAttType',
+    'scanNData', 'scanPublicOrSystem', 'setType', 'symQName', 'write', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QXmlStreamReaderPrivate, each a class in here
@@ -4453,6 +4455,29 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     #  void QXmlStreamReaderPrivate::init()
     self.uglySide.call('ritual_ZN23QXmlStreamReaderPrivate4initEv')
 
+  @overload(QXmlStreamReader.TokenType)
+  def isValidToken(self, type: QXmlStreamReader.TokenType) -> bool:
+    """
+    Calls Qt's 'bool
+    QXmlStreamReaderPrivate::isValidToken(QXmlStreamReader::TokenType type)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlstreamreaderprivate.html#isValidToken
+
+    Parameters
+    ----------
+
+    type : QXmlStreamReader.TokenType
+      Passed on as its number.
+    """
+    #  bool QXmlStreamReaderPrivate::isValidToken(QXmlStreamReader::TokenType
+    #      type)
+    return self.uglySide.call(
+        'ritual_ZN23QXmlStreamReaderPrivate12isValidTokenEN16QXmlStreamRead'
+        'er9TokenTypeE',
+        type.value,
+    )
+
   def resolvePublicNamespaces(self) -> None:
     """
     Calls Qt's 'void QXmlStreamReaderPrivate::resolvePublicNamespaces()'.
@@ -4739,6 +4764,28 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
         'ritual_ZN23QXmlStreamReaderPrivate20filterCarriageReturnEv',
     )
 
+  def getChar(self) -> int:
+    """
+    Calls Qt's 'uint QXmlStreamReaderPrivate::getChar()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlstreamreaderprivate.html#getChar
+    """
+    #  uint QXmlStreamReaderPrivate::getChar()
+    return self.uglySide.call('ritual_ZN23QXmlStreamReaderPrivate7getCharEv')
+
+  def peekChar(self) -> int:
+    """
+    Calls Qt's 'uint QXmlStreamReaderPrivate::peekChar()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlstreamreaderprivate.html#peekChar
+    """
+    #  uint QXmlStreamReaderPrivate::peekChar()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlStreamReaderPrivate8peekCharEv',
+    )
+
   @overload(int)
   def putChar(self, c: int) -> None:
     """
@@ -4865,6 +4912,82 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
         s,
     )
 
+  def getChar_helper(self) -> int:
+    """
+    Calls Qt's 'uint QXmlStreamReaderPrivate::getChar_helper()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlstreamreaderprivate.html#getChar_helper
+    """
+    #  uint QXmlStreamReaderPrivate::getChar_helper()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlStreamReaderPrivate14getChar_helperEv',
+    )
+
+  @overload(str)
+  @overload(NoneType)
+  @overload(str, int)
+  @overload(NoneType, int)
+  def scanUntil(self, str: Optional[str], tokenToInject: int = -1) -> bool:
+    """
+    Calls Qt's 'bool QXmlStreamReaderPrivate::scanUntil(const char *str,
+    short tokenToInject)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlstreamreaderprivate.html#scanUntil
+
+    Parameters
+    ----------
+
+    str : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    tokenToInject : int
+      Passed on as it is. May be left out, as in Qt: it is then -1.
+    """
+    #  bool QXmlStreamReaderPrivate::scanUntil(const char *str, short
+    #      tokenToInject)
+    return self.uglySide.call(
+        'ritual_ZN23QXmlStreamReaderPrivate9scanUntilEPKcs',
+        self._bytesOf(str), tokenToInject,
+    )
+
+  @overload(str, int)
+  @overload(NoneType, int)
+  @overload(str, int, bool)
+  @overload(NoneType, int, bool)
+  def scanString(
+      self,
+      str: Optional[str],
+      tokenToInject: int,
+      requireSpace: bool = True,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QXmlStreamReaderPrivate::scanString(const char *str,
+    short tokenToInject, bool requireSpace)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlstreamreaderprivate.html#scanString
+
+    Parameters
+    ----------
+
+    str : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    tokenToInject : int
+      Passed on as it is.
+
+    requireSpace : bool
+      Passed on as it is. May be left out, as in Qt: it is then True.
+    """
+    #  bool QXmlStreamReaderPrivate::scanString(const char *str, short
+    #      tokenToInject, bool requireSpace)
+    return self.uglySide.call(
+        'ritual_ZN23QXmlStreamReaderPrivate10scanStringEPKcsb',
+        self._bytesOf(str), tokenToInject, requireSpace,
+    )
+
   @overload(int)
   def injectToken(self, tokenToInject: int) -> None:
     """
@@ -4912,6 +5035,55 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
         'ritual_ZN23QXmlStreamReaderPrivate23resolveUndeclaredEntityERK7QSt'
         'ring',
         name,
+    )
+
+  def fastScanLiteralContent(self) -> int:
+    """
+    Calls Qt's 'qsizetype QXmlStreamReaderPrivate::fastScanLiteralContent()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlstreamreaderprivate.html
+    """
+    #  qsizetype QXmlStreamReaderPrivate::fastScanLiteralContent()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlStreamReaderPrivate22fastScanLiteralContentEv',
+    )
+
+  def fastScanSpace(self) -> int:
+    """
+    Calls Qt's 'qsizetype QXmlStreamReaderPrivate::fastScanSpace()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlstreamreaderprivate.html#fastScanSpace
+    """
+    #  qsizetype QXmlStreamReaderPrivate::fastScanSpace()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlStreamReaderPrivate13fastScanSpaceEv',
+    )
+
+  def fastScanContentCharList(self) -> int:
+    """
+    Calls Qt's 'qsizetype
+    QXmlStreamReaderPrivate::fastScanContentCharList()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlstreamreaderprivate.html
+    """
+    #  qsizetype QXmlStreamReaderPrivate::fastScanContentCharList()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlStreamReaderPrivate23fastScanContentCharListEv',
+    )
+
+  def fastScanNMTOKEN(self) -> int:
+    """
+    Calls Qt's 'qsizetype QXmlStreamReaderPrivate::fastScanNMTOKEN()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlstreamreaderprivate.html#fastScanNMTOKEN
+    """
+    #  qsizetype QXmlStreamReaderPrivate::fastScanNMTOKEN()
+    return self.uglySide.call(
+        'ritual_ZN23QXmlStreamReaderPrivate15fastScanNMTOKENEv',
     )
 
   @overload(QXmlStreamReader.Error)
@@ -5063,119 +5235,17 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
         "code for it that could be told from the rest.")
 
   @staticmethod
-  def fastScanContentCharList(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QXmlStreamReaderPrivate::fastScanContentCharList()': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'StreamEOF'.
-    """
-    raise NotImplementedError(
-        "'QXmlStreamReaderPrivate.fastScanContentCharList' has no cute "
-        "function yet. Qt's 'qsizetype "
-        "QXmlStreamReaderPrivate::fastScanContentCharList()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'StreamEOF'.")
-
-  @staticmethod
-  def fastScanLiteralContent(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QXmlStreamReaderPrivate::fastScanLiteralContent()': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'StreamEOF'.
-    """
-    raise NotImplementedError(
-        "'QXmlStreamReaderPrivate.fastScanLiteralContent' has no cute "
-        "function yet. Qt's 'qsizetype "
-        "QXmlStreamReaderPrivate::fastScanLiteralContent()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'StreamEOF'.")
-
-  @staticmethod
-  def fastScanNMTOKEN(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QXmlStreamReaderPrivate::fastScanNMTOKEN()': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: use of undeclared identifier 'StreamEOF'.
-    """
-    raise NotImplementedError(
-        "'QXmlStreamReaderPrivate.fastScanNMTOKEN' has no cute function "
-        "yet. Qt's 'qsizetype QXmlStreamReaderPrivate::fastScanNMTOKEN()': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'StreamEOF'.")
-
-  @staticmethod
   def fastScanName(*__, **_) -> Never:
     """
     Qt's 'std::optional<qsizetype>
-    QXmlStreamReaderPrivate::fastScanName(Value *val)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'StreamEOF'.
+    QXmlStreamReaderPrivate::fastScanName(Value *val)': gives a type Python
+    has no way to take yet.
     """
     raise NotImplementedError(
         "'QXmlStreamReaderPrivate.fastScanName' has no cute function yet. "
         "Qt's 'std::optional<qsizetype> "
-        "QXmlStreamReaderPrivate::fastScanName(Value *val)': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'StreamEOF'.")
-
-  @staticmethod
-  def fastScanSpace(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QXmlStreamReaderPrivate::fastScanSpace()': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: use of undeclared identifier 'StreamEOF'.
-    """
-    raise NotImplementedError(
-        "'QXmlStreamReaderPrivate.fastScanSpace' has no cute function yet. "
-        "Qt's 'qsizetype QXmlStreamReaderPrivate::fastScanSpace()': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'StreamEOF'.")
-
-  @staticmethod
-  def getChar(*__, **_) -> Never:
-    """
-    Qt's 'uint QXmlStreamReaderPrivate::getChar()': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'StreamEOF'.
-    """
-    raise NotImplementedError(
-        "'QXmlStreamReaderPrivate.getChar' has no cute function yet. Qt's "
-        "'uint QXmlStreamReaderPrivate::getChar()': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'StreamEOF'.")
-
-  @staticmethod
-  def getChar_helper(*__, **_) -> Never:
-    """
-    Qt's 'uint QXmlStreamReaderPrivate::getChar_helper()': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: use of undeclared identifier 'StreamEOF'.
-    """
-    raise NotImplementedError(
-        "'QXmlStreamReaderPrivate.getChar_helper' has no cute function yet. "
-        "Qt's 'uint QXmlStreamReaderPrivate::getChar_helper()': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'StreamEOF'.")
-
-  @staticmethod
-  def isValidToken(*__, **_) -> Never:
-    """
-    Qt's 'bool
-    QXmlStreamReaderPrivate::isValidToken(QXmlStreamReader::TokenType type)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier
-    'isTokenAllowedInContext'.
-    """
-    raise NotImplementedError(
-        "'QXmlStreamReaderPrivate.isValidToken' has no cute function yet. "
-        "Qt's 'bool "
-        "QXmlStreamReaderPrivate::isValidToken(QXmlStreamReader::TokenType "
-        "type)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'isTokenAllowedInContext'.")
+        "QXmlStreamReaderPrivate::fastScanName(Value *val)': gives a type "
+        "Python has no way to take yet.")
 
   @staticmethod
   def namespaceForPrefix(*__, **_) -> Never:
@@ -5233,19 +5303,6 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
         "for use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
-  def peekChar(*__, **_) -> Never:
-    """
-    Qt's 'uint QXmlStreamReaderPrivate::peekChar()': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'StreamEOF'.
-    """
-    raise NotImplementedError(
-        "'QXmlStreamReaderPrivate.peekChar' has no cute function yet. Qt's "
-        "'uint QXmlStreamReaderPrivate::peekChar()': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'StreamEOF'.")
-
-  @staticmethod
   def referenceEntity(*__, **_) -> Never:
     """
     Qt's 'bool QXmlStreamReaderPrivate::referenceEntity(QHash<QStringView,
@@ -5262,17 +5319,17 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
   @staticmethod
   def resolveTag(*__, **_) -> Never:
     """
-    Qt's 'void QXmlStreamReaderPrivate::resolveTag()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'AttributeName'; did you mean
-    'Attribute'?.
+    Qt's 'void QXmlStreamReaderPrivate::resolveTag()': leans on
+    'QXmlStreamReaderPrivate::namespaceForPrefix(QStringView)', which Qt's
+    source does not mark for use from outside Qt and has no code for that
+    could be taken.
     """
     raise NotImplementedError(
         "'QXmlStreamReaderPrivate.resolveTag' has no cute function yet. "
-        "Qt's 'void QXmlStreamReaderPrivate::resolveTag()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier 'AttributeName'; "
-        "did you mean 'Attribute'?.")
+        "Qt's 'void QXmlStreamReaderPrivate::resolveTag()': leans on "
+        "'QXmlStreamReaderPrivate::namespaceForPrefix(QStringView)', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   @staticmethod
   def scanAfterDefaultDecl(*__, **_) -> Never:
@@ -5341,36 +5398,6 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
         "leans on 'QXmlStreamGrammar::spell', which Qt's source does not "
         "mark for use from outside Qt and has no code for that could be "
         "taken.")
-
-  @staticmethod
-  def scanString(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlStreamReaderPrivate::scanString(const char *str, short
-    tokenToInject, bool requireSpace)': Qt's library has no name for it, and
-    its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'StreamEOF'.
-    """
-    raise NotImplementedError(
-        "'QXmlStreamReaderPrivate.scanString' has no cute function yet. "
-        "Qt's 'bool QXmlStreamReaderPrivate::scanString(const char *str, "
-        "short tokenToInject, bool requireSpace)': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: use of undeclared identifier 'StreamEOF'.")
-
-  @staticmethod
-  def scanUntil(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlStreamReaderPrivate::scanUntil(const char *str, short
-    tokenToInject)': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: use of undeclared identifier
-    'StreamEOF'.
-    """
-    raise NotImplementedError(
-        "'QXmlStreamReaderPrivate.scanUntil' has no cute function yet. Qt's "
-        "'bool QXmlStreamReaderPrivate::scanUntil(const char *str, short "
-        "tokenToInject)': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'StreamEOF'.")
 
   @staticmethod
   def setType(*__, **_) -> Never:

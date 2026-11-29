@@ -410,24 +410,6 @@ class ChartThemeManager(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @m_axisList.SET
-  def _setM_axisList(self, value: QList[QAbstractAxis]) -> None:
-    """
-    Writes Qt's data member 'QList<QAbstractAxis *>
-    ChartThemeManager::m_axisList'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    from . import QAbstractAxis
-    if isinstance(value, (list, tuple)):
-      value = QList[QAbstractAxis](value)
-    if not isinstance(value, QList[QAbstractAxis]):
-      raise TypeException('m_axisList', value, QList[QAbstractAxis])
-    #  writes the data member QList<QAbstractAxis *>
-    #      ChartThemeManager::m_axisList
-    self.uglySide.call(
-        'ritual_set_17ChartThemeManager10m_axisList', self._valueOf(value),
-    )
-
   @m_chart.SET
   def _setM_chart(self, value: QChart) -> None:
     """

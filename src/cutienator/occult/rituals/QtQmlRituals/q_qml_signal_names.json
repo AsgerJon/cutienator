@@ -28,12 +28,6 @@
     ],
     "ritual_ZN15QQmlSignalNamesD1Ev": ["nothing", "address"],
     "ritual_ZN15QQmlSignalNamesC1Ev": ["address"],
-    "ritual_ZN15QQmlSignalNamesC1ERKS_": ["address", "address"],
-    "ritual_drop_QQmlSignalNames__std_optional_QString": [
-      "nothing", "address"
-    ],
-    "ritual_drop_QQmlSignalNames__std_optional_QByteArray": [
-      "nothing", "address"
-    ]
+    "ritual_ZN15QQmlSignalNamesC1ERKS_": ["address", "address"]
   }
 }

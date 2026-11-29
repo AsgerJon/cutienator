@@ -556,10 +556,7 @@ class ShaderData(Qt3DRender.Render.BackendNode):
   def _getM_worldMatrix(self) -> QMatrix4x4:
     """
     Reads Qt's data member 'Matrix4x4
-    Qt3DRender::Render::ShaderData::m_worldMatrix' in place: what it gives
-    stands for the member itself, and a change made through it changes this
-    Qt3DRender::Render::ShaderData. It keeps this object alive while it is
-    held.
+    Qt3DRender::Render::ShaderData::m_worldMatrix'.
     """
     #  reads the data member Matrix4x4
     #      Qt3DRender::Render::ShaderData::m_worldMatrix
@@ -567,7 +564,7 @@ class ShaderData(Qt3DRender.Render.BackendNode):
         'ritual_get_10Qt3DRender6Render10ShaderData13m_worldMatrix',
     )
     from ..QtGui import QMatrix4x4
-    return QMatrix4x4._cuteInside(address, self)
+    return QMatrix4x4._cuteOwning(address)
 
   @m_managers.GET
   def _getM_managers(self) -> Optional[Qt3DRender.Render.NodeManagers]:

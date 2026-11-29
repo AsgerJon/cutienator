@@ -4,12 +4,14 @@ a class of Qt."""
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import os
+import re
 from typing import TYPE_CHECKING
 
 from . import ConditionExpert, RitualExpert, RitualFileExpert
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Dict, List, Optional, Tuple
+  from typing import Any, Dict, FrozenSet, List, Optional, Set, Tuple
 
   Record = Dict[str, Any]
   Reason = Tuple[str, str]
@@ -32,6 +34,9 @@ class FieldExpert(RitualExpert):
     its address, and a change made through it is a change of the
     member, as in C++. One the class declares 'const', and one that is
     a reference, is given as a copy instead, which Python owns.
+  - A member of a second name whose class Qt picks by the system, as
+    Qt3D's 'Vector3D', is given as a copy too, and written anew; see
+    'isConverted'.
   - Any other member is given as a function giving one of its type
     would give it: a number as a number, text as text, an object of
     Qt held by its address as that address.
@@ -72,6 +77,29 @@ class FieldExpert(RitualExpert):
     if cppType.startswith('const '):
       return cppType[len('const '):]
     return cppType
+
+  @staticmethod
+  def writeConverted(className: str, reached: str) -> str:
+    """
+    Gives the C++ that turns a member read as 'isConverted' says into a
+    value of the cute class: the member itself where its class is that
+    class, as on a processor without SSE, else what its function
+    'to<Class>()' gives, as 'toQVector3D()' of 'Vector3D_SSE'. A lambda
+    taking 'auto' decides it, so that the branch that does not hold is
+    never compiled.
+    """
+    bare = className.split('::')[-1]
+    lines = (
+        '[](const auto &member) -> %s {' % className,
+        '    if constexpr (std::is_same_v<',
+        '        std::decay_t<decltype(member)>, %s>) {' % className,
+        '      return member;',
+        '    } else {',
+        '      return member.to%s();' % bare,
+        '    }',
+        '  }(%s)' % reached,
+    )
+    return '\n'.join(lines)
 
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
@@ -154,15 +182,19 @@ class FieldExpert(RitualExpert):
     constant = self.isConstant(cppType)
     reference = written.endswith('&')
     bitField = True if member.get('isBitfield') else False
+    converted = self.isConverted(written, plain, passing)
     #  A member that is 'const', or a reference, which may be to a 'const'
     #  object, is read as a copy: nothing may change it through Python.
+    #  So is one whose type is another class here than the cute class it
+    #  is passed as; see 'isConverted'.
     inPlace = passing['kind'] in self.__in_place_kinds__ and not (
-        constant or bitField or reference)
+        constant or bitField or reference or converted)
     conditionExpert = generator.getExpert(ConditionExpert)
     conditions = conditionExpert.findOwnConditions(member)
     field = dict(
         name=memberName, written=written, plain=plain, passing=passing,
         inPlace=inPlace, constant=constant or reference,
+        converted=converted,
     )
     getting = self._planGetting(field, expert, shown)
     if isinstance(getting, str):
@@ -198,6 +230,8 @@ class FieldExpert(RitualExpert):
       #  The expert closes a call: here no call is made, so its
       #  bracket goes.
       closing = closing[1:] if closing.startswith(')') else closing
+      if field.get('converted'):
+        reached = self.writeConverted(passing['className'], reached)
       body = ['  %s%s%s' % (opening, reached, closing)]
       word = passing['word']
     plan = self._createPlan('get', field, shown)
@@ -230,10 +264,84 @@ class FieldExpert(RitualExpert):
             passing=passing, default=None,
         ),),
     )
+    if field.get('converted'):
+      #  Made anew by the member's own constructor from the cute class:
+      #  'Qt3DCore::Vector3D_SSE' has one taking a 'QVector3D'.
+      reached = 'self->%s' % field['name']
+      handed = 'decltype(%s)(%s)' % (reached, handed)
     body = ['  self->%s = %s;' % (field['name'], handed)]
     fileExpert = generator.getExpert(RitualFileExpert)
     plan['bare'] = fileExpert.writeRitual(plan, body)
     return plan
+
+  def isConverted(self, written: str, plain: str, passing: Record) -> bool:
+    """
+    Says whether a data member, passed as a value of a cute class, is of
+    another class where the compiler reads Qt's headers here: its type
+    is a second name, whose class Qt picks by the system, as Qt3D's
+    'Vector3D', which is 'Qt3DCore::Vector3D_SSE' where the processor
+    has SSE and 'QVector3D' elsewhere. No address of such a member is
+    one of the cute class, so it is read as a copy and written anew.
+    """
+    if passing.get('kind') != 'value':
+      return False
+    className = passing.get('className', '')
+    if not className:
+      return False
+    #  The name itself, without the 'const' and '&' of a member that is
+    #  a reference, as 'const Matrix4x4 &m_viewMatrix' of Qt3DRender's
+    #  'UniformBlockValueBuilder'.
+    bareWritten = re.sub(r'\bconst\b|[&*]', '', written).strip()
+    name = bareWritten.split('::')[-1].strip()
+    if name != className.split('::')[-1] and name in self.getChosenNames():
+      #  The headers were read with one of the classes; where the ritual
+      #  is compiled, it may be the other.
+      return True
+    if written == plain:
+      return False
+    bare = re.sub(r'^(?:struct|class)\s+', '', plain.strip())
+    return bare != className
+
+  def getChosenNames(self) -> FrozenSet[str]:
+    """
+    Gives the second names that a header file of the part of the class,
+    or of a part it needs, gives two different classes, one under each
+    branch of an '#if', as 'vector3d_p.h' of Qt3DCore gives 'Vector3D'
+    'Qt3DCore::Vector3D_SSE' where '__SSE2__' holds and 'QVector3D'
+    elsewhere. Qt's header files were read under one branch only, so the
+    records name one class; the text of the files has both. Kept on the
+    tree for each part.
+    """
+    generator = self.getGenerator()
+    tree = generator.getDependencyTree()
+    partName = generator.getPartName()
+    kept = tree.getKept('chosen names')
+    if partName in kept:
+      return kept[partName]
+    needed = set(tree.getNeededParts(partName))
+    folders = [
+        reader.getPartFolder() for reader in tree.getHeaderReaders()
+        if reader.getPartName() in needed]
+    pattern = re.compile(
+        r'^\s*(?:using\s+(\w+)\s*=\s*([^;]+);'
+        r'|typedef\s+([^;]+?)\s+(\w+)\s*;)', re.M)
+    found = set()  # type: Set[str]
+    for folder in folders:
+      for root, _, names in os.walk(folder):
+        for fileName in names:
+          if not fileName.endswith('.h'):
+            continue
+          with open(os.path.join(root, fileName), errors='replace') as file:
+            text = file.read()
+          targets = dict()  # type: Dict[str, Set[str]]
+          for match in pattern.finditer(text):
+            name = match.group(1) or match.group(4)
+            target = ' '.join((match.group(2) or match.group(3)).split())
+            targets.setdefault(name, set()).add(target)
+          found.update(n for n, many in targets.items() if len(many) > 1)
+    kept[partName] = frozenset(found)
+    return kept[partName]
+
 
   def _createPlan(self, role: str, field: Record, shown: str) -> Record:
     """Gives what the plans of both rituals of a member have alike."""

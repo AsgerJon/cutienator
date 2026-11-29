@@ -396,34 +396,6 @@
     ],
     "ritual_set_11QQmlJSScope26m_lineNumberInResolvedFile": [
       "nothing", "address", "unsigned int"
-    ],
-    "ritual_drop_QQmlJSScope__QQmlJSScope_Ptr": ["nothing", "address"],
-    "ritual_drop_QQmlJSScope__QQmlJSScope_ConstPtr": ["nothing", "address"],
-    "ritual_drop_QQmlJSScope__QHash_QString_QQmlJSScope_JavaScriptIdentifier": [
-      "nothing", "address"
-    ],
-    "ritual_drop_QQmlJSScope__QMultiHash_QString_QQmlJSMetaMethod": [
-      "nothing", "address"
-    ],
-    "ritual_drop_QQmlJSScope__QMultiHash_QString_QQmlJSMetaPropertyBinding": [
-      "nothing", "address"
-    ],
-    "ritual_drop_QQmlJSScope__std_pair_QMultiHash_QString_QQmlJSMetaPropertyBinding_const_iterator_QMultiHash_QString_QQmlJSMetaPropertyBinding_const_iterator": [
-      "nothing", "address"
-    ],
-    "ritual_drop_QQmlJSScope__std_optional_QQmlJSScope_JavaScriptIdentifier": [
-      "nothing", "address"
-    ],
-    "ritual_drop_QQmlJSScope__QQmlJS_ChildScopesIterator": [
-      "nothing", "address"
-    ],
-    "ritual_drop_QQmlJSScope__std_optional_QString": ["nothing", "address"],
-    "ritual_drop_QQmlJSScope__QQmlJSScope_InlineComponentOrDocumentRootName": [
-      "nothing", "address"
-    ],
-    "ritual_drop_QQmlJSScope__QList_QQmlJSScope_Ptr": ["nothing", "address"],
-    "ritual_drop_QQmlJSScope__QList_QQmlJSScope_ConstPtr": [
-      "nothing", "address"
     ]
   }
 }

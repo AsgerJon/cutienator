@@ -271,23 +271,6 @@ class DeclarativeCandlestickSeries(QCandlestickSeries, QQmlParserStatus):
         'ritual_set_28DeclarativeCandlestickSeries15m_brushFilename', value,
     )
 
-  @m_brushImage.SET
-  def _setM_brushImage(self, value: QImage) -> None:
-    """
-    Writes Qt's data member 'QImage
-    DeclarativeCandlestickSeries::m_brushImage'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    from ..QtGui import QImage
-    if not isinstance(value, QImage):
-      raise TypeException('m_brushImage', value, QImage)
-    #  writes the data member QImage
-    #      DeclarativeCandlestickSeries::m_brushImage
-    self.uglySide.call(
-        'ritual_set_28DeclarativeCandlestickSeries12m_brushImage',
-        self._valueOf(value),
-    )
-
   @overload(QAbstractAxis)
   @overload(NoneType)
   def setAxisX(self, axis: Optional[QAbstractAxis]) -> None:

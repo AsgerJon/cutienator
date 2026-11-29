@@ -177,8 +177,6 @@ bool ritual_own_ZN10Qt3DRender6Render21PickBoundingVolumeJob9runHelperEv(
 //  in the place of an address and a count.
 
 #include <Qt3DCore/qnodeid.h>
-#include <Qt3DRender/Qt3DRender>
-#include <QtCore/QList>
 
 //  reads the data member bool
 //      Qt3DRender::Render::PickBoundingVolumeJob::m_pickersDirty
@@ -229,20 +227,4 @@ void ritual_set_10Qt3DRender6Render21PickBoundingVolumeJob17m_currentViewport(
     Qt3DRender::Render::PickBoundingVolumeJob *self,
     const Qt3DCore::QNodeId *value) {
   self->m_currentViewport = *value;
-}
-
-//  a Qt3DRender::Render::HObjectPicker a ritual of
-//      Qt3DRender::Render::PickBoundingVolumeJob gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_Qt3DRender_Render_PickBoundingVolumeJob__Qt3DRender_Render_HObjectPicker(
-    Qt3DRender::Render::HObjectPicker *self) {
-  delete self;
-}
-
-//  a QList<Qt3DRender::Render::HObjectPicker> a ritual of
-//      Qt3DRender::Render::PickBoundingVolumeJob gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_Qt3DRender_Render_PickBoundingVolumeJob__QList_Qt3DRender_Render_HObjectPicker(
-    QList<Qt3DRender::Render::HObjectPicker> *self) {
-  delete self;
 }

@@ -350,6 +350,8 @@ void ritual_ZN18RCCResourceLibrary11writeStringEPKc(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
+#include <QtCore/qglobal.h>
+
 #if QT_CONFIG(zstd)
 //  reads the data member ZSTD_CCtx * RCCResourceLibrary::m_zstdCCtx
 extern "C" Q_DECL_EXPORT
@@ -679,12 +681,4 @@ void ritual_set_18RCCResourceLibrary8m_noZstd(
     RCCResourceLibrary *self,
     bool value) {
   self->m_noZstd = value;
-}
-
-//  a RCCResourceLibrary::ResourceDataFileMap a ritual of RCCResourceLibrary
-//      gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_RCCResourceLibrary__RCCResourceLibrary_ResourceDataFileMap(
-    RCCResourceLibrary::ResourceDataFileMap *self) {
-  delete self;
 }

@@ -35,12 +35,6 @@ void ritual_ZN21QWindowCapturePrivate19setIgnoreDropShadowEb(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  QWindowCapturePrivate::QWindowCapturePrivate()
-extern "C" Q_DECL_EXPORT
-QWindowCapturePrivate *ritual_ZN21QWindowCapturePrivateC1Ev() {
-  return new QWindowCapturePrivate();
-}
-
 //  reads the data member QMediaCaptureSession *
 //      QWindowCapturePrivate::captureSession
 extern "C" Q_DECL_EXPORT

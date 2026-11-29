@@ -573,26 +573,27 @@ class QVkTexture(QRhiTexture):
     """
     Qt's 'VkImageView QVkTexture::perLevelImageViewForLoadStore(int level)':
     Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier
-    'aspectMaskForTextureFormat'.
+    compile apart from its file: member access into incomplete type
+    'QVulkanDeviceFunctions'.
     """
     raise NotImplementedError(
         "'QVkTexture.perLevelImageViewForLoadStore' has no cute function "
         "yet. Qt's 'VkImageView "
         "QVkTexture::perLevelImageViewForLoadStore(int level)': Qt's "
         "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier "
-        "'aspectMaskForTextureFormat'.")
+        "compile apart from its file: member access into incomplete type "
+        "'QVulkanDeviceFunctions'.")
 
   @staticmethod
   def prepareCreate(*__, **_) -> Never:
     """
     Qt's 'bool QVkTexture::prepareCreate(QSize *adjustedSize)': Qt's library
     has no name for it, and its code in Qt's source does not compile apart
-    from its file: use of undeclared identifier 'toVkTextureFormat'.
+    from its file: member access into incomplete type 'QVulkanFunctions'.
     """
     raise NotImplementedError(
         "'QVkTexture.prepareCreate' has no cute function yet. Qt's 'bool "
         "QVkTexture::prepareCreate(QSize *adjustedSize)': Qt's library has "
         "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier 'toVkTextureFormat'.")
+        "from its file: member access into incomplete type "
+        "'QVulkanFunctions'.")

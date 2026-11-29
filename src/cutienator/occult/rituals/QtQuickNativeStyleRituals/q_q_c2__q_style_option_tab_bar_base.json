@@ -2,5 +2,31 @@
   "about": [
     "Edited by hand: see the ritual file."
   ],
-  "sigils": {}
+  "sigils": {
+    "ritual_ZN4QQC222QStyleOptionTabBarBaseaSERKS0_": [
+      "address", "address", "address"
+    ],
+    "ritual_get_4QQC222QStyleOptionTabBarBase10tabBarRect": [
+      "address", "address"
+    ],
+    "ritual_set_4QQC222QStyleOptionTabBarBase10tabBarRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QQC222QStyleOptionTabBarBase15selectedTabRect": [
+      "address", "address"
+    ],
+    "ritual_set_4QQC222QStyleOptionTabBarBase15selectedTabRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QQC222QStyleOptionTabBarBase12documentMode": [
+      "bool", "address"
+    ],
+    "ritual_set_4QQC222QStyleOptionTabBarBase12documentMode": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_4QQC222QStyleOptionTabBarBase5shape": ["int", "address"],
+    "ritual_set_4QQC222QStyleOptionTabBarBase5shape": [
+      "nothing", "address", "int"
+    ]
+  }
 }

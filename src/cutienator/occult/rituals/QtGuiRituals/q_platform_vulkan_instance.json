@@ -45,17 +45,6 @@
     ],
     "ritual_own_ZN23QPlatformVulkanInstance8endFrameEP7QWindow": [
       "nothing", "address", "address"
-    ],
-    "ritual_drop_QPlatformVulkanInstance__QVulkanInfoVector_QVulkanLayer": [
-      "nothing", "address"
-    ],
-    "ritual_drop_QPlatformVulkanInstance__QVulkanInfoVector_QVulkanExtension": [
-      "nothing", "address"
-    ],
-    "ritual_drop_QPlatformVulkanInstance__VkResult": ["nothing", "address"],
-    "ritual_drop_QPlatformVulkanInstance__VkInstance": ["nothing", "address"],
-    "ritual_drop_QPlatformVulkanInstance__PFN_vkVoidFunction": [
-      "nothing", "address"
     ]
   }
 }

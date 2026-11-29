@@ -1059,13 +1059,6 @@ bool ritual_ZNK11QQmlJSScope17hasStructuredFlagEv(const QQmlJSScope *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtCore/QHash>
-#include <QtCore/QString>
-#include <QtCore/QMultiHash>
-#include <utility>
-#include <optional>
-#include <QtCore/QList>
-
 //  QQmlJSScope::QQmlJSScope(QQmlJSScope &&a0)
 extern "C" Q_DECL_EXPORT
 QQmlJSScope *ritual_ZN11QQmlJSScopeC1EOS_(QQmlJSScope *a0) {
@@ -1463,94 +1456,4 @@ void ritual_set_11QQmlJSScope26m_lineNumberInResolvedFile(
     QQmlJSScope *self,
     quint32 value) {
   self->m_lineNumberInResolvedFile = value;
-}
-
-//  a QQmlJSScope::Ptr a ritual of QQmlJSScope gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QQmlJSScope__QQmlJSScope_Ptr(QQmlJSScope::Ptr *self) {
-  delete self;
-}
-
-//  a QQmlJSScope::ConstPtr a ritual of QQmlJSScope gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QQmlJSScope__QQmlJSScope_ConstPtr(
-    QQmlJSScope::ConstPtr *self) {
-  delete self;
-}
-
-//  a QHash<QString, QQmlJSScope::JavaScriptIdentifier> a ritual of
-//      QQmlJSScope gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QQmlJSScope__QHash_QString_QQmlJSScope_JavaScriptIdentifier(
-    QHash<QString, QQmlJSScope::JavaScriptIdentifier> *self) {
-  delete self;
-}
-
-//  a QMultiHash<QString, QQmlJSMetaMethod> a ritual of QQmlJSScope gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QQmlJSScope__QMultiHash_QString_QQmlJSMetaMethod(
-    QMultiHash<QString, QQmlJSMetaMethod> *self) {
-  delete self;
-}
-
-//  a QMultiHash<QString, QQmlJSMetaPropertyBinding> a ritual of QQmlJSScope
-//      gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QQmlJSScope__QMultiHash_QString_QQmlJSMetaPropertyBinding(
-    QMultiHash<QString, QQmlJSMetaPropertyBinding> *self) {
-  delete self;
-}
-
-//  a std::pair<QMultiHash<QString,
-//      QQmlJSMetaPropertyBinding>::const_iterator, QMultiHash<QString,
-//      QQmlJSMetaPropertyBinding>::const_iterator> a ritual of QQmlJSScope
-//      gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QQmlJSScope__std_pair_QMultiHash_QString_QQmlJSMetaPropertyBinding_const_iterator_QMultiHash_QString_QQmlJSMetaPropertyBinding_const_iterator(
-    std::pair<QMultiHash<QString, QQmlJSMetaPropertyBinding>::const_iterator, QMultiHash<QString, QQmlJSMetaPropertyBinding>::const_iterator> *self) {
-  delete self;
-}
-
-//  a std::optional<QQmlJSScope::JavaScriptIdentifier> a ritual of
-//      QQmlJSScope gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QQmlJSScope__std_optional_QQmlJSScope_JavaScriptIdentifier(
-    std::optional<QQmlJSScope::JavaScriptIdentifier> *self) {
-  delete self;
-}
-
-//  a QQmlJS::ChildScopesIterator a ritual of QQmlJSScope gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QQmlJSScope__QQmlJS_ChildScopesIterator(
-    QQmlJS::ChildScopesIterator *self) {
-  delete self;
-}
-
-//  a std::optional<QString> a ritual of QQmlJSScope gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QQmlJSScope__std_optional_QString(
-    std::optional<QString> *self) {
-  delete self;
-}
-
-//  a QQmlJSScope::InlineComponentOrDocumentRootName a ritual of QQmlJSScope
-//      gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QQmlJSScope__QQmlJSScope_InlineComponentOrDocumentRootName(
-    QQmlJSScope::InlineComponentOrDocumentRootName *self) {
-  delete self;
-}
-
-//  a QList<QQmlJSScope::Ptr> a ritual of QQmlJSScope gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QQmlJSScope__QList_QQmlJSScope_Ptr(
-    QList<QQmlJSScope::Ptr> *self) {
-  delete self;
-}
-
-//  a QList<QQmlJSScope::ConstPtr> a ritual of QQmlJSScope gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QQmlJSScope__QList_QQmlJSScope_ConstPtr(
-    QList<QQmlJSScope::ConstPtr> *self) {
-  delete self;
 }

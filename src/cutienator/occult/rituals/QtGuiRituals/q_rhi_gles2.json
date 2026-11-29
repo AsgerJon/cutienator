@@ -336,9 +336,6 @@
     "ritual_get_9QRhiGles27frameNo": ["unsigned int", "address"],
     "ritual_set_9QRhiGles27frameNo": ["nothing", "address", "unsigned int"],
     "ritual_get_9QRhiGles212releaseQueue": ["address", "address"],
-    "ritual_set_9QRhiGles212releaseQueue": ["nothing", "address", "address"],
-    "ritual_drop_QRhiGles2__std_optional_QShaderVersion": [
-      "nothing", "address"
-    ]
+    "ritual_set_9QRhiGles212releaseQueue": ["nothing", "address", "address"]
   }
 }

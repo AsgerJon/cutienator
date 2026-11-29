@@ -100,11 +100,11 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
   What has no ritual
   ------------------
 
-  19 of the 54 functions Qt declares: 5 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 4 leans on
-  'QNetworkReplyPrivate; 4 leans on 'QNetworkReplyHttpImplPrivate; 3 leans on
-  'QNetworkReplyHttpImpl; 2 leans on 'QNetworkAccessAuthenticationManager; 1
-  leans on 'QNetworkHeadersPrivate.
+  19 of the 54 functions Qt declares: 4 leans on 'QHttpThreadDelegate; 4
+  leans on 'QNetworkReplyPrivate; 3 leans on 'QNetworkHeadersPrivate; 3 leans
+  on 'QNetworkReplyHttpImpl; 2 Qt's library has no name for it, and its code
+  in Qt's source does not compile apart from its file; 2 leans on
+  'QNetworkAccessCache; 1 leans on 'QNetworkReplyHttpImplPrivate.
 
   What to expect
   --------------
@@ -1690,17 +1690,16 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
   def _q_startOperation(*__, **_) -> Never:
     """
     Qt's 'void QNetworkReplyHttpImplPrivate::_q_startOperation()': leans on
-    'QNetworkReplyHttpImplPrivate::postRequest(QNetworkRequest const&)',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    'QHttpThreadDelegate::requestSent()', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QNetworkReplyHttpImplPrivate._q_startOperation' has no cute "
         "function yet. Qt's 'void "
         "QNetworkReplyHttpImplPrivate::_q_startOperation()': leans on "
-        "'QNetworkReplyHttpImplPrivate::postRequest(QNetworkRequest "
-        "const&)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
+        "'QHttpThreadDelegate::requestSent()', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def _q_transferTimedOut(*__, **_) -> Never:
@@ -1757,35 +1756,33 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
   def followRedirect(*__, **_) -> Never:
     """
     Qt's 'void QNetworkReplyHttpImplPrivate::followRedirect()': leans on
-    'QNetworkReplyHttpImplPrivate::postRequest(QNetworkRequest const&)',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    'QHttpThreadDelegate::requestSent()', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QNetworkReplyHttpImplPrivate.followRedirect' has no cute function "
         "yet. Qt's 'void QNetworkReplyHttpImplPrivate::followRedirect()': "
-        "leans on "
-        "'QNetworkReplyHttpImplPrivate::postRequest(QNetworkRequest "
-        "const&)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
+        "leans on 'QHttpThreadDelegate::requestSent()', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   @staticmethod
   def httpAuthenticationRequired(*__, **_) -> Never:
     """
     Qt's 'void QNetworkReplyHttpImplPrivate::httpAuthenticationRequired(const
     QHttpNetworkRequest &request, QAuthenticator *auth)': leans on
-    'QNetworkAccessAuthenticationManager::cacheCredentials(QUrl const&,
-    QAuthenticator const*)', which Qt's source does not mark for use from
-    outside Qt and has no code for that could be taken.
+    'QNetworkAccessCache::releaseEntry(QByteArray const&)', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'QNetworkReplyHttpImplPrivate.httpAuthenticationRequired' has no "
         "cute function yet. Qt's 'void "
         "QNetworkReplyHttpImplPrivate::httpAuthenticationRequired(const "
         "QHttpNetworkRequest &request, QAuthenticator *auth)': leans on "
-        "'QNetworkAccessAuthenticationManager::cacheCredentials(QUrl "
-        "const&, QAuthenticator const*)', which Qt's source does not mark "
-        "for use from outside Qt and has no code for that could be taken.")
+        "'QNetworkAccessCache::releaseEntry(QByteArray const&)', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def initCacheSaveDevice(*__, **_) -> Never:
@@ -1827,33 +1824,32 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
     """
     Qt's 'void QNetworkReplyHttpImplPrivate::onRedirected(const QUrl
     &redirectUrl, int httpStatus, int maxRedirectsRemainig)': leans on
-    'QNetworkReplyHttpImplPrivate::postRequest(QNetworkRequest const&)',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    'QHttpThreadDelegate::requestSent()', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QNetworkReplyHttpImplPrivate.onRedirected' has no cute function "
         "yet. Qt's 'void QNetworkReplyHttpImplPrivate::onRedirected(const "
         "QUrl &redirectUrl, int httpStatus, int maxRedirectsRemainig)': "
-        "leans on "
-        "'QNetworkReplyHttpImplPrivate::postRequest(QNetworkRequest "
-        "const&)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
+        "leans on 'QHttpThreadDelegate::requestSent()', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   @staticmethod
   def postRequest(*__, **_) -> Never:
     """
     Qt's 'void QNetworkReplyHttpImplPrivate::postRequest(const
-    QNetworkRequest &newHttpRequest)': Qt's library has no name for it, and
-    its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'bytesEqualPrefix'.
+    QNetworkRequest &newHttpRequest)': leans on
+    'QHttpThreadDelegate::requestSent()', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QNetworkReplyHttpImplPrivate.postRequest' has no cute function "
         "yet. Qt's 'void QNetworkReplyHttpImplPrivate::postRequest(const "
-        "QNetworkRequest &newHttpRequest)': Qt's library has no name for "
-        "it, and its code in Qt's source does not compile apart from its "
-        "file: use of undeclared identifier 'bytesEqualPrefix'.")
+        "QNetworkRequest &newHttpRequest)': leans on "
+        "'QHttpThreadDelegate::requestSent()', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   @staticmethod
   def proxyAuthenticationRequired(*__, **_) -> Never:
@@ -1861,19 +1857,18 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
     Qt's 'void
     QNetworkReplyHttpImplPrivate::proxyAuthenticationRequired(const
     QNetworkProxy &proxy, QAuthenticator *auth)': leans on
-    'QNetworkAccessAuthenticationManager::cacheProxyCredentials(QNetworkProxy
-    const&, QAuthenticator const*)', which Qt's source does not mark for use
-    from outside Qt and has no code for that could be taken.
+    'QNetworkAccessCache::releaseEntry(QByteArray const&)', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'QNetworkReplyHttpImplPrivate.proxyAuthenticationRequired' has no "
         "cute function yet. Qt's 'void "
         "QNetworkReplyHttpImplPrivate::proxyAuthenticationRequired(const "
         "QNetworkProxy &proxy, QAuthenticator *auth)': leans on "
-        "'QNetworkAccessAuthenticationManager::cacheProxyCredentials(QNetwor"
-        "kProxy const&, QAuthenticator const*)', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
+        "'QNetworkAccessCache::releaseEntry(QByteArray const&)', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def replyDownloadData(*__, **_) -> Never:
@@ -1896,9 +1891,10 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
     """
     Qt's 'void QNetworkReplyHttpImplPrivate::replyDownloadMetaData(const
     QHttpHeaders &a0, int a1, const QString &a2, bool a3,
-    QSharedPointer<char> a4, qint64 a5, qint64 a6, bool a7, bool a8)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'locationHeader'.
+    QSharedPointer<char> a4, qint64 a5, qint64 a6, bool a7, bool a8)': leans
+    on 'QNetworkHeadersPrivate::setHeaders(QHttpHeaders&&)', which Qt's
+    source does not mark for use from outside Qt and has no code for that
+    could be taken.
     """
     raise NotImplementedError(
         "'QNetworkReplyHttpImplPrivate.replyDownloadMetaData' has no cute "
@@ -1906,9 +1902,9 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
         "QNetworkReplyHttpImplPrivate::replyDownloadMetaData(const "
         "QHttpHeaders &a0, int a1, const QString &a2, bool a3, "
         "QSharedPointer<char> a4, qint64 a5, qint64 a6, bool a7, bool a8)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'locationHeader'.")
+        "leans on 'QNetworkHeadersPrivate::setHeaders(QHttpHeaders&&)', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   @staticmethod
   def replyDownloadProgressSlot(*__, **_) -> Never:
@@ -1944,17 +1940,19 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
   def sendCacheContents(*__, **_) -> Never:
     """
     Qt's 'bool QNetworkReplyHttpImplPrivate::sendCacheContents(const
-    QNetworkCacheMetaData &metaData)': Qt's library has no name for it, and
-    its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'locationHeader'.
+    QNetworkCacheMetaData &metaData)': leans on
+    'QNetworkHeadersPrivate::setHeaders(QHttpHeaders&&)', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'QNetworkReplyHttpImplPrivate.sendCacheContents' has no cute "
         "function yet. Qt's 'bool "
         "QNetworkReplyHttpImplPrivate::sendCacheContents(const "
-        "QNetworkCacheMetaData &metaData)': Qt's library has no name for "
-        "it, and its code in Qt's source does not compile apart from its "
-        "file: use of undeclared identifier 'locationHeader'.")
+        "QNetworkCacheMetaData &metaData)': leans on "
+        "'QNetworkHeadersPrivate::setHeaders(QHttpHeaders&&)', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   @staticmethod
   def setupTransferTimeout(*__, **_) -> Never:

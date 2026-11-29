@@ -71,9 +71,6 @@
     ],
     "ritual_set_23QVkRenderPassDescriptor19lastActiveFrameSlot": [
       "nothing", "address", "int"
-    ],
-    "ritual_drop_QVkRenderPassDescriptor__QVector_quint32": [
-      "nothing", "address"
     ]
   }
 }

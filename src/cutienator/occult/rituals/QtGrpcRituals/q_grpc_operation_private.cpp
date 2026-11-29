@@ -157,6 +157,20 @@ void ritual_drop_QGrpcOperationPrivate__std_optional_QByteArray(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qtgrpc/src/grpc/qgrpcoperation.cpp, line 22, as _ZN21QGrpcOperationPrivateD1Ev
+inline QGrpcOperationPrivate::~QGrpcOperationPrivate()
+    = default;
+
+//  -----------------------------------------------------------------------
+
 //  QGrpcOperationPrivate::QGrpcOperationPrivate()
 extern "C" Q_DECL_EXPORT
 QGrpcOperationPrivate *ritual_ZN21QGrpcOperationPrivateC1Ev() {

@@ -144,17 +144,14 @@ class Sphere(Qt3DRender.RayCasting.BoundingSphere):
   @m_center.GET
   def _getM_center(self) -> QVector3D:
     """
-    Reads Qt's data member 'Vector3D Qt3DRender::Render::Sphere::m_center' in
-    place: what it gives stands for the member itself, and a change made
-    through it changes this Qt3DRender::Render::Sphere. It keeps this object
-    alive while it is held.
+    Reads Qt's data member 'Vector3D Qt3DRender::Render::Sphere::m_center'.
     """
     #  reads the data member Vector3D Qt3DRender::Render::Sphere::m_center
     address = self.uglySide.call(
         'ritual_get_10Qt3DRender6Render6Sphere8m_center',
     )
     from ..QtGui import QVector3D
-    return QVector3D._cuteInside(address, self)
+    return QVector3D._cuteOwning(address)
 
   @m_radius.GET
   def _getM_radius(self) -> float:

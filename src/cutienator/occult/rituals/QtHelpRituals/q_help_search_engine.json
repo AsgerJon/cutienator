@@ -57,9 +57,6 @@
     ],
     "ritual_take_QHelpSearchEngine": ["bool", "address", "chars", "address"],
     "ritual_get_17QHelpSearchEngine1d": ["address", "address"],
-    "ritual_set_17QHelpSearchEngine1d": ["nothing", "address", "address"],
-    "ritual_drop_QHelpSearchEngine__QList_QHelpSearchEngine_SearchHit": [
-      "nothing", "address"
-    ]
+    "ritual_set_17QHelpSearchEngine1d": ["nothing", "address", "address"]
   }
 }

@@ -23,9 +23,6 @@
     ],
     "ritual_ZN17QFileSystemEngineD1Ev": ["nothing", "address"],
     "ritual_ZN17QFileSystemEngineC1Ev": ["address"],
-    "ritual_ZN17QFileSystemEngineC1ERKS_": ["address", "address"],
-    "ritual_drop_QFileSystemEngine__std_unique_ptr_QAbstractFileEngine": [
-      "nothing", "address"
-    ]
+    "ritual_ZN17QFileSystemEngineC1ERKS_": ["address", "address"]
   }
 }

@@ -2,5 +2,13 @@
   "about": [
     "Edited by hand: see the ritual file."
   ],
-  "sigils": {}
+  "sigils": {
+    "ritual_ZN4QQC220QStyleOptionSizeGripaSERKS0_": [
+      "address", "address", "address"
+    ],
+    "ritual_get_4QQC220QStyleOptionSizeGrip6corner": ["int", "address"],
+    "ritual_set_4QQC220QStyleOptionSizeGrip6corner": [
+      "nothing", "address", "int"
+    ]
+  }
 }

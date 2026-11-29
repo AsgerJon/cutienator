@@ -39,9 +39,9 @@ class QThreadPipe(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QThreadPipe that has a ritual and that Python can
-  call so far, 1 name in all: 'wakeUp'. It can be made from Python, in 2
-  ways; see '__init__'. The data members of Qt's QThreadPipe that Python can
-  read are attributes, 1 in all: 'wakeUps'; see the section 'NAMESPACE'.
+  call so far, 2 names in all: 'init', 'wakeUp'. It can be made from Python,
+  in 2 ways; see '__init__'. The data members of Qt's QThreadPipe that Python
+  can read are attributes, 1 in all: 'wakeUps'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,12 +50,8 @@ class QThreadPipe(CuteMixin, metaclass=MetaCute):
     C++ QThreadPipe by it, and has no other use for it.
   - Qt's 'pollfd QThreadPipe::prepare() const': gives a type Python has no
     way to take yet.
-
-  What has no ritual
-  ------------------
-
-  2 of the 7 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
+  - Qt's 'int QThreadPipe::check(const pollfd &pfd)': names 'pollfd', which
+    has no cute class yet.
 
   What to expect
   --------------
@@ -70,8 +66,8 @@ class QThreadPipe(CuteMixin, metaclass=MetaCute):
   - A function giving a QThreadPipe back gives a copy the ritual made for
     Python, in a new cute QThreadPipe.
   - Each name of Qt's QThreadPipe that has no cute function yet, 'check',
-    'init', 'prepare', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'prepare', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -214,6 +210,15 @@ class QThreadPipe(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def init(self) -> bool:
+    """
+    Calls Qt's 'bool QThreadPipe::init()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qthreadpipe.html#init
+    """
+    #  bool QThreadPipe::init()
+    return self.uglySide.call('ritual_ZN11QThreadPipe4initEv')
+
   def wakeUp(self) -> None:
     """
     Calls Qt's 'void QThreadPipe::wakeUp()'.
@@ -226,28 +231,13 @@ class QThreadPipe(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def check(*__, **_) -> Never:
     """
-    Qt's 'int QThreadPipe::check(const pollfd &pfd)': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: use of undeclared identifier 'UsingEventfd'.
+    Qt's 'int QThreadPipe::check(const pollfd &pfd)': names 'pollfd', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QThreadPipe.check' has no cute function yet. Qt's 'int "
-        "QThreadPipe::check(const pollfd &pfd)': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: use of undeclared identifier 'UsingEventfd'.")
-
-  @staticmethod
-  def init(*__, **_) -> Never:
-    """
-    Qt's 'bool QThreadPipe::init()': Qt's library has no name for it, and its
-    code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'UsingEventfd'.
-    """
-    raise NotImplementedError(
-        "'QThreadPipe.init' has no cute function yet. Qt's 'bool "
-        "QThreadPipe::init()': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'UsingEventfd'.")
+        "QThreadPipe::check(const pollfd &pfd)': names 'pollfd', which has "
+        "no cute class yet.")
 
   @staticmethod
   def prepare(*__, **_) -> Never:

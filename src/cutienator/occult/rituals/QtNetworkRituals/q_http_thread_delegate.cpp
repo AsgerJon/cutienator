@@ -1250,6 +1250,30 @@ bool ritual_take_QHttpThreadDelegate(
 #include <QtNetwork/qhttp2configuration.h>
 #include <QtNetwork/6.12.0/QtNetwork/private/qtcpkeepaliveconfiguration_p.h>
 
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from src/network/access/qhttpnetworkrequest.cpp, line 279, as _ZN19QHttpNetworkRequestaSERKS_
+inline QHttpNetworkRequest &QHttpNetworkRequest::operator=(const QHttpNetworkRequest &other)
+{
+    QHttpNetworkHeader::operator=(other);
+    d = other.d;
+    return *this;
+}
+
+//  from src/network/access/qhttpnetworkrequest.cpp, line 45, as _ZN26QHttpNetworkRequestPrivateD1Ev
+inline QHttpNetworkRequestPrivate::~QHttpNetworkRequestPrivate()
+{
+}
+
+//  -----------------------------------------------------------------------
+
 //  reads the data member bool QHttpThreadDelegate::ssl
 extern "C" Q_DECL_EXPORT
 bool ritual_get_19QHttpThreadDelegate3ssl(QHttpThreadDelegate *self) {

@@ -12,6 +12,7 @@ QRhiGles2 binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -29,10 +30,11 @@ from . import QRhiRenderBuffer, QRhiSampler, QRhiTexture
 from . import QRhiTextureRenderTarget, QShader, QShaderDescription
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QSize
-  from . import QColor, QGles2CommandBuffer, QMatrix4x4, QRhiComputePipeline
+  from . import QColor, QGles2CommandBuffer, QGles2GraphicsPipeline
+  from . import QGles2RenderTargetData, QMatrix4x4, QRhiComputePipeline
   from . import QRhiDepthStencilClearValue, QRhiDriverInfo
   from . import QRhiGraphicsPipeline, QRhiNativeHandles, QRhiRenderTarget
   from . import QRhiResourceUpdateBatch, QRhiScissor
@@ -47,6 +49,7 @@ else:
   QByteArray = WAIT['QByteArray']
   QColor = WAIT['QColor']
   QGles2CommandBuffer = WAIT['QGles2CommandBuffer']
+  QGles2GraphicsPipeline = WAIT['QGles2GraphicsPipeline']
   QRhiComputePipeline = WAIT['QRhiComputePipeline']
   QRhiDepthStencilClearValue = WAIT['QRhiDepthStencilClearValue']
   QRhiGraphicsPipeline = WAIT['QRhiGraphicsPipeline']
@@ -54,11 +57,13 @@ else:
   QRhiRenderTarget = WAIT['QRhiRenderTarget']
   QRhiResourceUpdateBatch = WAIT['QRhiResourceUpdateBatch']
   QRhiScissor = WAIT['QRhiScissor']
+  QRhiShaderResourceBindings = WAIT['QRhiShaderResourceBindings']
   QRhiSwapChain = WAIT['QRhiSwapChain']
   QRhiTextureRenderTargetDescription = WAIT['QRhiTextureRenderTargetDescription']
   QRhiTextureSubresourceUploadDescription = WAIT['QRhiTextureSubresourceUploadDescription']
   QRhiViewport = WAIT['QRhiViewport']
   QSize = WAIT['QSize']
+  QSurface = WAIT['QSurface']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -77,7 +82,7 @@ class QRhiGles2(QRhiImplementation):
   -----------
 
   Every function of Qt's QRhiGles2 that has a ritual and that Python can call
-  so far, 70 names in all: 'create', 'destroy', 'createGraphicsPipeline',
+  so far, 76 names in all: 'create', 'destroy', 'createGraphicsPipeline',
   'createComputePipeline', 'createShaderResourceBindings', 'createBuffer',
   'createRenderBuffer', 'createTexture', 'createSampler',
   'createTextureRenderTarget', 'createShadingRateMap', 'createSwapChain',
@@ -93,19 +98,22 @@ class QRhiGles2(QRhiImplementation):
   'isTextureFormatSupported', 'isFeatureSupported', 'resourceLimit',
   'driverInfo', 'statistics', 'makeThreadLocalNativeContextCurrent',
   'setQueueSubmitParams', 'releaseCachedResources', 'isDeviceLost',
-  'pipelineCacheData', 'setPipelineCacheData', 'evaluateFallbackSurface',
-  'executeDeferredReleases', 'trackedBufferBarrier', 'trackedImageBarrier',
-  'enqueueSubresUpload', 'enqueueResourceUpdates', 'trackedRegisterBuffer',
-  'enqueueBarriersForPass', 'glslVersionsToTry', 'linkProgram',
-  'sanityCheckVertexFragmentInterface', 'isProgramBinaryDiskCacheEnabled',
-  'trySaveToPipelineCache'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  QRhiGles2 that Python can read are attributes, 16 in all: 'rhiFlags',
-  'ctx', 'importedContext', 'requestedFormat', 'fallbackSurface',
-  'maybeShareContext', 'needsMakeCurrentDueToSwap', 'f', 'vao',
-  'currentSwapChain', 'supportedSampleCountList', 'nativeHandlesStruct',
-  'driverInfoStruct', 'contextLost', 'frameNo', 'releaseQueue'; see the
-  section 'NAMESPACE'.
+  'pipelineCacheData', 'setPipelineCacheData', 'ensureContext',
+  'evaluateFallbackSurface', 'executeDeferredReleases',
+  'trackedBufferBarrier', 'trackedImageBarrier', 'enqueueSubresUpload',
+  'enqueueResourceUpdates', 'trackedRegisterBuffer',
+  'trackedRegisterTexture', 'executeCommandBuffer',
+  'executeBindGraphicsPipeline', 'bindShaderResources',
+  'enqueueBindFramebuffer', 'enqueueBarriersForPass', 'glslVersionsToTry',
+  'linkProgram', 'sanityCheckVertexFragmentInterface',
+  'isProgramBinaryDiskCacheEnabled', 'trySaveToPipelineCache'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back. The data members of Qt's QRhiGles2 that Python can read are
+  attributes, 16 in all: 'rhiFlags', 'ctx', 'importedContext',
+  'requestedFormat', 'fallbackSurface', 'maybeShareContext',
+  'needsMakeCurrentDueToSwap', 'f', 'vao', 'currentSwapChain',
+  'supportedSampleCountList', 'nativeHandlesStruct', 'driverInfoStruct',
+  'contextLost', 'frameNo', 'releaseQueue'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -211,10 +219,11 @@ class QRhiGles2(QRhiImplementation):
   What has no ritual
   ------------------
 
-  11 of the 94 functions Qt declares: 7 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 cannot be
-  called and cannot be called through the meta-object and cannot be copied; 2
-  leans on 'QRhiGles2.
+  5 of the 94 functions Qt declares: 2 cannot be called and cannot be called
+  through the meta-object and cannot be copied; 2 Qt's library has no name
+  for it, and its code in Qt's source does not compile apart from its file; 1
+  leans on 'QRHI_LOG_INFO()', which Qt's source does not mark for use from
+  outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -227,11 +236,9 @@ class QRhiGles2(QRhiImplementation):
     is as in C++.
   - Python never removes the C++ QRhiGles2.
   - Each name of Qt's QRhiGles2 that has no cute function yet, '__init__',
-    'bindCombinedSampler', 'bindShaderResources', 'commonGlslEsVersion',
-    'compileShader', 'enqueueBindFramebuffer', 'ensureContext',
-    'executeBindGraphicsPipeline', 'executeCommandBuffer',
+    'bindCombinedSampler', 'commonGlslEsVersion', 'compileShader',
     'gatherGeneratedSamplers', 'gatherSamplers', 'gatherUniforms',
-    'registerUniformIfActive', 'shaderSource', 'trackedRegisterTexture',
+    'registerUniformIfActive', 'shaderSource',
     'tryLoadFromDiskOrPipelineCache', 'trySaveToDiskCache', holds a function
     that raises 'NotImplementedError', and its docstring says why.
   """
@@ -3674,11 +3681,14 @@ class QRhiGles2(QRhiImplementation):
     """
     #  bool QRhiGles2::isTextureFormatSupported(QRhiTexture::Format format,
     #      QRhiTexture::Flags flags) const
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZNK9QRhiGles224isTextureFormatSupportedEN11QRhiTexture6Form'
-        'atE6QFlagsINS0_4FlagEE',
-        format.value, flags.value,
-    )
+        'atE6QFlagsINS0_4FlagEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK9QRhiGles224isTextureFormatSupportedEN11QRhiTextur'
+          'e6FormatE6QFlagsINS0_4FlagEE')
+    return self.uglySide.call(ritual, format.value, flags.value)
 
   @overload(QRhi.Feature)
   def isFeatureSupported(self, feature: QRhi.Feature) -> bool:
@@ -3752,6 +3762,28 @@ class QRhiGles2(QRhiImplementation):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK9QRhiGles212isDeviceLostEv'
     return self.uglySide.call(ritual)
+
+  @overload()
+  @overload(QSurface)
+  @overload(NoneType)
+  def ensureContext(self, surface: Optional[QSurface] = None) -> bool:
+    """
+    Calls Qt's 'bool QRhiGles2::ensureContext(QSurface *surface) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhigles2.html#ensureContext
+
+    Parameters
+    ----------
+
+    surface : Optional[QSurface]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  bool QRhiGles2::ensureContext(QSurface *surface) const
+    return self.uglySide.call(
+        'ritual_ZNK9QRhiGles213ensureContextEP8QSurface',
+        self._addressOf(surface, 'QSurface'),
+    )
 
   def evaluateFallbackSurface(self) -> Optional[QSurface]:
     """
@@ -4332,17 +4364,16 @@ class QRhiGles2(QRhiImplementation):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QRhiGles2::QRhiGles2(QRhiGles2InitParams *params,
-    QRhiGles2NativeHandles *importDevice)': leans on
-    'QRhiGles2::endExternal(QRhiCommandBuffer*)', which Qt's source does not
-    mark for use from outside Qt and has no code for that could be taken.
+    QRhiGles2NativeHandles *importDevice)': leans on 'QRHI_LOG_INFO()', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'QRhiGles2.__init__' has no cute function yet. Qt's "
         "'QRhiGles2::QRhiGles2(QRhiGles2InitParams *params, "
         "QRhiGles2NativeHandles *importDevice)': leans on "
-        "'QRhiGles2::endExternal(QRhiCommandBuffer*)', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
+        "'QRHI_LOG_INFO()', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4672,9 +4703,15 @@ class QRhiGles2(QRhiImplementation):
     #      QRhiSampler::Filter minFilter, QRhiSampler::Filter mipmapMode,
     #      QRhiSampler::AddressMode u, QRhiSampler::AddressMode v,
     #      QRhiSampler::AddressMode w)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN9QRhiGles213createSamplerEN11QRhiSampler6FilterES1_S1_NS0'
-        '_11AddressModeES2_S2_',
+        '_11AddressModeES2_S2_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN9QRhiGles213createSamplerEN11QRhiSampler6FilterES1_'
+          'S1_NS0_11AddressModeES2_S2_')
+    address = self.uglySide.call(
+        ritual,
         magFilter.value, minFilter.value, mipmapMode.value, u.value, v.value,
         w.value,
     )
@@ -4804,10 +4841,15 @@ class QRhiGles2(QRhiImplementation):
     """
     #  QRhi::FrameOpResult QRhiGles2::endFrame(QRhiSwapChain *swapChain,
     #      QRhi::EndFrameFlags flags)
-    return QRhi.FrameOpResult(self.uglySide.call(
+    ritual = (
         'ritual_ZN9QRhiGles28endFrameEP13QRhiSwapChain6QFlagsIN4QRhi12EndFr'
-        'ameFlagEE',
-        self._addressOf(swapChain), flags.value,
+        'ameFlagEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN9QRhiGles28endFrameEP13QRhiSwapChain6QFlagsIN4QRhi1'
+          '2EndFrameFlagEE')
+    return QRhi.FrameOpResult(self.uglySide.call(
+        ritual, self._addressOf(swapChain), flags.value,
     ))
 
   @overload(QRhi.EndFrameFlags)
@@ -4837,11 +4879,14 @@ class QRhiGles2(QRhiImplementation):
     """
     #  QRhi::FrameOpResult QRhiGles2::endOffscreenFrame(QRhi::EndFrameFlags
     #      flags)
-    return QRhi.FrameOpResult(self.uglySide.call(
+    ritual = (
         'ritual_ZN9QRhiGles217endOffscreenFrameE6QFlagsIN4QRhi12EndFrameFla'
-        'gEE',
-        flags.value,
-    ))
+        'gEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN9QRhiGles217endOffscreenFrameE6QFlagsIN4QRhi12EndFr'
+          'ameFlagEE')
+    return QRhi.FrameOpResult(self.uglySide.call(ritual, flags.value))
 
   def finish(self) -> QRhi.FrameOpResult:
     """
@@ -4858,9 +4903,10 @@ class QRhiGles2(QRhiImplementation):
       'QRhi.FrameOpResult(number)' gives.
     """
     #  QRhi::FrameOpResult QRhiGles2::finish()
-    return QRhi.FrameOpResult(self.uglySide.call(
-        'ritual_ZN9QRhiGles26finishEv',
-    ))
+    ritual = 'ritual_ZN9QRhiGles26finishEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN9QRhiGles26finishEv'
+    return QRhi.FrameOpResult(self.uglySide.call(ritual))
 
   @overload(QRhiCommandBuffer, QRhiResourceUpdateBatch)
   @overload(QRhiCommandBuffer, NoneType)
@@ -4982,10 +5028,17 @@ class QRhiGles2(QRhiImplementation):
     #      const QColor &colorClearValue, const QRhiDepthStencilClearValue
     #      &depthStencilClearValue, QRhiResourceUpdateBatch *resourceUpdates,
     #      QRhiCommandBuffer::BeginPassFlags flags)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN9QRhiGles29beginPassEP17QRhiCommandBufferP16QRhiRenderTar'
         'getRK6QColorRK26QRhiDepthStencilClearValueP23QRhiResourceUpdateBat'
-        'ch6QFlagsINS0_13BeginPassFlagEE',
+        'ch6QFlagsINS0_13BeginPassFlagEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN9QRhiGles29beginPassEP17QRhiCommandBufferP16QRhiRen'
+          'derTargetRK6QColorRK26QRhiDepthStencilClearValueP23QRhiResourceU'
+          'pdateBatch6QFlagsINS0_13BeginPassFlagEE')
+    self.uglySide.call(
+        ritual,
         self._addressOf(cb), self._addressOf(rt),
         self._valueOf(colorClearValue),
         self._valueOf(depthStencilClearValue),
@@ -5454,10 +5507,10 @@ class QRhiGles2(QRhiImplementation):
       Passed on as it is.
     """
     #  void QRhiGles2::dispatch(QRhiCommandBuffer *cb, int x, int y, int z)
-    self.uglySide.call(
-        'ritual_ZN9QRhiGles28dispatchEP17QRhiCommandBufferiii',
-        self._addressOf(cb), x, y, z,
-    )
+    ritual = 'ritual_ZN9QRhiGles28dispatchEP17QRhiCommandBufferiii'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN9QRhiGles28dispatchEP17QRhiCommandBufferiii'
+    self.uglySide.call(ritual, self._addressOf(cb), x, y, z)
 
   @overload(QRhiCommandBuffer)
   @overload(NoneType)
@@ -5532,10 +5585,10 @@ class QRhiGles2(QRhiImplementation):
       object.
     """
     #  void QRhiGles2::beginExternal(QRhiCommandBuffer *cb)
-    self.uglySide.call(
-        'ritual_ZN9QRhiGles213beginExternalEP17QRhiCommandBuffer',
-        self._addressOf(cb),
-    )
+    ritual = 'ritual_ZN9QRhiGles213beginExternalEP17QRhiCommandBuffer'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN9QRhiGles213beginExternalEP17QRhiCommandBuffer'
+    self.uglySide.call(ritual, self._addressOf(cb))
 
   @overload(QRhiCommandBuffer)
   @overload(NoneType)
@@ -5553,10 +5606,10 @@ class QRhiGles2(QRhiImplementation):
       object.
     """
     #  void QRhiGles2::endExternal(QRhiCommandBuffer *cb)
-    self.uglySide.call(
-        'ritual_ZN9QRhiGles211endExternalEP17QRhiCommandBuffer',
-        self._addressOf(cb),
-    )
+    ritual = 'ritual_ZN9QRhiGles211endExternalEP17QRhiCommandBuffer'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN9QRhiGles211endExternalEP17QRhiCommandBuffer'
+    self.uglySide.call(ritual, self._addressOf(cb))
 
   @overload(QRhiCommandBuffer)
   @overload(NoneType)
@@ -5643,7 +5696,10 @@ class QRhiGles2(QRhiImplementation):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QRhiGles2::pipelineCacheData()
-    address = self.uglySide.call('ritual_ZN9QRhiGles217pipelineCacheDataEv')
+    ritual = 'ritual_ZN9QRhiGles217pipelineCacheDataEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN9QRhiGles217pipelineCacheDataEv'
+    address = self.uglySide.call(ritual)
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -5892,6 +5948,286 @@ class QRhiGles2(QRhiImplementation):
         stage.value,
     )
 
+  @overload(
+      QRhiPassResourceTracker, QGles2Texture,
+      QRhiPassResourceTracker.TextureAccess,
+      QRhiPassResourceTracker.TextureStage,
+  )
+  @overload(
+      QRhiPassResourceTracker, NoneType,
+      QRhiPassResourceTracker.TextureAccess,
+      QRhiPassResourceTracker.TextureStage,
+  )
+  @overload(
+      NoneType, QGles2Texture, QRhiPassResourceTracker.TextureAccess,
+      QRhiPassResourceTracker.TextureStage,
+  )
+  @overload(
+      NoneType, NoneType, QRhiPassResourceTracker.TextureAccess,
+      QRhiPassResourceTracker.TextureStage,
+  )
+  def trackedRegisterTexture(
+      self,
+      passResTracker: Optional[QRhiPassResourceTracker],
+      texD: Optional[QGles2Texture],
+      access: QRhiPassResourceTracker.TextureAccess,
+      stage: QRhiPassResourceTracker.TextureStage,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QRhiGles2::trackedRegisterTexture(QRhiPassResourceTracker
+    *passResTracker, QGles2Texture *texD,
+    QRhiPassResourceTracker::TextureAccess access,
+    QRhiPassResourceTracker::TextureStage stage)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhigles2.html#trackedRegisterTexture
+
+    Parameters
+    ----------
+
+    passResTracker : Optional[QRhiPassResourceTracker]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    texD : Optional[QGles2Texture]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    access : QRhiPassResourceTracker.TextureAccess
+      Passed on as its number.
+
+    stage : QRhiPassResourceTracker.TextureStage
+      Passed on as its number.
+    """
+    #  void QRhiGles2::trackedRegisterTexture(QRhiPassResourceTracker
+    #      *passResTracker, QGles2Texture *texD,
+    #      QRhiPassResourceTracker::TextureAccess access,
+    #      QRhiPassResourceTracker::TextureStage stage)
+    self.uglySide.call(
+        'ritual_ZN9QRhiGles222trackedRegisterTextureEP23QRhiPassResourceTra'
+        'ckerP13QGles2TextureNS0_13TextureAccessENS0_12TextureStageE',
+        self._addressOf(passResTracker), self._addressOf(texD), access.value,
+        stage.value,
+    )
+
+  @overload(QRhiCommandBuffer)
+  @overload(NoneType)
+  def executeCommandBuffer(self, cb: Optional[QRhiCommandBuffer]) -> None:
+    """
+    Calls Qt's 'void QRhiGles2::executeCommandBuffer(QRhiCommandBuffer *cb)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhigles2.html#executeCommandBuffer
+
+    Parameters
+    ----------
+
+    cb : Optional[QRhiCommandBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QRhiGles2::executeCommandBuffer(QRhiCommandBuffer *cb)
+    self.uglySide.call(
+        'ritual_ZN9QRhiGles220executeCommandBufferEP17QRhiCommandBuffer',
+        self._addressOf(cb),
+    )
+
+  @overload(QGles2CommandBuffer, QGles2GraphicsPipeline)
+  @overload(QGles2CommandBuffer, NoneType)
+  @overload(NoneType, QGles2GraphicsPipeline)
+  @overload(NoneType, NoneType)
+  def executeBindGraphicsPipeline(
+      self,
+      cbD: Optional[QGles2CommandBuffer],
+      psD: Optional[QGles2GraphicsPipeline],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QRhiGles2::executeBindGraphicsPipeline(QGles2CommandBuffer *cbD,
+    QGles2GraphicsPipeline *psD)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhigles2.html#executeBindGraphicsPipeline
+
+    Parameters
+    ----------
+
+    cbD : Optional[QGles2CommandBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    psD : Optional[QGles2GraphicsPipeline]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QRhiGles2::executeBindGraphicsPipeline(QGles2CommandBuffer *cbD,
+    #      QGles2GraphicsPipeline *psD)
+    self.uglySide.call(
+        'ritual_ZN9QRhiGles227executeBindGraphicsPipelineEP19QGles2CommandB'
+        'ufferP22QGles2GraphicsPipeline',
+        self._addressOf(cbD), self._addressOf(psD),
+    )
+
+  @overload(
+      QGles2CommandBuffer, QRhiGraphicsPipeline, QRhiComputePipeline,
+      QRhiShaderResourceBindings, list, int,
+  )
+  @overload(
+      QGles2CommandBuffer, QRhiGraphicsPipeline, QRhiComputePipeline,
+      NoneType, list, int,
+  )
+  @overload(
+      QGles2CommandBuffer, QRhiGraphicsPipeline, NoneType,
+      QRhiShaderResourceBindings, list, int,
+  )
+  @overload(
+      QGles2CommandBuffer, QRhiGraphicsPipeline, NoneType, NoneType, list,
+      int,
+  )
+  @overload(
+      QGles2CommandBuffer, NoneType, QRhiComputePipeline,
+      QRhiShaderResourceBindings, list, int,
+  )
+  @overload(
+      QGles2CommandBuffer, NoneType, QRhiComputePipeline, NoneType, list,
+      int,
+  )
+  @overload(
+      QGles2CommandBuffer, NoneType, NoneType, QRhiShaderResourceBindings,
+      list, int,
+  )
+  @overload(QGles2CommandBuffer, NoneType, NoneType, NoneType, list, int)
+  @overload(
+      NoneType, QRhiGraphicsPipeline, QRhiComputePipeline,
+      QRhiShaderResourceBindings, list, int,
+  )
+  @overload(
+      NoneType, QRhiGraphicsPipeline, QRhiComputePipeline, NoneType, list,
+      int,
+  )
+  @overload(
+      NoneType, QRhiGraphicsPipeline, NoneType, QRhiShaderResourceBindings,
+      list, int,
+  )
+  @overload(NoneType, QRhiGraphicsPipeline, NoneType, NoneType, list, int)
+  @overload(
+      NoneType, NoneType, QRhiComputePipeline, QRhiShaderResourceBindings,
+      list, int,
+  )
+  @overload(NoneType, NoneType, QRhiComputePipeline, NoneType, list, int)
+  @overload(
+      NoneType, NoneType, NoneType, QRhiShaderResourceBindings, list, int,
+  )
+  @overload(NoneType, NoneType, NoneType, NoneType, list, int)
+  def bindShaderResources(
+      self,
+      cbD: Optional[QGles2CommandBuffer],
+      maybeGraphicsPs: Optional[QRhiGraphicsPipeline],
+      maybeComputePs: Optional[QRhiComputePipeline],
+      srb: Optional[QRhiShaderResourceBindings],
+      dynOfsPairs: list,
+      dynOfsCount: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiGles2::bindShaderResources(QGles2CommandBuffer *cbD,
+    QRhiGraphicsPipeline *maybeGraphicsPs, QRhiComputePipeline
+    *maybeComputePs, QRhiShaderResourceBindings *srb, const uint
+    *dynOfsPairs, int dynOfsCount)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhigles2.html#bindShaderResources
+
+    Parameters
+    ----------
+
+    cbD : Optional[QGles2CommandBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    maybeGraphicsPs : Optional[QRhiGraphicsPipeline]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    maybeComputePs : Optional[QRhiComputePipeline]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    srb : Optional[QRhiShaderResourceBindings]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    dynOfsPairs : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    dynOfsCount : int
+      Passed on as it is.
+    """
+    #  void QRhiGles2::bindShaderResources(QGles2CommandBuffer *cbD,
+    #      QRhiGraphicsPipeline *maybeGraphicsPs, QRhiComputePipeline
+    #      *maybeComputePs, QRhiShaderResourceBindings *srb, const uint
+    #      *dynOfsPairs, int dynOfsCount)
+    dynOfsPairs = (ctypes.c_uint * len(dynOfsPairs))(*dynOfsPairs)
+    self.uglySide.call(
+        'ritual_ZN9QRhiGles219bindShaderResourcesEP19QGles2CommandBufferP20'
+        'QRhiGraphicsPipelineP19QRhiComputePipelineP26QRhiShaderResourceBin'
+        'dingsPKji',
+        self._addressOf(cbD), self._addressOf(maybeGraphicsPs),
+        self._addressOf(maybeComputePs), self._addressOf(srb),
+        ctypes.addressof(dynOfsPairs), dynOfsCount,
+    )
+
+  @overload(QRhiRenderTarget, QGles2CommandBuffer)
+  @overload(QRhiRenderTarget, NoneType)
+  @overload(NoneType, QGles2CommandBuffer)
+  @overload(NoneType, NoneType)
+  def enqueueBindFramebuffer(
+      self,
+      rt: Optional[QRhiRenderTarget],
+      cbD: Optional[QGles2CommandBuffer],
+  ) -> Tuple[Optional[QGles2RenderTargetData], bool, bool]:
+    """
+    Calls Qt's 'QGles2RenderTargetData
+    *QRhiGles2::enqueueBindFramebuffer(QRhiRenderTarget *rt,
+    QGles2CommandBuffer *cbD, bool *wantsColorClear, bool *wantsDsClear)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhigles2.html#enqueueBindFramebuffer
+
+    Parameters
+    ----------
+
+    rt : Optional[QRhiRenderTarget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    cbD : Optional[QGles2CommandBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[Optional[QGles2RenderTargetData], bool, bool]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object. Then what Qt left in 'wantsColorClear' and 'wantsDsClear'.
+    """
+    #  QGles2RenderTargetData
+    #      *QRhiGles2::enqueueBindFramebuffer(QRhiRenderTarget *rt,
+    #      QGles2CommandBuffer *cbD, bool *wantsColorClear, bool
+    #      *wantsDsClear)
+    wantsColorClear = ctypes.c_bool()
+    wantsDsClear = ctypes.c_bool()
+    address = self.uglySide.call(
+        'ritual_ZN9QRhiGles222enqueueBindFramebufferEP16QRhiRenderTargetP19'
+        'QGles2CommandBufferPbS4_',
+        self._addressOf(rt), self._addressOf(cbD),
+        ctypes.addressof(wantsColorClear), ctypes.addressof(wantsDsClear),
+    )
+    from . import QGles2RenderTargetData
+    given = QGles2RenderTargetData._cuteAt(address)
+    return given, wantsColorClear.value, wantsDsClear.value
+
   @overload(QGles2CommandBuffer)
   @overload(NoneType)
   def enqueueBarriersForPass(
@@ -6018,25 +6354,6 @@ class QRhiGles2(QRhiImplementation):
     )
 
   @staticmethod
-  def bindShaderResources(*__, **_) -> Never:
-    """
-    Qt's 'void QRhiGles2::bindShaderResources(QGles2CommandBuffer *cbD,
-    QRhiGraphicsPipeline *maybeGraphicsPs, QRhiComputePipeline
-    *maybeComputePs, QRhiShaderResourceBindings *srb, const uint
-    *dynOfsPairs, int dynOfsCount)': Qt's library has no name for it, and its
-    code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'qrhi_std140_to_packed'.
-    """
-    raise NotImplementedError(
-        "'QRhiGles2.bindShaderResources' has no cute function yet. Qt's "
-        "'void QRhiGles2::bindShaderResources(QGles2CommandBuffer *cbD, "
-        "QRhiGraphicsPipeline *maybeGraphicsPs, QRhiComputePipeline "
-        "*maybeComputePs, QRhiShaderResourceBindings *srb, const uint "
-        "*dynOfsPairs, int dynOfsCount)': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "use of undeclared identifier 'qrhi_std140_to_packed'.")
-
-  @staticmethod
   def commonGlslEsVersion(*__, **_) -> Never:
     """
     - Qt's 'std::optional<QShaderVersion>
@@ -6080,76 +6397,6 @@ class QRhiGles2(QRhiImplementation):
         "&shaderStage, QShaderVersion *shaderVersion, "
         "std::optional<QShaderVersion> commonVersion)': takes a type Python "
         "has no way to hand over yet.")
-
-  @staticmethod
-  def enqueueBindFramebuffer(*__, **_) -> Never:
-    """
-    Qt's 'QGles2RenderTargetData
-    *QRhiGles2::enqueueBindFramebuffer(QRhiRenderTarget *rt,
-    QGles2CommandBuffer *cbD, bool *wantsColorClear, bool *wantsDsClear)':
-    leans on 'QRhiGles2::trackedRegisterTexture(QRhiPassResourceTracker*,
-    QGles2Texture*, QRhiPassResourceTracker::TextureAccess,
-    QRhiPassResourceTracker::TextureStage)', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QRhiGles2.enqueueBindFramebuffer' has no cute function yet. Qt's "
-        "'QGles2RenderTargetData "
-        "*QRhiGles2::enqueueBindFramebuffer(QRhiRenderTarget *rt, "
-        "QGles2CommandBuffer *cbD, bool *wantsColorClear, bool "
-        "*wantsDsClear)': leans on "
-        "'QRhiGles2::trackedRegisterTexture(QRhiPassResourceTracker*, "
-        "QGles2Texture*, QRhiPassResourceTracker::TextureAccess, "
-        "QRhiPassResourceTracker::TextureStage)', which Qt's source does "
-        "not mark for use from outside Qt and has no code for that could be "
-        "taken.")
-
-  @staticmethod
-  def ensureContext(*__, **_) -> Never:
-    """
-    Qt's 'bool QRhiGles2::ensureContext(QSurface *surface) const': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier
-    'currentSurfaceForCurrentContext'.
-    """
-    raise NotImplementedError(
-        "'QRhiGles2.ensureContext' has no cute function yet. Qt's 'bool "
-        "QRhiGles2::ensureContext(QSurface *surface) const': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: use of undeclared identifier "
-        "'currentSurfaceForCurrentContext'.")
-
-  @staticmethod
-  def executeBindGraphicsPipeline(*__, **_) -> Never:
-    """
-    Qt's 'void QRhiGles2::executeBindGraphicsPipeline(QGles2CommandBuffer
-    *cbD, QGles2GraphicsPipeline *psD)': Qt's library has no name for it, and
-    its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'toGlBlendFactor'; did you mean 'VkBlendFactor'?.
-    """
-    raise NotImplementedError(
-        "'QRhiGles2.executeBindGraphicsPipeline' has no cute function yet. "
-        "Qt's 'void "
-        "QRhiGles2::executeBindGraphicsPipeline(QGles2CommandBuffer *cbD, "
-        "QGles2GraphicsPipeline *psD)': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "use of undeclared identifier 'toGlBlendFactor'; did you mean "
-        "'VkBlendFactor'?.")
-
-  @staticmethod
-  def executeCommandBuffer(*__, **_) -> Never:
-    """
-    Qt's 'void QRhiGles2::executeCommandBuffer(QRhiCommandBuffer *cb)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier
-    'CommandBufferExecTrackedState'.
-    """
-    raise NotImplementedError(
-        "'QRhiGles2.executeCommandBuffer' has no cute function yet. Qt's "
-        "'void QRhiGles2::executeCommandBuffer(QRhiCommandBuffer *cb)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'CommandBufferExecTrackedState'.")
 
   @staticmethod
   def gatherGeneratedSamplers(*__, **_) -> Never:
@@ -6232,28 +6479,6 @@ class QRhiGles2(QRhiImplementation):
         "has no way to hand over yet.")
 
   @staticmethod
-  def trackedRegisterTexture(*__, **_) -> Never:
-    """
-    Qt's 'void QRhiGles2::trackedRegisterTexture(QRhiPassResourceTracker
-    *passResTracker, QGles2Texture *texD,
-    QRhiPassResourceTracker::TextureAccess access,
-    QRhiPassResourceTracker::TextureStage stage)': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'toPassTrackerUsageState'; did you mean
-    'QRhiPassResourceTracker::toPassTrackerBufferStage'?.
-    """
-    raise NotImplementedError(
-        "'QRhiGles2.trackedRegisterTexture' has no cute function yet. Qt's "
-        "'void QRhiGles2::trackedRegisterTexture(QRhiPassResourceTracker "
-        "*passResTracker, QGles2Texture *texD, "
-        "QRhiPassResourceTracker::TextureAccess access, "
-        "QRhiPassResourceTracker::TextureStage stage)': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier "
-        "'toPassTrackerUsageState'; did you mean "
-        "'QRhiPassResourceTracker::toPassTrackerBufferStage'?.")
-
-  @staticmethod
   def tryLoadFromDiskOrPipelineCache(*__, **_) -> Never:
     """
     - Qt's 'ProgramCacheResult
@@ -6273,7 +6498,7 @@ class QRhiGles2(QRhiImplementation):
       QVector<QShaderDescription::InOutVariable> &inputVars, QByteArray
       *cacheKey, std::optional<QShaderVersion> commonVersion)': Qt's library
       has no name for it, and its code in Qt's source does not compile apart
-      from its file: use of undeclared identifier 'isGraphicsStage'.
+      from its file: use of undeclared identifier 'qrhi_programBinaryCache'.
     """
     raise NotImplementedError(
         "'QRhiGles2.tryLoadFromDiskOrPipelineCache' has no cute function "
@@ -6295,7 +6520,7 @@ class QRhiGles2(QRhiImplementation):
         "*cacheKey, std::optional<QShaderVersion> commonVersion)': Qt's "
         "library has no name for it, and its code in Qt's source does not "
         "compile apart from its file: use of undeclared identifier "
-        "'isGraphicsStage'.")
+        "'qrhi_programBinaryCache'.")
 
   @staticmethod
   def trySaveToDiskCache(*__, **_) -> Never:

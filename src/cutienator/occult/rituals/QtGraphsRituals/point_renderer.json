@@ -125,9 +125,6 @@
     "ritual_get_13PointRenderer12m_tapHandler": ["address", "address"],
     "ritual_set_13PointRenderer12m_tapHandler": [
       "nothing", "address", "address"
-    ],
-    "ritual_drop_PointRenderer__PointRenderer_SeriesStyle": [
-      "nothing", "address"
     ]
   }
 }

@@ -415,9 +415,6 @@
     "ritual_get_20QTextDocumentPrivate7baseUrl": ["address", "address"],
     "ritual_set_20QTextDocumentPrivate7baseUrl": [
       "nothing", "address", "address"
-    ],
-    "ritual_drop_QTextDocumentPrivate__QTextDocumentPrivate_FragmentIterator": [
-      "nothing", "address"
     ]
   }
 }

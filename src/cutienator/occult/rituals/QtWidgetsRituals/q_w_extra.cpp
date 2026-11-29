@@ -15,12 +15,6 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
 
-//  QWExtra::QWExtra()
-extern "C" Q_DECL_EXPORT
-QWExtra *ritual_ZN7QWExtraC1Ev() {
-  return new QWExtra();
-}
-
 //  reads the data member void * QWExtra::glContext
 extern "C" Q_DECL_EXPORT
 void *ritual_get_7QWExtra9glContext(QWExtra *self) {

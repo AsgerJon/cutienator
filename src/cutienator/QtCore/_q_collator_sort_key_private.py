@@ -99,17 +99,14 @@ class QCollatorSortKeyPrivate(QSharedData):
   @m_key.GET
   def _getM_key(self) -> QByteArray:
     """
-    Reads Qt's data member 'CollatorKeyType QCollatorSortKeyPrivate::m_key'
-    in place: what it gives stands for the member itself, and a change made
-    through it changes this QCollatorSortKeyPrivate. It keeps this object
-    alive while it is held.
+    Reads Qt's data member 'CollatorKeyType QCollatorSortKeyPrivate::m_key'.
     """
     #  reads the data member CollatorKeyType QCollatorSortKeyPrivate::m_key
     address = self.uglySide.call(
         'ritual_get_23QCollatorSortKeyPrivate5m_key',
     )
     from . import QByteArray
-    return QByteArray._cuteInside(address, self)
+    return QByteArray._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

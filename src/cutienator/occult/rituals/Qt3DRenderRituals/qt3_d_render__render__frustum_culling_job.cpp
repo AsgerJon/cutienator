@@ -156,7 +156,14 @@ bool ritual_own_ZN10Qt3DRender6Render17FrustumCullingJob10isRequiredEv(
 extern "C" Q_DECL_EXPORT
 QMatrix4x4 *ritual_get_10Qt3DRender6Render17FrustumCullingJob16m_viewProjection(
     Qt3DRender::Render::FrustumCullingJob *self) {
-  return &self->m_viewProjection;
+  return new QMatrix4x4([](const auto &member) -> QMatrix4x4 {
+    if constexpr (std::is_same_v<
+        std::decay_t<decltype(member)>, QMatrix4x4>) {
+      return member;
+    } else {
+      return member.toQMatrix4x4();
+    }
+  }(self->m_viewProjection));
 }
 
 //  writes the data member Matrix4x4
@@ -165,7 +172,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_10Qt3DRender6Render17FrustumCullingJob16m_viewProjection(
     Qt3DRender::Render::FrustumCullingJob *self,
     const QMatrix4x4 *value) {
-  self->m_viewProjection = *value;
+  self->m_viewProjection = decltype(self->m_viewProjection)(*value);
 }
 
 //  reads the data member Entity *

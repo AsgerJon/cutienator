@@ -12,6 +12,9 @@
 //  functions called through the object are left. The private
 //  'initStyleOption' is no virtual function and goes with them.
 //  Kept as it is when the generator runs again.
+//  Edited again on 2026-11-29: the rituals added at the end (phase 2)
+//  stand under the same condition, with the code of Qt's they need,
+//  which Qt's library offers under no name, taken from Qt's source.
 #include <QtCore/qglobal.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #if defined(Q_OS_MACOS)
@@ -53,6 +56,35 @@ StyleItemGeometry *ritual_ZN31QQuickStyleItemScrollViewCorner17calculateGeometry
 //  in the place of an address and a count.
 
 #if defined(Q_OS_MACOS)
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQuickNativeStyle/private/qquickstyleitemscrollviewcorner_p.h>
+#include <QtGui/qpainter.h>
+#include <QtGui/qpainterpath.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/items/qquickstyleitemscrollviewcorner.cpp, line 80, as _ZNK31QQuickStyleItemScrollViewCorner15initStyleOptionERN4QQC218QStyleOptionSliderE
+inline void QQuickStyleItemScrollViewCorner::initStyleOption(QStyleOptionSlider &styleOption) const
+{
+    initStyleOptionBase(styleOption);
+
+    styleOption.subControls = QStyle::SC_ScrollBarGroove;
+    styleOption.activeSubControls = QStyle::SC_None;
+    styleOption.pageStep = 1000;
+    styleOption.minimum = 0;
+    styleOption.maximum = 1;
+    styleOption.sliderValue = 0;
+}
+
+//  -----------------------------------------------------------------------
 
 //  QQuickStyleItemScrollViewCorner::QQuickStyleItemScrollViewCorner()
 extern "C" Q_DECL_EXPORT

@@ -34,10 +34,6 @@
     ],
     "ritual_own_ZN19QKeyEventTransition12onTransitionEP6QEvent": [
       "nothing", "address", "address"
-    ],
-    "ritual_drop_QKeyEventTransition__QBindable_int": ["nothing", "address"],
-    "ritual_drop_QKeyEventTransition__QBindable_Qt_KeyboardModifiers": [
-      "nothing", "address"
     ]
   }
 }

@@ -119,10 +119,7 @@ class QRay3D(CuteMixin, metaclass=MetaCute):
   def _getM_origin(self) -> QVector3D:
     """
     Reads Qt's data member 'Vector3D
-    Qt3DRender::RayCasting::QRay3D::m_origin' in place: what it gives stands
-    for the member itself, and a change made through it changes this
-    Qt3DRender::RayCasting::QRay3D. It keeps this object alive while it is
-    held.
+    Qt3DRender::RayCasting::QRay3D::m_origin'.
     """
     #  reads the data member Vector3D
     #      Qt3DRender::RayCasting::QRay3D::m_origin
@@ -130,16 +127,13 @@ class QRay3D(CuteMixin, metaclass=MetaCute):
         'ritual_get_10Qt3DRender10RayCasting6QRay3D8m_origin',
     )
     from ..QtGui import QVector3D
-    return QVector3D._cuteInside(address, self)
+    return QVector3D._cuteOwning(address)
 
   @m_direction.GET
   def _getM_direction(self) -> QVector3D:
     """
     Reads Qt's data member 'Vector3D
-    Qt3DRender::RayCasting::QRay3D::m_direction' in place: what it gives
-    stands for the member itself, and a change made through it changes this
-    Qt3DRender::RayCasting::QRay3D. It keeps this object alive while it is
-    held.
+    Qt3DRender::RayCasting::QRay3D::m_direction'.
     """
     #  reads the data member Vector3D
     #      Qt3DRender::RayCasting::QRay3D::m_direction
@@ -147,7 +141,7 @@ class QRay3D(CuteMixin, metaclass=MetaCute):
         'ritual_get_10Qt3DRender10RayCasting6QRay3D11m_direction',
     )
     from ..QtGui import QVector3D
-    return QVector3D._cuteInside(address, self)
+    return QVector3D._cuteOwning(address)
 
   @m_distance.GET
   def _getM_distance(self) -> float:

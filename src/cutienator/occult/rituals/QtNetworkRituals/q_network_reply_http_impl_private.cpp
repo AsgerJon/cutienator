@@ -6,6 +6,11 @@
 //  2026-11-27: code taken from Qt's source no longer stands under
 //  defined(Q_OS_LINUX), which Qt does not write there. Kept as it is when
 //  the generator runs again.
+//  Edited by hand again on 2026-11-29: the code of
+//  'QHttpNetworkRequest::operator=' and of the destructor of
+//  'QHttpNetworkRequestPrivate', which the ritual writing 'httpRequest'
+//  calls and Qt's library offers under no name, is taken from Qt's
+//  source, before that ritual.
 #include <QtNetwork/qtnetworkglobal.h>
 #include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
 #if QT_CONFIG(http)
@@ -1206,6 +1211,29 @@ QHttpNetworkRequest *ritual_get_28QNetworkReplyHttpImplPrivate11httpRequest(
     QNetworkReplyHttpImplPrivate *self) {
   return &self->httpRequest;
 }
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from src/network/access/qhttpnetworkrequest.cpp, line 279, as _ZN19QHttpNetworkRequestaSERKS_
+inline QHttpNetworkRequest &QHttpNetworkRequest::operator=(const QHttpNetworkRequest &other)
+{
+    QHttpNetworkHeader::operator=(other);
+    d = other.d;
+    return *this;
+}
+
+//  from src/network/access/qhttpnetworkrequest.cpp, line 45, as _ZN26QHttpNetworkRequestPrivateD1Ev
+inline QHttpNetworkRequestPrivate::~QHttpNetworkRequestPrivate()
+{
+}
+//  -----------------------------------------------------------------------
 
 //  writes the data member QHttpNetworkRequest
 //      QNetworkReplyHttpImplPrivate::httpRequest

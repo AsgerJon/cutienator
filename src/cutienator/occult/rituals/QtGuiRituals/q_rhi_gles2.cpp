@@ -3694,8 +3694,6 @@ bool ritual_own_ZNK9QRhiGles212isDeviceLostEv(const QRhiGles2 *self) {
 #if QT_CONFIG(opengl)
 #include <QtGui/qsurfaceformat.h>
 #include <QtGui/6.12.0/QtGui/rhi/qrhi_platform.h>
-#include <optional>
-#include <QtCore/QByteArray>
 
 //  reads the data member QRhi::Flags QRhiGles2::rhiFlags
 extern "C" Q_DECL_EXPORT
@@ -4173,13 +4171,6 @@ void ritual_set_9QRhiGles212releaseQueue(
     QRhiGles2 *self,
     const QList<QRhiGles2::DeferredReleaseEntry> *value) {
   self->releaseQueue = *value;
-}
-
-//  a std::optional<QShaderVersion> a ritual of QRhiGles2 gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QRhiGles2__std_optional_QShaderVersion(
-    std::optional<QShaderVersion> *self) {
-  delete self;
 }
 
 #endif  // QT_CONFIG(opengl)

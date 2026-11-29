@@ -122,27 +122,6 @@
     ],
     "ritual_set_28QBasicPlatformVulkanInstance33m_vkDestroyDebugUtilsMessengerEXT": [
       "nothing", "address", "address"
-    ],
-    "ritual_drop_QBasicPlatformVulkanInstance__QVulkanInfoVector_QVulkanLayer": [
-      "nothing", "address"
-    ],
-    "ritual_drop_QBasicPlatformVulkanInstance__QVulkanInfoVector_QVulkanExtension": [
-      "nothing", "address"
-    ],
-    "ritual_drop_QBasicPlatformVulkanInstance__VkResult": [
-      "nothing", "address"
-    ],
-    "ritual_drop_QBasicPlatformVulkanInstance__VkInstance": [
-      "nothing", "address"
-    ],
-    "ritual_drop_QBasicPlatformVulkanInstance__PFN_vkVoidFunction": [
-      "nothing", "address"
-    ],
-    "ritual_drop_QBasicPlatformVulkanInstance__QList_QVulkanInstance_DebugFilter": [
-      "nothing", "address"
-    ],
-    "ritual_drop_QBasicPlatformVulkanInstance__QList_QVulkanInstance_DebugUtilsFilter": [
-      "nothing", "address"
     ]
   }
 }

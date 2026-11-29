@@ -122,7 +122,14 @@ Qt3DRender::Render::Sphere *ritual_ZN10Qt3DRender6Render6SphereC1ERKS1_(
 extern "C" Q_DECL_EXPORT
 QVector3D *ritual_get_10Qt3DRender6Render6Sphere8m_center(
     Qt3DRender::Render::Sphere *self) {
-  return &self->m_center;
+  return new QVector3D([](const auto &member) -> QVector3D {
+    if constexpr (std::is_same_v<
+        std::decay_t<decltype(member)>, QVector3D>) {
+      return member;
+    } else {
+      return member.toQVector3D();
+    }
+  }(self->m_center));
 }
 
 //  writes the data member Vector3D Qt3DRender::Render::Sphere::m_center
@@ -130,7 +137,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_10Qt3DRender6Render6Sphere8m_center(
     Qt3DRender::Render::Sphere *self,
     const QVector3D *value) {
-  self->m_center = *value;
+  self->m_center = decltype(self->m_center)(*value);
 }
 
 //  reads the data member float Qt3DRender::Render::Sphere::m_radius

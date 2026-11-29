@@ -18,9 +18,6 @@
     ],
     "ritual_own_ZN10QtTaskTree8QBarrier5eventEP6QEvent": [
       "bool", "address", "address"
-    ],
-    "ritual_drop_QtTaskTree_QBarrier__std_optional_QtTaskTree_DoneResult": [
-      "nothing", "address"
     ]
   }
 }

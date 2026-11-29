@@ -23,20 +23,20 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList
+from ..QtGui import QAction
 from . import QWidget, QWidgetPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QPoint, QPointF, QRect
-  from ..QtGui import QAction, QPaintEvent, QPainter, QPlatformMenu
-  from ..QtGui import QPlatformMenuItem, QScreen, QWindow
+  from ..QtGui import QPaintEvent, QPainter, QPlatformMenu, QPlatformMenuItem
+  from ..QtGui import QScreen, QWindow
   from . import QMenu
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAction = WAIT['QAction']
   QMenu = WAIT['QMenu']
   QPainter = WAIT['QPainter']
   QPlatformMenu = WAIT['QPlatformMenu']
@@ -63,26 +63,27 @@ class QMenuPrivate(QWidgetPrivate):
   -----------
 
   Every function of Qt's QMenuPrivate that has a ritual and that Python can
-  call so far, 30 names in all: 'q_func', 'init', 'createPlatformMenu',
+  call so far, 36 names in all: 'q_func', 'init', 'createPlatformMenu',
   'setPlatformMenu', 'syncPlatformMenu', 'copyActionToPlatformItem',
   'insertActionInPlatformMenu', 'get', 'scrollerHeight', 'isContextMenu',
   'actionRect', 'updateActionRects', 'popupGeometry',
   'useFullScreenForPopup', 'getLastVisibleAction', 'topCausedWidget',
-  'actionAt', 'setSyncAction', 'hideMenu', 'transientParentWindow',
+  'actionAt', 'setFirstActionActive', 'setCurrentAction', 'popupAction',
+  'setSyncAction', 'hideUpToMenuBar', 'hideMenu', 'transientParentWindow',
   'indexOf', 'setOverrideMenuAction', '_q_overrideMenuActionDestroyed',
-  '_q_actionHovered', '_q_platformMenuAboutToShow', 'hasMouseMoved',
-  'updateLayoutDirection', 'drawTearOff', 'rect', 'considerAction'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back. The data members of Qt's QMenuPrivate that Python can read
-  are attributes, 29 in all: 'actionRects', 'mousePopupPos', 'currentAction',
-  'eventLoop', 'searchBuffer', 'causedPopup', 'menuAction',
-  'defaultMenuAction', 'scrollUpTearOffItem', 'scrollDownItem',
-  'maxIconWidth', 'tabWidth', 'motions', 'mousePopupDelay',
-  'activationRecursionGuard', 'ncols', 'itemsDirty', 'hasCheckableItems',
-  'lastContextMenu', 'collapsibleSeparators', 'toolTipsVisible',
-  'delayedPopupGuard', 'hasReceievedEnter', 'hasHadMouse', 'aboutToHide',
-  'tearoff', 'tornoff', 'tearoffHighlighted', 'doChildEffects'; see the
-  section 'NAMESPACE'.
+  'activateAction', '_q_actionTriggered', '_q_actionHovered',
+  '_q_platformMenuAboutToShow', 'hasMouseMoved', 'updateLayoutDirection',
+  'drawTearOff', 'rect', 'considerAction'. None can be made from Python: one
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QMenuPrivate that Python can read are attributes, 29 in
+  all: 'actionRects', 'mousePopupPos', 'currentAction', 'eventLoop',
+  'searchBuffer', 'causedPopup', 'menuAction', 'defaultMenuAction',
+  'scrollUpTearOffItem', 'scrollDownItem', 'maxIconWidth', 'tabWidth',
+  'motions', 'mousePopupDelay', 'activationRecursionGuard', 'ncols',
+  'itemsDirty', 'hasCheckableItems', 'lastContextMenu',
+  'collapsibleSeparators', 'toolTipsVisible', 'delayedPopupGuard',
+  'hasReceievedEnter', 'hasHadMouse', 'aboutToHide', 'tearoff', 'tornoff',
+  'tearoffHighlighted', 'doChildEffects'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,6 +98,18 @@ class QMenuPrivate(QWidgetPrivate):
   - Qt's 'QAction *QMenuPrivate::exec(const QPoint &p, QAction *action,
     PositionFunction positionFunction)': takes a type Python has no way to
     hand over yet.
+  - Qt's 'void QMenuPrivate::scrollMenu(QMenuScroller::ScrollLocation
+    location, bool active)': names the enum
+    'QMenuPrivate::QMenuScroller::ScrollLocation', whose class cannot be
+    named here.
+  - Qt's 'void QMenuPrivate::scrollMenu(QMenuScroller::ScrollDirection
+    direction, bool page, bool active)': names the enum
+    'QMenuPrivate::QMenuScroller::ScrollDirection', whose class cannot be
+    named here.
+  - Qt's 'void QMenuPrivate::scrollMenu(QAction *action,
+    QMenuScroller::ScrollLocation location, bool active)': names the enum
+    'QMenuPrivate::QMenuScroller::ScrollLocation', whose class cannot be
+    named here.
   - Qt's 'QList<QPointer<QWidget>> QMenuPrivate::calcCausedStack() const':
     gives a type Python has no way to take yet.
   - Qt's 'void QMenuPrivate::activateCausedStack(const
@@ -112,9 +125,8 @@ class QMenuPrivate(QWidgetPrivate):
   What has no ritual
   ------------------
 
-  11 of the 50 functions Qt declares: 9 leans on 'QMenuBarPrivate; 1 Qt's
-  library has no name for it, and its code in Qt's source does not compile
-  apart from its file; 1 leans on 'QTornOffMenu.
+  2 of the 50 functions Qt declares: 1 leans on 'QMenuPrivate; 1 leans on
+  'QTornOffMenu.
 
   What to expect
   --------------
@@ -128,10 +140,8 @@ class QMenuPrivate(QWidgetPrivate):
     is as in C++.
   - Python never removes the C++ QMenuPrivate.
   - Each name of Qt's QMenuPrivate that has no cute function yet, '__init__',
-    '_q_actionTriggered', 'activateAction', 'activateCausedStack',
-    'calcCausedStack', 'drawScroller', 'exec', 'hideUpToMenuBar',
-    'mouseEventTaken', 'popup', 'popupAction', 'scrollMenu',
-    'setCurrentAction', 'setFirstActionActive', holds a function that raises
+    'activateCausedStack', 'calcCausedStack', 'drawScroller', 'exec',
+    'mouseEventTaken', 'popup', 'scrollMenu', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -1185,7 +1195,6 @@ class QMenuPrivate(QWidgetPrivate):
     """
     #  reads the data member QAction * QMenuPrivate::currentAction
     address = self.uglySide.call('ritual_get_12QMenuPrivate13currentAction')
-    from ..QtGui import QAction
     return QAction._cuteAt(address)
 
   @eventLoop.GET
@@ -1225,7 +1234,6 @@ class QMenuPrivate(QWidgetPrivate):
     """
     #  reads the data member QAction * QMenuPrivate::menuAction
     address = self.uglySide.call('ritual_get_12QMenuPrivate10menuAction')
-    from ..QtGui import QAction
     return QAction._cuteAt(address)
 
   @defaultMenuAction.GET
@@ -1237,7 +1245,6 @@ class QMenuPrivate(QWidgetPrivate):
     address = self.uglySide.call(
         'ritual_get_12QMenuPrivate17defaultMenuAction',
     )
-    from ..QtGui import QAction
     return QAction._cuteAt(address)
 
   @scrollUpTearOffItem.GET
@@ -1568,7 +1575,6 @@ class QMenuPrivate(QWidgetPrivate):
     address = self.uglySide.call(
         'ritual_ZNK12QMenuPrivate8actionAtE6QPoint', self._valueOf(p),
     )
-    from ..QtGui import QAction
     return QAction._cuteAt(address)
 
   @overload(int)
@@ -1593,7 +1599,6 @@ class QMenuPrivate(QWidgetPrivate):
     """
     #  QAction *QMenuPrivate::actionAt(int i) const
     address = self.uglySide.call('ritual_ZNK12QMenuPrivate8actionAtEi', i)
-    from ..QtGui import QAction
     return QAction._cuteAt(address)
 
   def transientParentWindow(self) -> Optional[QWindow]:
@@ -1738,7 +1743,6 @@ class QMenuPrivate(QWidgetPrivate):
     Writes Qt's data member 'QAction * QMenuPrivate::currentAction'. Anything
     but what the member holds is refused with 'TypeException'.
     """
-    from ..QtGui import QAction
     if not isinstance(value, (QAction, NoneType)):
       raise TypeException('currentAction', value, QAction, NoneType)
     #  writes the data member QAction * QMenuPrivate::currentAction
@@ -1791,7 +1795,6 @@ class QMenuPrivate(QWidgetPrivate):
     Writes Qt's data member 'QAction * QMenuPrivate::menuAction'. Anything
     but what the member holds is refused with 'TypeException'.
     """
-    from ..QtGui import QAction
     if not isinstance(value, (QAction, NoneType)):
       raise TypeException('menuAction', value, QAction, NoneType)
     #  writes the data member QAction * QMenuPrivate::menuAction
@@ -1805,7 +1808,6 @@ class QMenuPrivate(QWidgetPrivate):
     Writes Qt's data member 'QAction * QMenuPrivate::defaultMenuAction'.
     Anything but what the member holds is refused with 'TypeException'.
     """
-    from ..QtGui import QAction
     if not isinstance(value, (QAction, NoneType)):
       raise TypeException('defaultMenuAction', value, QAction, NoneType)
     #  writes the data member QAction * QMenuPrivate::defaultMenuAction
@@ -2083,6 +2085,72 @@ class QMenuPrivate(QWidgetPrivate):
         self._addressOf(menu),
     )
 
+  def setFirstActionActive(self) -> None:
+    """
+    Calls Qt's 'void QMenuPrivate::setFirstActionActive()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmenuprivate.html#setFirstActionActive
+    """
+    #  void QMenuPrivate::setFirstActionActive()
+    self.uglySide.call('ritual_ZN12QMenuPrivate20setFirstActionActiveEv')
+
+  @overload(QAction)
+  @overload(NoneType)
+  @overload(QAction, int)
+  @overload(NoneType, int)
+  @overload(QAction, int, SelectionReason)
+  @overload(NoneType, int, SelectionReason)
+  @overload(QAction, int, SelectionReason, SelectionDirection)
+  @overload(NoneType, int, SelectionReason, SelectionDirection)
+  @overload(QAction, int, SelectionReason, SelectionDirection, bool)
+  @overload(NoneType, int, SelectionReason, SelectionDirection, bool)
+  def setCurrentAction(
+      self,
+      action: Optional[QAction],
+      popup: int = -1,
+      reason: SelectionReason = SelectionReason.SelectedFromElsewhere,
+      direction: SelectionDirection = SelectionDirection.Down,
+      activateFirst: bool = False,
+  ) -> None:
+    """
+    Calls Qt's 'void QMenuPrivate::setCurrentAction(QAction *a0, int popup,
+    SelectionReason reason, SelectionDirection direction, bool
+    activateFirst)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmenuprivate.html#setCurrentAction
+
+    Parameters
+    ----------
+
+    action : Optional[QAction]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    popup : int
+      Passed on as it is. May be left out, as in Qt: it is then -1.
+
+    reason : SelectionReason
+      Passed on as its number. May be left out, as in Qt: it is then
+      SelectionReason.SelectedFromElsewhere.
+
+    direction : SelectionDirection
+      Passed on as its number. May be left out, as in Qt: it is then
+      SelectionDirection.Down.
+
+    activateFirst : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+    """
+    #  void QMenuPrivate::setCurrentAction(QAction *a0, int popup,
+    #      SelectionReason reason, SelectionDirection direction, bool
+    #      activateFirst)
+    self.uglySide.call(
+        'ritual_ZN12QMenuPrivate16setCurrentActionEP7QActioniNS_15Selection'
+        'ReasonENS_18SelectionDirectionEb',
+        self._addressOf(action), popup, reason.value, direction.value,
+        activateFirst,
+    )
+
   def setSyncAction(self) -> None:
     """
     Calls Qt's 'void QMenuPrivate::setSyncAction()'.
@@ -2328,6 +2396,48 @@ class QMenuPrivate(QWidgetPrivate):
         self._valueOf(screen),
     )
 
+  @overload(QAction, int, bool)
+  @overload(NoneType, int, bool)
+  def popupAction(
+      self,
+      action: Optional[QAction],
+      delay: int,
+      activateFirst: bool,
+  ) -> None:
+    """
+    Calls Qt's 'void QMenuPrivate::popupAction(QAction *a0, int a1, bool
+    a2)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmenuprivate.html#popupAction
+
+    Parameters
+    ----------
+
+    action : Optional[QAction]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    delay : int
+      Passed on as it is.
+
+    activateFirst : bool
+      Passed on as it is.
+    """
+    #  void QMenuPrivate::popupAction(QAction *a0, int a1, bool a2)
+    self.uglySide.call(
+        'ritual_ZN12QMenuPrivate11popupActionEP7QActionib',
+        self._addressOf(action), delay, activateFirst,
+    )
+
+  def hideUpToMenuBar(self) -> None:
+    """
+    Calls Qt's 'void QMenuPrivate::hideUpToMenuBar()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmenuprivate.html#hideUpToMenuBar
+    """
+    #  void QMenuPrivate::hideUpToMenuBar()
+    self.uglySide.call('ritual_ZN12QMenuPrivate15hideUpToMenuBarEv')
+
   @overload(QMenu)
   @overload(NoneType)
   def hideMenu(self, menu: Optional[QMenu]) -> None:
@@ -2359,6 +2469,53 @@ class QMenuPrivate(QWidgetPrivate):
     self.uglySide.call(
         'ritual_ZN12QMenuPrivate30_q_overrideMenuActionDestroyedEv',
     )
+
+  @overload(QAction, QAction.ActionEvent)
+  @overload(NoneType, QAction.ActionEvent)
+  @overload(QAction, QAction.ActionEvent, bool)
+  @overload(NoneType, QAction.ActionEvent, bool)
+  def activateAction(
+      self,
+      action: Optional[QAction],
+      action_e: QAction.ActionEvent,
+      self_: bool = True,
+  ) -> None:
+    """
+    Calls Qt's 'void QMenuPrivate::activateAction(QAction *a0,
+    QAction::ActionEvent a1, bool self_)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmenuprivate.html#activateAction
+
+    Parameters
+    ----------
+
+    action : Optional[QAction]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    action_e : QAction.ActionEvent
+      Passed on as its number.
+
+    self_ : bool
+      Passed on as it is. May be left out, as in Qt: it is then True.
+    """
+    #  void QMenuPrivate::activateAction(QAction *a0, QAction::ActionEvent
+    #      a1, bool self_)
+    self.uglySide.call(
+        'ritual_ZN12QMenuPrivate14activateActionEP7QActionNS0_11ActionEvent'
+        'Eb',
+        self._addressOf(action), action_e.value, self_,
+    )
+
+  def _q_actionTriggered(self) -> None:
+    """
+    Calls Qt's 'void QMenuPrivate::_q_actionTriggered()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmenuprivate.html#_q_actionTriggered
+    """
+    #  void QMenuPrivate::_q_actionTriggered()
+    self.uglySide.call('ritual_ZN12QMenuPrivate18_q_actionTriggeredEv')
 
   def _q_actionHovered(self) -> None:
     """
@@ -2417,35 +2574,6 @@ class QMenuPrivate(QWidgetPrivate):
     )
 
   @staticmethod
-  def _q_actionTriggered(*__, **_) -> Never:
-    """
-    Qt's 'void QMenuPrivate::_q_actionTriggered()': leans on
-    'QMenuBarPrivate::updateGeometries()', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QMenuPrivate._q_actionTriggered' has no cute function yet. Qt's "
-        "'void QMenuPrivate::_q_actionTriggered()': leans on "
-        "'QMenuBarPrivate::updateGeometries()', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
-
-  @staticmethod
-  def activateAction(*__, **_) -> Never:
-    """
-    Qt's 'void QMenuPrivate::activateAction(QAction *a0, QAction::ActionEvent
-    a1, bool self_)': leans on 'QMenuBarPrivate::updateGeometries()', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
-    """
-    raise NotImplementedError(
-        "'QMenuPrivate.activateAction' has no cute function yet. Qt's 'void "
-        "QMenuPrivate::activateAction(QAction *a0, QAction::ActionEvent a1, "
-        "bool self_)': leans on 'QMenuBarPrivate::updateGeometries()', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
-
-  @staticmethod
   def activateCausedStack(*__, **_) -> Never:
     """
     Qt's 'void QMenuPrivate::activateCausedStack(const
@@ -2499,32 +2627,17 @@ class QMenuPrivate(QWidgetPrivate):
         "way to hand over yet.")
 
   @staticmethod
-  def hideUpToMenuBar(*__, **_) -> Never:
-    """
-    Qt's 'void QMenuPrivate::hideUpToMenuBar()': leans on
-    'QMenuBarPrivate::updateGeometries()', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QMenuPrivate.hideUpToMenuBar' has no cute function yet. Qt's "
-        "'void QMenuPrivate::hideUpToMenuBar()': leans on "
-        "'QMenuBarPrivate::updateGeometries()', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
-
-  @staticmethod
   def mouseEventTaken(*__, **_) -> Never:
     """
-    Qt's 'bool QMenuPrivate::mouseEventTaken(QMouseEvent *a0)': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: allocation of incomplete type 'QTornOffMenu'.
+    Qt's 'bool QMenuPrivate::mouseEventTaken(QMouseEvent *a0)': leans on
+    'QMenuPrivate::mouseDown', which Qt's source does not mark for use from
+    outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QMenuPrivate.mouseEventTaken' has no cute function yet. Qt's "
-        "'bool QMenuPrivate::mouseEventTaken(QMouseEvent *a0)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: allocation of incomplete type "
-        "'QTornOffMenu'.")
+        "'bool QMenuPrivate::mouseEventTaken(QMouseEvent *a0)': leans on "
+        "'QMenuPrivate::mouseDown', which Qt's source does not mark for use "
+        "from outside Qt and has no code for that could be taken.")
 
   @staticmethod
   def popup(*__, **_) -> Never:
@@ -2540,78 +2653,31 @@ class QMenuPrivate(QWidgetPrivate):
         "way to hand over yet.")
 
   @staticmethod
-  def popupAction(*__, **_) -> Never:
-    """
-    Qt's 'void QMenuPrivate::popupAction(QAction *a0, int a1, bool a2)':
-    leans on 'QMenuBarPrivate::updateGeometries()', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QMenuPrivate.popupAction' has no cute function yet. Qt's 'void "
-        "QMenuPrivate::popupAction(QAction *a0, int a1, bool a2)': leans on "
-        "'QMenuBarPrivate::updateGeometries()', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
-
-  @staticmethod
   def scrollMenu(*__, **_) -> Never:
     """
     - Qt's 'void QMenuPrivate::scrollMenu(QMenuScroller::ScrollLocation
-      location, bool active)': leans on
-      'QMenuBarPrivate::updateGeometries()', which Qt's source does not mark
-      for use from outside Qt and has no code for that could be taken.
+      location, bool active)': names the enum
+      'QMenuPrivate::QMenuScroller::ScrollLocation', whose class cannot be
+      named here.
     - Qt's 'void QMenuPrivate::scrollMenu(QMenuScroller::ScrollDirection
-      direction, bool page, bool active)': leans on
-      'QMenuBarPrivate::updateGeometries()', which Qt's source does not mark
-      for use from outside Qt and has no code for that could be taken.
+      direction, bool page, bool active)': names the enum
+      'QMenuPrivate::QMenuScroller::ScrollDirection', whose class cannot be
+      named here.
     - Qt's 'void QMenuPrivate::scrollMenu(QAction *action,
-      QMenuScroller::ScrollLocation location, bool active)': leans on
-      'QMenuBarPrivate::updateGeometries()', which Qt's source does not mark
-      for use from outside Qt and has no code for that could be taken.
+      QMenuScroller::ScrollLocation location, bool active)': names the enum
+      'QMenuPrivate::QMenuScroller::ScrollLocation', whose class cannot be
+      named here.
     """
     raise NotImplementedError(
         "'QMenuPrivate.scrollMenu' has no cute function yet. Qt's 'void "
         "QMenuPrivate::scrollMenu(QMenuScroller::ScrollLocation location, "
-        "bool active)': leans on 'QMenuBarPrivate::updateGeometries()', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken. Qt's 'void "
+        "bool active)': names the enum "
+        "'QMenuPrivate::QMenuScroller::ScrollLocation', whose class cannot "
+        "be named here. Qt's 'void "
         "QMenuPrivate::scrollMenu(QMenuScroller::ScrollDirection direction, "
-        "bool page, bool active)': leans on "
-        "'QMenuBarPrivate::updateGeometries()', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken. Qt's 'void QMenuPrivate::scrollMenu(QAction *action, "
-        "QMenuScroller::ScrollLocation location, bool active)': leans on "
-        "'QMenuBarPrivate::updateGeometries()', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
-
-  @staticmethod
-  def setCurrentAction(*__, **_) -> Never:
-    """
-    Qt's 'void QMenuPrivate::setCurrentAction(QAction *a0, int popup,
-    SelectionReason reason, SelectionDirection direction, bool
-    activateFirst)': leans on 'QMenuBarPrivate::updateGeometries()', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
-    """
-    raise NotImplementedError(
-        "'QMenuPrivate.setCurrentAction' has no cute function yet. Qt's "
-        "'void QMenuPrivate::setCurrentAction(QAction *a0, int popup, "
-        "SelectionReason reason, SelectionDirection direction, bool "
-        "activateFirst)': leans on 'QMenuBarPrivate::updateGeometries()', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
-
-  @staticmethod
-  def setFirstActionActive(*__, **_) -> Never:
-    """
-    Qt's 'void QMenuPrivate::setFirstActionActive()': leans on
-    'QMenuBarPrivate::updateGeometries()', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QMenuPrivate.setFirstActionActive' has no cute function yet. Qt's "
-        "'void QMenuPrivate::setFirstActionActive()': leans on "
-        "'QMenuBarPrivate::updateGeometries()', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
+        "bool page, bool active)': names the enum "
+        "'QMenuPrivate::QMenuScroller::ScrollDirection', whose class cannot "
+        "be named here. Qt's 'void QMenuPrivate::scrollMenu(QAction "
+        "*action, QMenuScroller::ScrollLocation location, bool active)': "
+        "names the enum 'QMenuPrivate::QMenuScroller::ScrollLocation', "
+        "whose class cannot be named here.")

@@ -139,6 +139,46 @@ void ritual_own_ZN19QVideoTextureHelper29QVideoFrameTexturesFromMemory17onFrameE
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qtmultimedia/src/multimedia/video/qvideoframetexturefromsource.cpp, line 32, as _ZN19QVideoTextureHelper29QVideoFrameTexturesFromMemoryD2Ev
+namespace QVideoTextureHelper {
+inline QVideoFrameTexturesFromMemory::~QVideoFrameTexturesFromMemory()
+{
+    m_mappedFrame.unmap();
+}
+}  // namespace QVideoTextureHelper
+
+//  from ../qtmultimedia/src/multimedia/video/qvideoframetexturefromsource.cpp, line 10, as _ZN19QVideoTextureHelper38QVideoFrameTexturesFromRhiTextureArrayC2EOSt5arrayISt10unique_ptrI11QRhiTextureSt14default_deleteIS3_EELm3EE
+namespace QVideoTextureHelper {
+inline QVideoFrameTexturesFromRhiTextureArray::QVideoFrameTexturesFromRhiTextureArray(RhiTextureArray &&rhiTextures)
+    : m_rhiTextures(std::move(rhiTextures))
+{
+}
+}  // namespace QVideoTextureHelper
+
+//  from ../qtmultimedia/src/multimedia/video/qvideoframetexturefromsource.cpp, line 16, as _ZN19QVideoTextureHelper38QVideoFrameTexturesFromRhiTextureArrayD2Ev
+namespace QVideoTextureHelper {
+inline QVideoFrameTexturesFromRhiTextureArray::~QVideoFrameTexturesFromRhiTextureArray() = default;
+}  // namespace QVideoTextureHelper
+
+//  from ../qtmultimedia/src/multimedia/video/qvideoframetexturefromsource.cpp, line 18, as _ZNK19QVideoTextureHelper38QVideoFrameTexturesFromRhiTextureArray7textureEj
+namespace QVideoTextureHelper {
+inline QRhiTexture *QVideoFrameTexturesFromRhiTextureArray::texture(uint plane) const
+{
+    return plane < m_rhiTextures.size() ? m_rhiTextures[plane].get() : nullptr;
+}
+}  // namespace QVideoTextureHelper
+
+//  -----------------------------------------------------------------------
+
 //  QVideoTextureHelper::QVideoFrameTexturesFromMemory::QVideoFrameTexturesFr
 //      omMemory()
 extern "C" Q_DECL_EXPORT

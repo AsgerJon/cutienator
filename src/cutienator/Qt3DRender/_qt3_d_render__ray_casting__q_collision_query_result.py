@@ -248,11 +248,7 @@ class QCollisionQueryResult(CuteMixin, metaclass=MetaCute):
     def _getM_intersection(self) -> QVector3D:
       """
       Reads Qt's data member 'Vector3D
-      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_intersection' in
-      place: what it gives stands for the member itself, and a change made
-      through it changes this
-      Qt3DRender::RayCasting::QCollisionQueryResult::Hit. It keeps this
-      object alive while it is held.
+      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_intersection'.
       """
       #  reads the data member Vector3D
       #      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::
@@ -262,7 +258,7 @@ class QCollisionQueryResult(CuteMixin, metaclass=MetaCute):
           'm_intersection',
       )
       from ..QtGui import QVector3D
-      return QVector3D._cuteInside(address, self)
+      return QVector3D._cuteOwning(address)
 
     @m_distance.GET
     def _getM_distance(self) -> float:
@@ -295,10 +291,7 @@ class QCollisionQueryResult(CuteMixin, metaclass=MetaCute):
     def _getM_uvw(self) -> QVector3D:
       """
       Reads Qt's data member 'Vector3D
-      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_uvw' in place:
-      what it gives stands for the member itself, and a change made through
-      it changes this Qt3DRender::RayCasting::QCollisionQueryResult::Hit. It
-      keeps this object alive while it is held.
+      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_uvw'.
       """
       #  reads the data member Vector3D
       #      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_uvw
@@ -307,7 +300,7 @@ class QCollisionQueryResult(CuteMixin, metaclass=MetaCute):
           '_uvw',
       )
       from ..QtGui import QVector3D
-      return QVector3D._cuteInside(address, self)
+      return QVector3D._cuteOwning(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

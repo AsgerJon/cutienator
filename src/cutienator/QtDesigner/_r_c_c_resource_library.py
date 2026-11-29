@@ -26,12 +26,13 @@ from ..QtCore import QStringList
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QByteArray, QString
+  from ..QtCore import QByteArray, QIODevice, QString
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QIODevice = WAIT['QIODevice']
   QString = WAIT['QString']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -48,23 +49,26 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's RCCResourceLibrary that has a ritual and that Python
-  can call so far, 38 names in all: 'setFormat', 'format', 'setInputFiles',
-  'inputFiles', 'setVerbose', 'verbose', 'setInitName', 'initName',
-  'setOutputName', 'outputName', 'parseCompressionAlgorithm',
-  'setCompressionAlgorithm', 'compressionAlgorithm', 'parseCompressionLevel',
-  'setCompressLevel', 'compressLevel', 'setCompressThreshold',
-  'compressThreshold', 'setResourceRoot', 'resourceRoot', 'setUseNameSpace',
-  'useNameSpace', 'failedResources', 'formatVersion', 'setNoZstd', 'noZstd',
-  'reset', 'writeHeader', 'writeMangleNamespaceFunction',
-  'writeAddNamespaceFunction', 'writeDecimal', 'writeHex', 'writeNumber2',
-  'writeNumber4', 'writeNumber8', 'writeByteArray', 'write', 'writeString'.
-  It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's RCCResourceLibrary that Python can read are attributes, 20 in all:
-  'm_fileNames', 'm_resourceRoot', 'm_initName', 'm_outputName', 'm_format',
-  'm_verbose', 'm_compressionAlgo', 'm_compressLevel', 'm_compressThreshold',
-  'm_treeOffset', 'm_namesOffset', 'm_dataOffset', 'm_overallFlags',
-  'm_useNameSpace', 'm_failedResources', 'm_errorDevice', 'm_outDevice',
-  'm_out', 'm_formatVersion', 'm_noZstd'; see the section 'NAMESPACE'.
+  can call so far, 47 names in all: 'output', 'readFiles', 'setFormat',
+  'format', 'setInputFiles', 'inputFiles', 'dataFiles', 'setVerbose',
+  'verbose', 'setInitName', 'initName', 'setOutputName', 'outputName',
+  'parseCompressionAlgorithm', 'setCompressionAlgorithm',
+  'compressionAlgorithm', 'parseCompressionLevel', 'setCompressLevel',
+  'compressLevel', 'setCompressThreshold', 'compressThreshold',
+  'setResourceRoot', 'resourceRoot', 'setUseNameSpace', 'useNameSpace',
+  'failedResources', 'formatVersion', 'setNoZstd', 'noZstd', 'reset',
+  'interpretResourceFile', 'writeHeader', 'writeDataBlobs', 'writeDataNames',
+  'writeDataStructure', 'writeInitializer', 'writeMangleNamespaceFunction',
+  'writeAddNamespaceFunction', 'writeDecimal', 'writeHex', 'write2HexDigits',
+  'writeNumber2', 'writeNumber4', 'writeNumber8', 'writeByteArray', 'write',
+  'writeString'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's RCCResourceLibrary that Python can read are
+  attributes, 20 in all: 'm_fileNames', 'm_resourceRoot', 'm_initName',
+  'm_outputName', 'm_format', 'm_verbose', 'm_compressionAlgo',
+  'm_compressLevel', 'm_compressThreshold', 'm_treeOffset', 'm_namesOffset',
+  'm_dataOffset', 'm_overallFlags', 'm_useNameSpace', 'm_failedResources',
+  'm_errorDevice', 'm_outDevice', 'm_out', 'm_formatVersion', 'm_noZstd'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,10 +87,8 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  12 of the 54 functions Qt declares: 8 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 leans on
-  'RCCResourceLibrary; 1 not a gap; 1 the compiler refuses its ritual as it
-  would be written here.
+  3 of the 54 functions Qt declares: 1 not a gap; 1 the compiler refuses its
+  ritual as it would be written here; 1 leans on 'RCCResourceLibrary.
 
   What to expect
   --------------
@@ -100,10 +102,8 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ RCCResourceLibrary.
   - Each name of Qt's RCCResourceLibrary that has no cute function yet,
-    'addFile', 'dataFiles', 'interpretResourceFile', 'output', 'readFiles',
-    'resourceDataFileMap', 'write2HexDigits', 'writeChar', 'writeDataBlobs',
-    'writeDataNames', 'writeDataStructure', 'writeInitializer', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'addFile', 'resourceDataFileMap', 'writeChar', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside RCCResourceLibrary, each a class in here as
@@ -513,6 +513,24 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
     #  QStringList RCCResourceLibrary::inputFiles() const
     address = self.uglySide.call(
         'ritual_ZNK18RCCResourceLibrary10inputFilesEv',
+    )
+    return QStringList._cuteOwning(address)
+
+  def dataFiles(self) -> QStringList:
+    """
+    Calls Qt's 'QStringList RCCResourceLibrary::dataFiles() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/rccresourcelibrary.html#dataFiles
+
+    Returns
+    -------
+
+    QStringList
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QStringList RCCResourceLibrary::dataFiles() const
+    address = self.uglySide.call(
+        'ritual_ZNK18RCCResourceLibrary9dataFilesEv',
     )
     return QStringList._cuteOwning(address)
 
@@ -1206,6 +1224,67 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QIODevice, QIODevice, QIODevice)
+  def output(
+      self,
+      outDevice: QIODevice,
+      tempDevice: QIODevice,
+      errorDevice: QIODevice,
+  ) -> bool:
+    """
+    Calls Qt's 'bool RCCResourceLibrary::output(QIODevice &outDevice,
+    QIODevice &tempDevice, QIODevice &errorDevice)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/rccresourcelibrary.html#output
+
+    Parameters
+    ----------
+
+    outDevice : QIODevice
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    tempDevice : QIODevice
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    errorDevice : QIODevice
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool RCCResourceLibrary::output(QIODevice &outDevice, QIODevice
+    #      &tempDevice, QIODevice &errorDevice)
+    return self.uglySide.call(
+        'ritual_ZN18RCCResourceLibrary6outputER9QIODeviceS1_S1_',
+        self._addressOf(outDevice), self._addressOf(tempDevice),
+        self._addressOf(errorDevice),
+    )
+
+  @overload(bool, QIODevice)
+  def readFiles(self, listMode: bool, errorDevice: QIODevice) -> bool:
+    """
+    Calls Qt's 'bool RCCResourceLibrary::readFiles(bool listMode, QIODevice
+    &errorDevice)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/rccresourcelibrary.html#readFiles
+
+    Parameters
+    ----------
+
+    listMode : bool
+      Passed on as it is.
+
+    errorDevice : QIODevice
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool RCCResourceLibrary::readFiles(bool listMode, QIODevice
+    #      &errorDevice)
+    return self.uglySide.call(
+        'ritual_ZN18RCCResourceLibrary9readFilesEbR9QIODevice',
+        listMode, self._addressOf(errorDevice),
+    )
+
   def reset(self) -> None:
     """
     Calls Qt's 'void RCCResourceLibrary::reset()'.
@@ -1214,6 +1293,51 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
     """
     #  void RCCResourceLibrary::reset()
     self.uglySide.call('ritual_ZN18RCCResourceLibrary5resetEv')
+
+  @overload(QIODevice, str)
+  @overload(NoneType, str)
+  @overload(QIODevice, str, str)
+  @overload(NoneType, str, str)
+  @overload(QIODevice, str, str, bool)
+  @overload(NoneType, str, str, bool)
+  def interpretResourceFile(
+      self,
+      inputDevice: Optional[QIODevice],
+      file: str,
+      currentPath: str = '',
+      listMode: bool = False,
+  ) -> bool:
+    """
+    Calls Qt's 'bool RCCResourceLibrary::interpretResourceFile(QIODevice
+    *inputDevice, const QString &file, QString currentPath, bool listMode)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/rccresourcelibrary.html#interpretResourceFile
+
+    Parameters
+    ----------
+
+    inputDevice : Optional[QIODevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    file : str
+      Passed on as it is: a QString is made of it for the call.
+
+    currentPath : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+
+    listMode : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+    """
+    #  bool RCCResourceLibrary::interpretResourceFile(QIODevice *inputDevice,
+    #      const QString &file, QString currentPath, bool listMode)
+    return self.uglySide.call(
+        'ritual_ZN18RCCResourceLibrary21interpretResourceFileEP9QIODeviceRK'
+        '7QStringS2_b',
+        self._addressOf(inputDevice), file, currentPath, listMode,
+    )
 
   def writeHeader(self) -> bool:
     """
@@ -1224,6 +1348,54 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
     """
     #  bool RCCResourceLibrary::writeHeader()
     return self.uglySide.call('ritual_ZN18RCCResourceLibrary11writeHeaderEv')
+
+  def writeDataBlobs(self) -> bool:
+    """
+    Calls Qt's 'bool RCCResourceLibrary::writeDataBlobs()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/rccresourcelibrary.html#writeDataBlobs
+    """
+    #  bool RCCResourceLibrary::writeDataBlobs()
+    return self.uglySide.call(
+        'ritual_ZN18RCCResourceLibrary14writeDataBlobsEv',
+    )
+
+  def writeDataNames(self) -> bool:
+    """
+    Calls Qt's 'bool RCCResourceLibrary::writeDataNames()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/rccresourcelibrary.html#writeDataNames
+    """
+    #  bool RCCResourceLibrary::writeDataNames()
+    return self.uglySide.call(
+        'ritual_ZN18RCCResourceLibrary14writeDataNamesEv',
+    )
+
+  def writeDataStructure(self) -> bool:
+    """
+    Calls Qt's 'bool RCCResourceLibrary::writeDataStructure()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/rccresourcelibrary.html#writeDataStructure
+    """
+    #  bool RCCResourceLibrary::writeDataStructure()
+    return self.uglySide.call(
+        'ritual_ZN18RCCResourceLibrary18writeDataStructureEv',
+    )
+
+  def writeInitializer(self) -> bool:
+    """
+    Calls Qt's 'bool RCCResourceLibrary::writeInitializer()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/rccresourcelibrary.html#writeInitializer
+    """
+    #  bool RCCResourceLibrary::writeInitializer()
+    return self.uglySide.call(
+        'ritual_ZN18RCCResourceLibrary16writeInitializerEv',
+    )
 
   @overload(QByteArray)
   def writeMangleNamespaceFunction(self, name: QByteArray) -> None:
@@ -1307,6 +1479,25 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
     """
     #  void RCCResourceLibrary::writeHex(quint8 number)
     self.uglySide.call('ritual_ZN18RCCResourceLibrary8writeHexEh', number)
+
+  @overload(int)
+  def write2HexDigits(self, number: int) -> None:
+    """
+    Calls Qt's 'void RCCResourceLibrary::write2HexDigits(quint8 number)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/rccresourcelibrary.html#write2HexDigits
+
+    Parameters
+    ----------
+
+    number : int
+      Passed on as it is.
+    """
+    #  void RCCResourceLibrary::write2HexDigits(quint8 number)
+    self.uglySide.call(
+        'ritual_ZN18RCCResourceLibrary15write2HexDigitsEh', number,
+    )
 
   @overload(int)
   def writeNumber2(self, number: int) -> None:
@@ -1440,68 +1631,6 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
         "here: argument type 'RCCFileInfo' is incomplete.")
 
   @staticmethod
-  def dataFiles(*__, **_) -> Never:
-    """
-    Qt's 'QStringList RCCResourceLibrary::dataFiles() const': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: member access into incomplete type 'RCCFileInfo'.
-    """
-    raise NotImplementedError(
-        "'RCCResourceLibrary.dataFiles' has no cute function yet. Qt's "
-        "'QStringList RCCResourceLibrary::dataFiles() const': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: member access into incomplete type "
-        "'RCCFileInfo'.")
-
-  @staticmethod
-  def interpretResourceFile(*__, **_) -> Never:
-    """
-    Qt's 'bool RCCResourceLibrary::interpretResourceFile(QIODevice
-    *inputDevice, const QString &file, QString currentPath, bool listMode)':
-    Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: use of undeclared identifier 'RccTag'.
-    """
-    raise NotImplementedError(
-        "'RCCResourceLibrary.interpretResourceFile' has no cute function "
-        "yet. Qt's 'bool "
-        "RCCResourceLibrary::interpretResourceFile(QIODevice *inputDevice, "
-        "const QString &file, QString currentPath, bool listMode)': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: use of undeclared identifier 'RccTag'."
-    )
-
-  @staticmethod
-  def output(*__, **_) -> Never:
-    """
-    Qt's 'bool RCCResourceLibrary::output(QIODevice &outDevice, QIODevice
-    &tempDevice, QIODevice &errorDevice)': leans on
-    'RCCResourceLibrary::writeDataStructure()', which Qt's source does not
-    mark for use from outside Qt and has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'RCCResourceLibrary.output' has no cute function yet. Qt's 'bool "
-        "RCCResourceLibrary::output(QIODevice &outDevice, QIODevice "
-        "&tempDevice, QIODevice &errorDevice)': leans on "
-        "'RCCResourceLibrary::writeDataStructure()', which Qt's source does "
-        "not mark for use from outside Qt and has no code for that could be "
-        "taken.")
-
-  @staticmethod
-  def readFiles(*__, **_) -> Never:
-    """
-    Qt's 'bool RCCResourceLibrary::readFiles(bool listMode, QIODevice
-    &errorDevice)': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: use of undeclared identifier
-    'msgOpenReadFailed'.
-    """
-    raise NotImplementedError(
-        "'RCCResourceLibrary.readFiles' has no cute function yet. Qt's "
-        "'bool RCCResourceLibrary::readFiles(bool listMode, QIODevice "
-        "&errorDevice)': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'msgOpenReadFailed'.")
-
-  @staticmethod
   def resourceDataFileMap(*__, **_) -> Never:
     """
     Qt's 'ResourceDataFileMap RCCResourceLibrary::resourceDataFileMap()
@@ -1514,20 +1643,6 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
         "Python has no way to take yet.")
 
   @staticmethod
-  def write2HexDigits(*__, **_) -> Never:
-    """
-    Qt's 'void RCCResourceLibrary::write2HexDigits(quint8 number)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: use of undeclared identifier 'hexDigits'.
-    """
-    raise NotImplementedError(
-        "'RCCResourceLibrary.write2HexDigits' has no cute function yet. "
-        "Qt's 'void RCCResourceLibrary::write2HexDigits(quint8 number)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: use of undeclared identifier "
-        "'hexDigits'.")
-
-  @staticmethod
   def writeChar(*__, **_) -> Never:
     """
     Qt's 'void RCCResourceLibrary::writeChar(char c)': takes a single letter
@@ -1537,57 +1652,3 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
         "'RCCResourceLibrary.writeChar' has no cute function yet. Qt's "
         "'void RCCResourceLibrary::writeChar(char c)': takes a single "
         "letter as C has it.")
-
-  @staticmethod
-  def writeDataBlobs(*__, **_) -> Never:
-    """
-    Qt's 'bool RCCResourceLibrary::writeDataBlobs()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'RCCFileInfo'.
-    """
-    raise NotImplementedError(
-        "'RCCResourceLibrary.writeDataBlobs' has no cute function yet. Qt's "
-        "'bool RCCResourceLibrary::writeDataBlobs()': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type 'RCCFileInfo'.")
-
-  @staticmethod
-  def writeDataNames(*__, **_) -> Never:
-    """
-    Qt's 'bool RCCResourceLibrary::writeDataNames()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'RCCFileInfo'.
-    """
-    raise NotImplementedError(
-        "'RCCResourceLibrary.writeDataNames' has no cute function yet. Qt's "
-        "'bool RCCResourceLibrary::writeDataNames()': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: member access into incomplete type 'RCCFileInfo'.")
-
-  @staticmethod
-  def writeDataStructure(*__, **_) -> Never:
-    """
-    Qt's 'bool RCCResourceLibrary::writeDataStructure()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'RCCFileInfo'.
-    """
-    raise NotImplementedError(
-        "'RCCResourceLibrary.writeDataStructure' has no cute function yet. "
-        "Qt's 'bool RCCResourceLibrary::writeDataStructure()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: member access into incomplete type "
-        "'RCCFileInfo'.")
-
-  @staticmethod
-  def writeInitializer(*__, **_) -> Never:
-    """
-    Qt's 'bool RCCResourceLibrary::writeInitializer()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: incomplete type 'RCCFileInfo' named in nested name specifier.
-    """
-    raise NotImplementedError(
-        "'RCCResourceLibrary.writeInitializer' has no cute function yet. "
-        "Qt's 'bool RCCResourceLibrary::writeInitializer()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: incomplete type 'RCCFileInfo' named in nested "
-        "name specifier.")

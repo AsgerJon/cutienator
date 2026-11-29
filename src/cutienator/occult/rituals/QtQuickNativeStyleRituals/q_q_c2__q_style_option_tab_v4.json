@@ -2,5 +2,11 @@
   "about": [
     "Edited by hand: see the ritual file."
   ],
-  "sigils": {}
+  "sigils": {
+    "ritual_ZN4QQC217QStyleOptionTabV4C1ERKS0_": ["address", "address"],
+    "ritual_get_4QQC217QStyleOptionTabV48tabIndex": ["int", "address"],
+    "ritual_set_4QQC217QStyleOptionTabV48tabIndex": [
+      "nothing", "address", "int"
+    ]
+  }
 }

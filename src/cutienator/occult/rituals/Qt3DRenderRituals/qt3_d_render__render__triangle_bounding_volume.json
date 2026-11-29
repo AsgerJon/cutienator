@@ -8,6 +8,9 @@
     "ritual_ZN10Qt3DRender6Render22TriangleBoundingVolumeD1Ev": [
       "nothing", "address"
     ],
+    "ritual_ZN10Qt3DRender6Render22TriangleBoundingVolumeC1ERKS1_": [
+      "address", "address"
+    ],
     "ritual_get_10Qt3DRender6Render22TriangleBoundingVolume4m_id": [
       "address", "address"
     ],

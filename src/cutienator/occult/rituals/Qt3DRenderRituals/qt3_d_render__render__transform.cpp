@@ -55,7 +55,14 @@ void ritual_set_10Qt3DRender6Render9Transform15m_hasViewMatrix(
 extern "C" Q_DECL_EXPORT
 QMatrix4x4 *ritual_get_10Qt3DRender6Render9Transform12m_viewMatrix(
     Qt3DRender::Render::Transform *self) {
-  return &self->m_viewMatrix;
+  return new QMatrix4x4([](const auto &member) -> QMatrix4x4 {
+    if constexpr (std::is_same_v<
+        std::decay_t<decltype(member)>, QMatrix4x4>) {
+      return member;
+    } else {
+      return member.toQMatrix4x4();
+    }
+  }(self->m_viewMatrix));
 }
 
 //  writes the data member Matrix4x4
@@ -64,7 +71,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_10Qt3DRender6Render9Transform12m_viewMatrix(
     Qt3DRender::Render::Transform *self,
     const QMatrix4x4 *value) {
-  self->m_viewMatrix = *value;
+  self->m_viewMatrix = decltype(self->m_viewMatrix)(*value);
 }
 
 //  reads the data member Matrix4x4
@@ -72,7 +79,14 @@ void ritual_set_10Qt3DRender6Render9Transform12m_viewMatrix(
 extern "C" Q_DECL_EXPORT
 QMatrix4x4 *ritual_get_10Qt3DRender6Render9Transform17m_transformMatrix(
     Qt3DRender::Render::Transform *self) {
-  return &self->m_transformMatrix;
+  return new QMatrix4x4([](const auto &member) -> QMatrix4x4 {
+    if constexpr (std::is_same_v<
+        std::decay_t<decltype(member)>, QMatrix4x4>) {
+      return member;
+    } else {
+      return member.toQMatrix4x4();
+    }
+  }(self->m_transformMatrix));
 }
 
 //  writes the data member Matrix4x4
@@ -81,7 +95,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_10Qt3DRender6Render9Transform17m_transformMatrix(
     Qt3DRender::Render::Transform *self,
     const QMatrix4x4 *value) {
-  self->m_transformMatrix = *value;
+  self->m_transformMatrix = decltype(self->m_transformMatrix)(*value);
 }
 
 //  reads the data member QQuaternion

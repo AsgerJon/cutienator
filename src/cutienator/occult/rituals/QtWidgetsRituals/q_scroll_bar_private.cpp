@@ -607,6 +607,44 @@ bool ritual_take_QScrollBarPrivate(
 #if QT_CONFIG(scrollbar)
 #if QT_CONFIG(scrollbar)
 #include <QtCore/qrect.h>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtWidgets/qabstractslider.h>
+#include <QtWidgets/private/qabstractslider_p.h>
+#include <QtCore/qdebug.h>
+#if QT_CONFIG(accessibility)
+#endif
+#include <QtWidgets/private/qapplication_p.h>
+#if QT_CONFIG(accessibility)
+#endif
+#if QT_CONFIG(menu)
+#endif
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from src/widgets/widgets/qabstractslider.cpp, line 179, as _ZN22QAbstractSliderPrivateC2Ev
+inline QAbstractSliderPrivate::QAbstractSliderPrivate()
+    : minimum(0), maximum(99), pageStep(10), value(0), position(0), pressValue(-1),
+      singleStep(1), singleStepFromItemView(-1), viewMayChangeSingleStep(true), offset_accumulated(0), tracking(true),
+      blocktracking(false), pressed(false),
+      invertedAppearance(false), invertedControls(false),
+      orientation(Qt::Horizontal), repeatAction(QAbstractSlider::SliderNoAction)
+{
+}
+
+//  from src/widgets/widgets/qabstractslider.cpp, line 188, as _ZN22QAbstractSliderPrivateD2Ev
+inline QAbstractSliderPrivate::~QAbstractSliderPrivate()
+{
+}
+
+//  -----------------------------------------------------------------------
 
 //  QScrollBarPrivate::QScrollBarPrivate()
 extern "C" Q_DECL_EXPORT

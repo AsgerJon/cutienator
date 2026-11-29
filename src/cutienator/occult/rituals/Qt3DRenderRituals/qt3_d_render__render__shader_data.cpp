@@ -81,7 +81,14 @@ void ritual_own_ZN10Qt3DRender6Render10ShaderData16syncFromFrontEndEPKN8Qt3DCore
 extern "C" Q_DECL_EXPORT
 QMatrix4x4 *ritual_get_10Qt3DRender6Render10ShaderData13m_worldMatrix(
     Qt3DRender::Render::ShaderData *self) {
-  return &self->m_worldMatrix;
+  return new QMatrix4x4([](const auto &member) -> QMatrix4x4 {
+    if constexpr (std::is_same_v<
+        std::decay_t<decltype(member)>, QMatrix4x4>) {
+      return member;
+    } else {
+      return member.toQMatrix4x4();
+    }
+  }(self->m_worldMatrix));
 }
 
 //  writes the data member Matrix4x4
@@ -90,7 +97,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_10Qt3DRender6Render10ShaderData13m_worldMatrix(
     Qt3DRender::Render::ShaderData *self,
     const QMatrix4x4 *value) {
-  self->m_worldMatrix = *value;
+  self->m_worldMatrix = decltype(self->m_worldMatrix)(*value);
 }
 
 //  reads the data member NodeManagers *
